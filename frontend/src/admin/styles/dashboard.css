@@ -1,69 +1,115 @@
-.admin-activity-list {
-  padding: 8px 20px;
-}
-.admin-activity-list article {
-  display: grid;
-  grid-template-columns: 38px 1fr auto;
-  align-items: center;
-  gap: 11px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--line);
-}
-.admin-activity-icon {
-  width: 36px;
-  height: 36px;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  background: #111;
+.desk-welcome {
+  background:
+    linear-gradient(90deg, #1a1010 0%, #1a1010 27%, #1a101051 63%, #190e0914),
+    url('/art/puri-jagannath-small.webp') right center / auto 116% no-repeat,
+    #190e09;
+  border-radius: 20px;
+  padding: 31px clamp(25px, 3vw, 43px);
   color: white;
-  font-size: 0.74rem;
-  font-weight: 850;
+  overflow: hidden;
 }
-.admin-activity-list strong,
-.admin-activity-list span {
-  display: block;
+.desk-welcome small {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #e8c298;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 620;
+  font-size: 11px;
 }
-.admin-activity-list strong {
-  font-size: 0.82rem;
+.desk-welcome small svg {
+  width: 15px;
 }
-.admin-activity-list div span {
-  color: #999;
-  font-size: 0.7rem;
+.desk-welcome h1 {
+  font: 500 clamp(31px, 3.2vw, 49px)/1.1 var(--display);
+  margin: 21px 0 3px;
+  letter-spacing: -0.045em;
+  max-width: 76%;
+  overflow-wrap: anywhere;
 }
-.admin-quick-section {
-  margin-top: 22px;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  background: white;
+.desk-welcome em {
+  color: #ffce95;
 }
-.admin-quick-grid {
+.desk-welcome p {
+  color: #f3eae1d9;
+}
+.desk-welcome .desk-actions {
+  margin-top: 24px;
+}
+.desk-welcome .desk-btn {
+  font-size: 13px;
+}
+.desk-two {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: 1.5fr 1fr;
+  gap: 21px;
+  margin-bottom: 22px;
 }
-.admin-quick-grid a {
-  min-height: 150px;
-  padding: 22px;
-  border-right: 1px solid var(--line);
+.desk-card-head {
+  justify-content: space-between;
+  padding: 21px 24px;
 }
-.admin-quick-grid a:last-child {
-  border: 0;
+.desk-card-head h2 {
+  font-size: 18px;
 }
-.admin-quick-grid b,
-.admin-quick-grid strong,
-.admin-quick-grid span {
-  display: block;
+.desk-card-head a {
+  color: var(--accent);
+  font-weight: 650;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
-.admin-quick-grid b {
-  margin-bottom: 27px;
-  color: var(--brand-red);
-  font-size: 0.7rem;
+.desk-card-head a svg {
+  width: 15px;
 }
-.admin-quick-grid strong {
-  font-size: 0.9rem;
+.desk-line {
+  padding: 14px 24px;
+  gap: 14px;
+  border-top: 1px solid #efeff1;
+  line-height: 1.4;
 }
-.admin-quick-grid span {
-  margin-top: 5px;
-  color: #929296;
-  font-size: 0.72rem;
+.desk-line:last-child {
+  border-radius: 0 0 16px 16px;
+}
+.desk-line:hover,
+.admin-table tbody tr:hover,
+.desk-palette a:hover {
+  background: #fcf9f7;
+}
+.desk-line > span:not(.desk-thumb, .desk-badge),
+.desk-person span:not(.desk-thumb) {
+  margin-right: auto;
+  font-weight: 670;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.desk-line small,
+.desk-person small {
+  margin-top: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+.desk-line.short {
+  padding-block: 16px;
+  color: #696970;
+}
+.desk-line.short span {
+  color: #44414a;
+  font-weight: 550;
+}
+.desk-line strong {
+  color: var(--tone);
+}
+.desk-line > svg:last-child {
+  color: #a19fa8;
+  width: 16px;
+}
+.desk-line time {
+  font-size: 13px;
+  color: var(--quiet);
+  margin-right: 32px;
 }

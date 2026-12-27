@@ -1,3 +1,4 @@
+import { useSite } from '@website/SiteContext';
 import PageHero from '@website/components/PageHero';
 
 const content = {
@@ -49,6 +50,8 @@ const content = {
 
 export default function LegalPage({ type }) {
   const page = content[type];
+  const { settings: s } = useSite();
+  const copy = s[type + '_text'];
   return (
     <>
       <PageHero
@@ -58,12 +61,21 @@ export default function LegalPage({ type }) {
       />
       <section className="section">
         <div className="container legal-content">
-          {page.sections.map(([title, text]) => (
-            <section key={title}>
-              <h2>{title}</h2>
-              <p>{text}</p>
-            </section>
-          ))}
+          {copy ? (
+            <p className="site-copy">{copy}</p>
+          ) : (
+            page.sections.map(([title, text]) => (
+              <section key={title}>
+                <h2>{title}</h2>
+                <p>
+                  {text.replace(
+                    'support@mahaprabhutech.com',
+                    s.support_email || 'support@mahaprabhutech.com',
+                  )}
+                </p>
+              </section>
+            ))
+          )}
         </div>
       </section>
     </>

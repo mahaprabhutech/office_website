@@ -1,158 +1,185 @@
-import { useEffect, useState } from 'react';
-import api from '../../services/api';
-
-const metricLabels = {
-  services: ['Services', 'SV'],
-  projects: ['Projects', 'PR'],
-  new_enquiries: ['New enquiries', 'EN'],
-  quotations: ['Quotation requests', 'QT'],
-  job_applications: ['Job applications', 'JB'],
-  published_posts: ['Published posts', 'BL'],
+import { Link, useOutletContext } from 'react-router-dom';
+import { Plus, UserPlus, ArrowUpRight, ArrowRight, CalendarDays, ChevronRight } from 'lucide-react';
+import { icons, displayDate, blocked } from '../../components/tools';
+import { Empty, Thumb, Badge } from '../../components/Common';
+const labels = {
+  projects: 'Projects',
+  team: 'Team members',
+  services: 'Services',
+  blog: 'Articles',
+  enquiries: 'Enquiries',
+  quotations: 'Quotations',
+  'job-applications': 'Applications',
+  jobs: 'Vacancies',
+  testimonials: 'Testimonials',
 };
-
+const href = (id) => '/admin/' + id;
 export default function AdminDashboardPage() {
-  const [data, setData] = useState({ metrics: {}, recent_enquiries: [], recent_quotations: [] });
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState('');
-
-  useEffect(() => {
-    api
-      .get('/admin/dashboard')
-      .then((response) => setData(response.data))
-      .catch((requestError) =>
-        setError(requestError.response?.data?.message || 'Unable to load dashboard data.'),
-      )
-      .finally(() => setLoading(false));
-  }, []);
-
+  const { dashboard: d, canWrite, user } = useOutletContext();
+  if (!d) return <h1>Dashboard</h1>;
+  const m = { ...d.metrics, blog: d.metrics.posts, 'job-applications': d.metrics.job_applications };
+  const visible = (ids) => ids.filter((id) => m[id] != null);
+  const items = visible([
+    'projects',
+    'team',
+    'enquiries',
+    'job-applications',
+    'services',
+    'blog',
+    'jobs',
+    'quotations',
+  ]).slice(0, 4);
+  const records = [
+    ['enquiries', d.recent_enquiries],
+    ['quotations', d.recent_quotations],
+    ['job-applications', d.recent_applications],
+  ]
+    .flatMap(([path, rows]) => (rows || []).map((r) => ({ ...r, path })))
+    .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))
+    .slice(0, 6);
+  const content = visible(['services', 'blog', 'testimonials', 'jobs']);
+  const pending = Object.values(d.pending).reduce((a, b) => a + b, 0);
   return (
     <>
-      <div className="admin-page-heading">
-        <div>
-          <span>OVERVIEW</span>
-          <h1>Dashboard</h1>
-          <p>Monitor content, enquiries and business opportunities.</p>
-        </div>
-        <div className="admin-date">
-          {new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' })}
-        </div>
-      </div>
-
-      {error && <div className="admin-alert admin-alert--error">{error}</div>}
-      <div className="metric-grid">
-        {Object.entries(metricLabels).map(([key, [label, icon]]) => (
-          <article className="metric-card" key={key}>
-            <div className="metric-card__icon">{icon}</div>
-            <div>
-              <strong>{loading ? '—' : (data.metrics?.[key] ?? 0)}</strong>
-              <span>{label}</span>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      <div className="admin-dashboard-grid">
-        <section className="admin-panel-card">
-          <div className="admin-panel-card__head">
-            <div>
-              <span>LEADS</span>
-              <h2>Recent enquiries</h2>
-            </div>
-            <a href="/admin/enquiries">View all</a>
-          </div>
-          <div className="admin-table-wrap">
-            <table className="admin-table">
-              <thead>
-                <tr>
-                  <th>Name</th>
-                  <th>Service</th>
-                  <th>Status</th>
-                  <th>Received</th>
-                </tr>
-              </thead>
-              <tbody>
-                {!data.recent_enquiries.length && (
-                  <tr>
-                    <td colSpan="4" className="admin-empty">
-                      No enquiries available.
-                    </td>
-                  </tr>
-                )}
-                {data.recent_enquiries.map((item) => (
-                  <tr key={item.id}>
-                    <td>
-                      <strong>{item.name}</strong>
-                      <small>{item.email}</small>
-                    </td>
-                    <td>{item.service || 'General enquiry'}</td>
-                    <td>
-                      <span className={`admin-status admin-status--${item.status}`}>{item.status}</span>
-                    </td>
-                    <td>{new Date(item.created_at).toLocaleDateString('en-IN')}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section className="admin-panel-card">
-          <div className="admin-panel-card__head">
-            <div>
-              <span>OPPORTUNITIES</span>
-              <h2>Recent quotations</h2>
-            </div>
-          </div>
-          <div className="admin-activity-list">
-            {!data.recent_quotations.length && (
-              <div className="admin-empty">No quotation requests available.</div>
-            )}
-            {data.recent_quotations.map((item) => (
-              <article key={item.id}>
-                <div className="admin-activity-icon">Q</div>
-                <div>
-                  <strong>{item.project_type}</strong>
-                  <span>
-                    {item.name} · {item.company || 'Individual'}
-                  </span>
-                </div>
-                <span className={`admin-status admin-status--${item.status}`}>{item.status}</span>
-              </article>
-            ))}
-          </div>
-        </section>
-      </div>
-
-      <section className="admin-quick-section">
-        <div className="admin-panel-card__head">
-          <div>
-            <span>SHORTCUTS</span>
-            <h2>Quick content actions</h2>
-          </div>
-        </div>
-        <div className="admin-quick-grid">
-          <a href="/admin/services">
-            <b>01</b>
-            <strong>Manage services</strong>
-            <span>Update service pages and benefits.</span>
-          </a>
-          <a href="/admin/projects">
-            <b>02</b>
-            <strong>Showcase a project</strong>
-            <span>Add projects, links and technologies.</span>
-          </a>
-          <a href="/admin/blog">
-            <b>03</b>
-            <strong>Publish an article</strong>
-            <span>Create company news and insights.</span>
-          </a>
-          <a href="/admin/settings">
-            <b>04</b>
-            <strong>Website settings</strong>
-            <span>Update public contact and hero content.</span>
-          </a>
+      <section className="desk-welcome">
+        <small>
+          <CalendarDays />
+          {displayDate(new Date())}
+        </small>
+        <h1>
+          {user.name === 'Super Administrator' ? (
+            <>
+              Website <em>overview</em>
+            </>
+          ) : (
+            <>
+              Welcome back, <em>{user.name.split(' ')[0]}</em>
+            </>
+          )}
+        </h1>
+        <p>
+          {!canWrite
+            ? 'You have read-only access to this workspace.'
+            : pending
+              ? pending +
+                ' new ' +
+                (pending === 1 ? 'submission needs' : 'submissions need') +
+                ' your attention.'
+              : 'Here’s what’s happening on your website.'}
+        </p>
+        <div className="desk-actions">
+          {canWrite && m.projects != null ? (
+            <>
+              <Link to="/admin/projects?new=1" className="desk-btn">
+                <Plus />
+                Add project
+              </Link>
+              <Link to="/admin/team?new=1" className="desk-btn glass">
+                <UserPlus />
+                Add team member
+              </Link>
+            </>
+          ) : (
+            <Link className="desk-btn" to={href(items[0])}>
+              View {labels[items[0]]?.toLowerCase()}
+              <ArrowRight />
+            </Link>
+          )}
         </div>
       </section>
+      <section className="desk-metrics">
+        {items.map((id) => {
+          const Icon = icons[id];
+          return (
+            <Link key={id} to={href(id)} className="admin-panel-card">
+              <i>
+                <Icon />
+              </i>
+              <span>
+                {labels[id]}
+                <strong>{m[id]}</strong>
+              </span>
+              <ArrowUpRight />
+            </Link>
+          );
+        })}
+      </section>
+      {d.projects && (
+        <div className="desk-two">
+          <section className="admin-panel-card">
+            <div className="desk-card-head">
+              <h2>Project overview</h2>
+              <Link to="/admin/projects">
+                View all <ArrowRight />
+              </Link>
+            </div>
+            {d.projects.length ? (
+              d.projects.map((item) => (
+                <Link className="desk-line" key={item.id} to={href('projects') + '?edit=' + item.id}>
+                  <Thumb item={item} />
+                  <span>
+                    {item.title}
+                    <small>{item.category}</small>
+                  </span>
+                  <Badge value={blocked(item) ? 'Excluded' : item.active ? 'Visible' : 'Hidden'} />
+                  <ChevronRight />
+                </Link>
+              ))
+            ) : (
+              <Empty text="No projects yet" />
+            )}
+          </section>
+          <section className="admin-panel-card">
+            <div className="desk-card-head">
+              <h2>Website content</h2>
+            </div>
+            {content.map((id) => {
+              const Icon = icons[id];
+              return (
+                <Link className="desk-line short" to={href(id)} key={id}>
+                  <Icon />
+                  <span>{labels[id]}</span>
+                  <strong>{m[id]}</strong>
+                  <ChevronRight />
+                </Link>
+              );
+            })}
+          </section>
+        </div>
+      )}
+      {Object.keys(d.pending).length > 0 && (
+        <section className="admin-panel-card">
+          <div className="desk-card-head">
+            <h2>Recent submissions</h2>
+            <small>{pending} new</small>
+          </div>
+          {records.length ? (
+            records.map((item) => (
+              <Link
+                key={item.path + item.id}
+                className="desk-line"
+                to={href(item.path) + '?edit=' + item.id}
+              >
+                <Thumb round item={item} />
+                <span>
+                  {item.name}
+                  <small>
+                    {labels[item.path]} ·{' '}
+                    {item.service || item.project_type || item.job?.title || 'Website'}
+                  </small>
+                </span>
+                <time>{displayDate(item.created_at)}</time>
+                <Badge value={item.status} />
+                <ChevronRight />
+              </Link>
+            ))
+          ) : (
+            <Empty text="No submissions yet">
+              <p>New website requests will appear here.</p>
+            </Empty>
+          )}
+        </section>
+      )}
     </>
   );
 }

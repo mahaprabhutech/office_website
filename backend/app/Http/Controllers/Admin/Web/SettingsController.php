@@ -4,120 +4,38 @@ namespace App\Http\Controllers\Admin\Web;
 
 use App\Http\Controllers\Controller;
 use App\Support\Admin\AdminActivity;
-use Illuminate\Http\RedirectResponse;
+use App\Support\Admin\WebsiteSettings;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
-use Illuminate\View\View;
 
 class SettingsController extends Controller
 {
-    public function index(): View
+    public function index()
     {
-        [$keyColumn, $valueColumn] = $this->columns();
+        $settings = config('website_fields');
+        $values = WebsiteSettings::values();
+        $groups = collect($settings)->groupBy('group', true);
 
-        $values = [];
-        if ($keyColumn && $valueColumn) {
-            $values = DB::table('site_settings')
-                ->pluck($valueColumn, $keyColumn)
-                ->map(fn ($value) => (string) $value)
-                ->all();
-        }
-
-        $settings = config('site_admin.settings', []);
-        $groups = collect($settings)->groupBy('group');
-
-        return view('admin.settings.index', compact(
-            'settings',
-            'groups',
-            'values',
-            'keyColumn',
-            'valueColumn'
-        ));
+        return view('admin.settings.index', compact('groups', 'settings', 'values') + ['keyColumn' => 'key', 'valueColumn' => 'value']);
     }
 
-    public function update(Request $request): RedirectResponse
+    public function update(Request $request)
     {
-        [$keyColumn, $valueColumn] = $this->columns();
-        abort_unless($keyColumn && $valueColumn, 422, 'Unsupported site_settings table structure.');
-
-        $definitions = config('site_admin.settings', []);
-        $rules = [];
-
-        foreach ($definitions as $key => $definition) {
-            $rules[$key] = [
-                'nullable',
-                match ($definition['type'] ?? 'text') {
-                    'email' => 'email',
-                    'url' => 'url',
-                    default => 'string',
-                },
-                'max:10000',
-            ];
-        }
-
-        $validated = $request->validate($rules);
-        $columns = Schema::getColumnListing('site_settings');
-
-        DB::transaction(function () use ($validated, $keyColumn, $valueColumn, $columns, $definitions): void {
-            foreach ($validated as $key => $value) {
-                $existing = DB::table('site_settings')->where($keyColumn, $key)->first();
-                $definition = $definitions[$key] ?? [];
-
-                $data = [$valueColumn => $value];
-                if (in_array('updated_at', $columns, true)) {
-                    $data['updated_at'] = now();
-                }
-
-                if ($existing) {
-                    DB::table('site_settings')->where($keyColumn, $key)->update($data);
-                    continue;
-                }
-
-                $data[$keyColumn] = $key;
-
-                foreach (['type', 'setting_type', 'input_type'] as $typeColumn) {
-                    if (in_array($typeColumn, $columns, true)) {
-                        $data[$typeColumn] = $definition['type'] ?? 'text';
-                        break;
-                    }
-                }
-
-                foreach (['group', 'setting_group', 'category'] as $groupColumn) {
-                    if (in_array($groupColumn, $columns, true)) {
-                        $data[$groupColumn] = $definition['group'] ?? 'General';
-                        break;
-                    }
-                }
-
-                if (in_array('label', $columns, true)) {
-                    $data['label'] = $definition['label'] ?? \Illuminate\Support\Str::headline($key);
-                }
-                if (in_array('is_active', $columns, true)) {
-                    $data['is_active'] = 1;
-                }
-                if (in_array('created_at', $columns, true)) {
-                    $data['created_at'] = now();
-                }
-                DB::table('site_settings')->insert($data);
+        $input = $request->except(['_method', '_token']);
+        foreach (config('website_fields') as $key => $field) {
+            if ($field['type'] !== 'image') {
+                continue;
             }
-        });
-
+            unset($input[$key]);
+            if ($request->hasFile($key)) {
+                $request->validate([$key => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120']]);
+                $input[$key] = $request->file($key)->store('website/media/'.now()->format('Y/m'), 'public');
+            } elseif ($request->boolean('remove_'.$key)) {
+                $input[$key] = null;
+            }
+        }
+        WebsiteSettings::save($input);
         AdminActivity::record('update', 'site-settings', null, 'Updated website settings.');
 
-        return back()->with('success', 'Website settings saved successfully.');
-    }
-
-    private function columns(): array
-    {
-        if (!Schema::hasTable('site_settings')) {
-            return [null, null];
-        }
-
-        $columns = Schema::getColumnListing('site_settings');
-        $keyColumn = collect(['key', 'setting_key', 'setting_name', 'name'])->first(fn ($column) => in_array($column, $columns, true));
-        $valueColumn = collect(['value', 'setting_value', 'content'])->first(fn ($column) => in_array($column, $columns, true));
-
-        return [$keyColumn, $valueColumn];
+        return back()->with('success', 'Website settings saved.');
     }
 }

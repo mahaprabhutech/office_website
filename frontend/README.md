@@ -6,4 +6,4 @@ Run `npm ci`, then `npm run dev` from this folder. Run `npm test` for structure 
 
 [Public API client](src/website/services/api.js) and [admin API client](src/admin/services/api.js) use separate Axios instances. Only the admin instance handles the sign-in token. [Auth state](src/admin/auth/) and [navigation](src/admin/config/navigation.js) belong to the panel.
 
-[Feature guide](../README.md) · [Local setup and deployment](../docs/SETUP.md)
+[Website design](../docs/WEBSITE-DESIGN.md) · [Feature guide](../README.md) · [Local setup and deployment](../docs/SETUP.md)

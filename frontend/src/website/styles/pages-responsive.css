@@ -1,31 +1,9 @@
 @media (max-width: 1000px) {
-  .hero-grid,
-  .process-grid,
   .split-content,
   .detail-grid,
   .project-summary,
   .contact-grid {
-    grid-template-columns: 1fr;
-  }
-  .hero-grid {
-    gap: 20px;
-  }
-  .hero-copy {
-    text-align: center;
-  }
-  .hero-copy > p {
-    margin-inline: auto;
-  }
-  .hero-actions,
-  .hero-trust {
-    justify-content: center;
-  }
-  .hero-visual {
-    min-height: 460px;
-  }
-  .eye-mark {
-    width: 330px;
-    height: 330px;
+    grid-template-columns: minmax(0, 1fr);
   }
   .detail-aside {
     position: static;
@@ -33,47 +11,14 @@
   .value-grid,
   .team-grid,
   .blog-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 @media (max-width: 720px) {
-  .hero {
-    min-height: auto;
-  }
-  .hero-grid {
-    padding: 70px 0 95px;
-  }
-  .hero-copy h1 {
-    font-size: clamp(2.8rem, 13vw, 4rem);
-  }
-  .hero-visual {
-    min-height: 380px;
-  }
-  .eye-mark {
-    width: 260px;
-    height: 260px;
-  }
-  .floating-card {
-    min-width: 135px;
-    padding: 12px;
-  }
-  .hero-code {
-    width: 240px;
-    right: 0;
-  }
-  .stats-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-  .stats-grid div:nth-child(2) {
-    border-right: 0;
-  }
-  .stats-grid div:nth-child(-n + 2) {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  }
   .value-grid,
   .team-grid,
   .blog-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .brand-panel {
     min-height: 360px;
@@ -84,7 +29,8 @@
     width: 150px;
     margin: auto;
   }
-  .jobs-list article {
+  .jobs-list article,
+  .cta-inner {
     flex-direction: column;
     align-items: flex-start;
   }
@@ -92,13 +38,26 @@
     align-items: flex-start;
   }
   .cta-inner {
-    flex-direction: column;
-    align-items: flex-start;
     padding: 40px 30px;
   }
-  .page-hero,
-  .detail-hero,
-  .project-detail-hero {
-    padding: 80px 0 72px;
+  .contact-grid {
+    gap: 25px;
+  }
+  .contact-info {
+    padding: 26px;
+  }
+  .choice-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .form-row {
+    gap: 0;
+  }
+  .form-card label,
+  .form-card input,
+  .form-card select {
+    min-width: 0;
+  }
+  .form-card :is(input, textarea, select) {
+    font-size: 16px;
   }
 }

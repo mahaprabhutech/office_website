@@ -32,18 +32,5 @@ return [
         'quotations' => require __DIR__.'/../resources/admin/modules/quotations.php',
     ],
 
-    'settings' => [
-        'company_name' => ['label' => 'Company Name', 'type' => 'text', 'group' => 'Company'],
-        'company_tagline' => ['label' => 'Tagline', 'type' => 'text', 'group' => 'Company'],
-        'company_description' => ['label' => 'Company Description', 'type' => 'textarea', 'group' => 'Company'],
-        'email' => ['label' => 'Public Email', 'type' => 'email', 'group' => 'Contact'],
-        'phone' => ['label' => 'Public Phone', 'type' => 'text', 'group' => 'Contact'],
-        'address' => ['label' => 'Office Address', 'type' => 'textarea', 'group' => 'Contact'],
-        'facebook_url' => ['label' => 'Facebook URL', 'type' => 'url', 'group' => 'Social Media'],
-        'linkedin_url' => ['label' => 'LinkedIn URL', 'type' => 'url', 'group' => 'Social Media'],
-        'instagram_url' => ['label' => 'Instagram URL', 'type' => 'url', 'group' => 'Social Media'],
-        'youtube_url' => ['label' => 'YouTube URL', 'type' => 'url', 'group' => 'Social Media'],
-        'meta_title' => ['label' => 'Default SEO Title', 'type' => 'text', 'group' => 'SEO'],
-        'meta_description' => ['label' => 'Default SEO Description', 'type' => 'textarea', 'group' => 'SEO'],
-    ],
+    'settings' => require __DIR__.'/website_fields.php',
 ];

@@ -1,3 +1,4 @@
+import { useCollection } from '@website/utils/useCollection';
 import { useState } from 'react';
 import api from '@website/services/api';
 import PageHero from '@website/components/PageHero';
@@ -16,6 +17,7 @@ const initial = {
 };
 
 export default function QuotePage() {
+  const services = useCollection('services');
   const [form, setForm] = useState(initial);
   const [message, setMessage] = useState('');
 
@@ -42,9 +44,9 @@ export default function QuotePage() {
   return (
     <>
       <PageHero
-        eyebrow="Project quotation"
-        title="Share the scope, platform and expected timeline."
-        text="This detailed form helps us prepare a more accurate discussion and initial estimate."
+        eyebrow="Request a quote"
+        title="What do you have in mind?"
+        text="Share the features, platforms and timing you have in mind so we can prepare an initial estimate."
       />
       <section className="section">
         <div className="narrow">
@@ -93,11 +95,12 @@ export default function QuotePage() {
                 onChange={(e) => setForm({ ...form, project_type: e.target.value })}
               >
                 <option value="">Select project type</option>
-                <option>Corporate Website</option>
-                <option>Mobile Application</option>
-                <option>Web Application / Portal</option>
-                <option>Custom Business Software</option>
-                <option>Technology Consulting</option>
+                {services?.map((service) => (
+                  <option key={service.slug} value={service.title}>
+                    {service.title}
+                  </option>
+                ))}
+                <option value="Other">Other</option>
               </select>
             </label>
             <fieldset>
@@ -149,7 +152,11 @@ export default function QuotePage() {
               </label>
             </div>
             <button className="button">Submit Quotation Request</button>
-            {message && <p className="form-status">{message}</p>}
+            {message && (
+              <p role="status" className="form-status">
+                {message}
+              </p>
+            )}
           </form>
         </div>
       </section>

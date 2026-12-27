@@ -1,4 +1,5 @@
 # Mahaprabhu Tech Innovation
+
 ## Website and administration
 
 Open this project at its root in your editor. The website and React admin use one Vite build. Laravel serves their API and a separate Blade admin panel. Both panels use the same database.
@@ -8,8 +9,19 @@ Open this project at its root in your editor. The website and React admin use on
 | Public website | [Website pages](frontend/src/website/pages/) | [Website](http://localhost:5173/) |
 | React admin | [Admin pages](frontend/src/admin/pages/) | [React sign-in](http://localhost:5173/admin/login) |
 | Laravel Blade admin | [Blade templates](backend/resources/views/admin/) | [Blade sign-in](http://127.0.0.1:8000/admin/login) |
-| Shared logo, colours and API client setup | [Shared React files](frontend/src/shared/) | Both React areas |
+| Shared React styles and API client setup | [Shared React files](frontend/src/shared/) | Both React areas |
 | Data and endpoints | [Laravel routes](backend/routes/) and [models](backend/app/Models/) | [Public home JSON](http://127.0.0.1:8000/api/public/home) |
+
+## Premium admin and website update
+
+Open [the admin guide](docs/ADMIN-GUIDE.md) for a menu-by-menu walkthrough. Use the React panel for the full editing workflow. Public team profiles and administrator accounts have separate menus. Both React and Laravel use the same saved content and settings.
+
+
+Open the website and select **Our emblem** on the first slide to see the Jagannath-inspired eye. Select Compassion, Integrity or Seva to highlight a part of the logo. The 3D version includes a **Spin logo** button. Check the interpretation of the colours with your team before publishing.
+
+See [Website design and motion](docs/WEBSITE-DESIGN.md) for the WebP artwork, header, footer, homepage slides, scrolling services and 3D logo. The [compiled frontend](frontend/dist/) includes both the public website and the React admin. Serve it over HTTP with your existing API and storage routes.
+
+For existing installations deploy the updated Laravel code and the frontend together. Back up and keep the existing database, application key, uploads and environment. Skip the local launcher and seeders in production. The legal pages still contain starter text for review before launch.
 
 ## Start a fresh local copy
 

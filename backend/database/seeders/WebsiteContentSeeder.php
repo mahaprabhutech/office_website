@@ -23,8 +23,8 @@ class WebsiteContentSeeder extends Seeder
                 'summary' => 'Secure and scalable software tailored to business operations.',
                 'description' => 'We design and develop reliable business platforms, portals, workflow systems and APIs based on clearly documented requirements.',
                 'icon' => '01',
-                'benefits' => ['Requirement-driven architecture','Secure API development','Scalable database design','Maintenance support'],
-                'process' => ['Discovery','Planning','Design','Development','Testing','Deployment'],
+                'benefits' => ['Requirement-driven architecture', 'Secure API development', 'Scalable database design', 'Maintenance support'],
+                'process' => ['Discovery', 'Planning', 'Design', 'Development', 'Testing', 'Deployment'],
                 'featured' => true, 'active' => true, 'sort_order' => 1,
             ],
             [
@@ -33,8 +33,8 @@ class WebsiteContentSeeder extends Seeder
                 'summary' => 'High-quality Android and iOS applications with a modern user experience.',
                 'description' => 'Cross-platform mobile application development for startups, enterprises and social-impact programmes.',
                 'icon' => '02',
-                'benefits' => ['Android and iOS','React Native expertise','API integration','Store deployment support'],
-                'process' => ['Requirement','Prototype','Development','Quality Assurance','Release'],
+                'benefits' => ['Android and iOS', 'React Native expertise', 'API integration', 'Store deployment support'],
+                'process' => ['Requirement', 'Prototype', 'Development', 'Quality Assurance', 'Release'],
                 'featured' => true, 'active' => true, 'sort_order' => 2,
             ],
             [
@@ -43,8 +43,8 @@ class WebsiteContentSeeder extends Seeder
                 'summary' => 'Responsive corporate websites, business portals and digital platforms.',
                 'description' => 'Fast, accessible and search-engine-ready websites with secure administration and content management.',
                 'icon' => '03',
-                'benefits' => ['Responsive design','SEO-ready structure','Admin panel','Performance optimisation'],
-                'process' => ['Content planning','UI design','Development','Testing','Launch'],
+                'benefits' => ['Responsive design', 'SEO-ready structure', 'Admin panel', 'Performance optimisation'],
+                'process' => ['Content planning', 'UI design', 'Development', 'Testing', 'Launch'],
                 'featured' => true, 'active' => true, 'sort_order' => 3,
             ],
             [
@@ -53,8 +53,8 @@ class WebsiteContentSeeder extends Seeder
                 'summary' => 'Deployment, hosting, backup and server optimisation for digital products.',
                 'description' => 'Production deployment, SSL, backups, monitoring and scalable server planning.',
                 'icon' => '04',
-                'benefits' => ['Secure deployment','Automated backup','Monitoring','Scaling plan'],
-                'process' => ['Assessment','Architecture','Migration','Monitoring'],
+                'benefits' => ['Secure deployment', 'Automated backup', 'Monitoring', 'Scaling plan'],
+                'process' => ['Assessment', 'Architecture', 'Migration', 'Monitoring'],
                 'featured' => true, 'active' => true, 'sort_order' => 4,
             ],
             [
@@ -63,8 +63,8 @@ class WebsiteContentSeeder extends Seeder
                 'summary' => 'Clear, attractive and user-focused interfaces for web and mobile products.',
                 'description' => 'Wireframes, design systems, prototypes and production-ready interface planning.',
                 'icon' => '05',
-                'benefits' => ['Brand consistency','Better usability','Responsive layouts','Reusable components'],
-                'process' => ['Research','Wireframe','Prototype','Validation'],
+                'benefits' => ['Brand consistency', 'Better usability', 'Responsive layouts', 'Reusable components'],
+                'process' => ['Research', 'Wireframe', 'Prototype', 'Validation'],
                 'featured' => true, 'active' => true, 'sort_order' => 5,
             ],
             [
@@ -73,8 +73,8 @@ class WebsiteContentSeeder extends Seeder
                 'summary' => 'Practical project planning, budgeting and technical architecture guidance.',
                 'description' => 'We help organisations convert ideas into implementable technology roadmaps.',
                 'icon' => '06',
-                'benefits' => ['Technical documentation','Budget estimation','Risk identification','Development roadmap'],
-                'process' => ['Consultation','Analysis','Recommendation','Roadmap'],
+                'benefits' => ['Technical documentation', 'Budget estimation', 'Risk identification', 'Development roadmap'],
+                'process' => ['Consultation', 'Analysis', 'Recommendation', 'Roadmap'],
                 'featured' => true, 'active' => true, 'sort_order' => 6,
             ],
         ];
@@ -90,8 +90,8 @@ class WebsiteContentSeeder extends Seeder
                 'category' => 'Social Impact and Animal Welfare',
                 'summary' => 'A coordinated animal rescue, veterinary support and case-monitoring platform.',
                 'description' => 'GauMitra connects citizens, rescue teams, veterinary professionals, gaushalas and authorised administrators through location-based reporting and transparent case status.',
-                'features' => ['GPS-based incident reporting','Photo and video evidence','District-wise case routing','Veterinary and gaushala coordination','Case status tracking','Government analytics dashboard'],
-                'technologies' => ['Laravel','React Native','React','MySQL','Google Maps'],
+                'features' => ['GPS-based incident reporting', 'Photo and video evidence', 'District-wise case routing', 'Veterinary and gaushala coordination', 'Case status tracking', 'Government analytics dashboard'],
+                'technologies' => ['Laravel', 'React Native', 'React', 'MySQL', 'Google Maps'],
                 'project_status' => 'Concept and Development',
                 'featured' => true, 'active' => true, 'sort_order' => 1,
             ]
@@ -104,8 +104,8 @@ class WebsiteContentSeeder extends Seeder
                 'category' => 'E-commerce and Subscription Delivery',
                 'summary' => 'Fresh pooja flower delivery, subscriptions, custom orders and event booking.',
                 'description' => 'Fulawala connects customers with scheduled flower delivery and provides digital management for subscriptions, custom orders, payments and event flower decoration.',
-                'features' => ['Daily flower subscription','Custom flower ordering','Event booking','Razorpay payments','Delivery management','Customer mobile application'],
-                'technologies' => ['Laravel','React Native','SQLite or MySQL','Razorpay'],
+                'features' => ['Daily flower subscription', 'Custom flower ordering', 'Event booking', 'Razorpay payments', 'Delivery management', 'Customer mobile application'],
+                'technologies' => ['Laravel', 'React Native', 'SQLite or MySQL', 'Razorpay'],
                 'project_status' => 'Active Development',
                 'featured' => true, 'active' => true, 'sort_order' => 2,
             ]
@@ -118,7 +118,7 @@ class WebsiteContentSeeder extends Seeder
                 'designation' => 'Director',
                 'review' => 'The team follows a clear requirement process and focuses on practical, maintainable digital solutions.',
                 'rating' => 5,
-                'active' => true,
+                'active' => false,
                 'sort_order' => 1,
             ]
         );
@@ -131,7 +131,7 @@ class WebsiteContentSeeder extends Seeder
                 'category' => 'Company',
                 'excerpt' => 'How structured planning, secure development and user-focused design improve digital projects.',
                 'content' => 'Successful digital products begin with a clear problem statement, measurable goals and maintainable architecture. Our approach combines documentation, interface design, secure backend development, testing and deployment planning.',
-                'tags' => ['technology','innovation','software'],
+                'tags' => ['technology', 'innovation', 'software'],
                 'status' => 'published',
                 'published_at' => now(),
             ]
@@ -139,12 +139,12 @@ class WebsiteContentSeeder extends Seeder
 
         $settings = [
             'company_name' => 'MAHAPRABHU TECH INNOVATION PRIVATE LIMITED',
-            'hero_title' => 'Technology that creates meaningful progress.',
-            'hero_subtitle' => 'We develop secure websites, mobile applications and digital platforms for businesses, institutions and social-impact initiatives.',
+            'hero_title' => '',
+            'hero_subtitle' => '',
             'company_email' => 'info@mahaprabhutech.com',
             'support_email' => 'support@mahaprabhutech.com',
-            'company_phone' => '+91 80181 98730',
-            'company_location' => 'Odisha, India',
+            'company_phone' => '+91 77357 76060',
+            'company_location' => 'Baulanga, Kujanga Block, Jagatsinghpur, Odisha 754141',
             'projects_count' => '10+',
             'solutions_count' => '6+',
             'seo_title' => 'Mahaprabhu Tech Innovation — Software, Web and Mobile Solutions',

@@ -12,6 +12,7 @@ export default {
     sort_order: 0,
   },
   fields: [
+    ['photo', 'Profile photo', 'image'],
     ['name', 'Customer name', 'text', true],
     ['organisation', 'Organisation', 'text'],
     ['designation', 'Designation', 'text'],

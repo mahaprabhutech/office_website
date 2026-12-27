@@ -20,7 +20,7 @@ return [
         ['columns' => ['service', 'project_type'], 'label' => 'Service / Project', 'type' => 'text', 'readonly' => true],
         ['columns' => ['budget', 'budget_range'], 'label' => 'Budget', 'type' => 'text', 'readonly' => true],
         ['columns' => ['message', 'requirements', 'description'], 'label' => 'Requirements', 'type' => 'textarea', 'readonly' => true, 'span' => 2],
-        ['columns' => ['status'], 'label' => 'Status', 'type' => 'select', 'options' => ['new' => 'New', 'reviewing' => 'Reviewing', 'quoted' => 'Quoted', 'accepted' => 'Accepted', 'closed' => 'Closed']],
-        ['columns' => ['admin_notes', 'notes'], 'label' => 'Admin Notes', 'type' => 'textarea', 'span' => 2],
+        ['columns' => ['status'], 'label' => 'Status', 'type' => 'select', 'options' => ['received' => 'Received', 'reviewing' => 'Reviewing', 'proposal_sent' => 'Proposal sent', 'rejected' => 'Rejected', 'accepted' => 'Accepted', 'closed' => 'Closed']],
+        ['columns' => ['internal_notes', 'admin_notes', 'notes'], 'label' => 'Admin Notes', 'type' => 'textarea', 'span' => 2],
     ],
 ];

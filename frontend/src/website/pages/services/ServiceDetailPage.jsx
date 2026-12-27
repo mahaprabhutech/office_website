@@ -1,22 +1,23 @@
-import { useEffect, useState } from 'react';
+import { useSite } from '@website/SiteContext';
+import { useEffect } from 'react';
+import { useRecord, media, coverFor } from '@website/utils/useCollection';
 import { Link, useParams } from 'react-router-dom';
-import api from '@website/services/api';
 import { fallbackServices } from '@website/data/fallback';
 import Loading from '@shared/components/Loading';
 
 export default function ServiceDetailPage() {
   const { slug } = useParams();
-  const [item, setItem] = useState(fallbackServices.find((x) => x.slug === slug));
-  const [loading, setLoading] = useState(!item);
-
+  const item = useRecord(
+    'services',
+    slug,
+    fallbackServices.find((item) => item.slug === slug),
+  );
+  const loading = item === undefined;
+  const { setArticle } = useSite();
   useEffect(() => {
-    api
-      .get(`/public/services/${slug}`)
-      .then((r) => setItem(r.data))
-      .catch(() => {})
-      .finally(() => setLoading(false));
-  }, [slug]);
-
+    setArticle(item);
+    return () => setArticle(null);
+  }, [item, setArticle]);
   if (loading) return <Loading />;
   if (!item) return <div className="empty-state">Service not found.</div>;
 
@@ -35,6 +36,7 @@ export default function ServiceDetailPage() {
       <section className="section">
         <div className="container detail-grid">
           <div>
+            {item.image && <img className="site-cover" src={media(item.image)} alt="" />}
             <h2>Service overview</h2>
             <p>{item.description || item.summary}</p>
             <h2>What you receive</h2>

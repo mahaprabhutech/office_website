@@ -8,7 +8,7 @@ return [
     'description' => 'Manage leadership and team profiles.',
     'search' => ['name', 'designation', 'position', 'bio'],
     'title_columns' => ['name', 'full_name'],
-    'status_columns' => ['status', 'is_active'],
+    'status_columns' => ['active', 'status', 'is_active'],
     'date_columns' => ['created_at'],
     'fields' => [
         ['columns' => ['name', 'full_name'], 'label' => 'Full Name', 'type' => 'text', 'required' => true],
@@ -20,6 +20,8 @@ return [
         ['columns' => ['bio', 'description'], 'label' => 'Profile / Bio', 'type' => 'textarea', 'span' => 2],
         ['columns' => ['sort_order', 'display_order', 'order'], 'label' => 'Display Order', 'type' => 'number'],
         ['columns' => ['status'], 'label' => 'Status', 'type' => 'select', 'options' => ['active' => 'Active', 'inactive' => 'Inactive']],
-        ['columns' => ['is_active'], 'label' => 'Active', 'type' => 'boolean'],
+        ['columns' => ['active', 'is_active'], 'label' => 'Active', 'type' => 'boolean'],
+        ['columns' => ['department'], 'label' => 'Department', 'type' => 'text'],
+        ['columns' => ['skills'], 'label' => 'Skills', 'type' => 'list'],
     ],
 ];

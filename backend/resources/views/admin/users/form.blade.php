@@ -54,8 +54,8 @@
             <div class="form-group">
                 <label for="status">Account status <i>*</i></label>
                 <select id="status" name="status" required class="@error('status') is-invalid @enderror">
-                    <option value="active" @selected(old('status', $user->status ?? 'active') === 'active')>Active</option>
-                    <option value="inactive" @selected(old('status', $user->status ?? '') === 'inactive')>Inactive</option>
+                    <option value="active" @selected(old('status', ($user->status ?? (($user->is_active ?? true) ? 'active' : 'inactive'))) === 'active')>Active</option>
+                    <option value="inactive" @selected(old('status', ($user->status ?? (($user->is_active ?? true) ? 'active' : 'inactive'))) === 'inactive')>Inactive</option>
                 </select>
                 @error('status')<small class="field-error">{{ $message }}</small>@enderror
             </div>

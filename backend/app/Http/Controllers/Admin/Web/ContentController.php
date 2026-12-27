@@ -17,9 +17,7 @@ use Throwable;
 
 class ContentController extends Controller
 {
-    public function __construct(private readonly AdminModuleRegistry $registry)
-    {
-    }
+    public function __construct(private readonly AdminModuleRegistry $registry) {}
 
     public function index(Request $request, string $module): View
     {
@@ -56,7 +54,7 @@ class ContentController extends Controller
             ->withQueryString();
 
         $displayFields = collect($definition['fields'])
-            ->filter(fn (array $field): bool => !in_array($field['type'] ?? 'text', ['richtext', 'textarea', 'file'], true))
+            ->filter(fn (array $field): bool => ! in_array($field['type'] ?? 'text', ['richtext', 'textarea', 'file'], true))
             ->take(4)
             ->values()
             ->all();
@@ -98,6 +96,9 @@ class ContentController extends Controller
             $data['updated_at'] = now();
         }
 
+        if ($module === 'blog-posts' && in_array('user_id', $definition['columns'], true)) {
+            $data['user_id'] = session('admin_user_id');
+        }
         $id = DB::table($definition['table'])->insertGetId($data);
 
         AdminActivity::record(
@@ -170,6 +171,9 @@ class ContentController extends Controller
     {
         $definition = $this->registry->get($module);
         $this->registry->assertWritable($definition, 'delete');
+        if ($module === 'jobs' && DB::table('job_applications')->where('job_id', $id)->exists()) {
+            return back()->with('error', 'This vacancy has applications. Hide it instead of deleting it.');
+        }
         $record = $this->findRecord($definition, $id);
 
         foreach ($definition['fields'] as $field) {
@@ -178,7 +182,7 @@ class ContentController extends Controller
             }
 
             $path = $record->{$field['column']} ?? null;
-            if ($path && !Str::startsWith((string) $path, ['http://', 'https://'])) {
+            if ($path && ! Str::startsWith((string) $path, ['http://', 'https://'])) {
                 Storage::disk('public')->delete($this->storagePath((string) $path));
             }
         }
@@ -224,7 +228,7 @@ class ContentController extends Controller
             $column = $field['column'];
             $type = $field['type'] ?? 'text';
             $isFile = in_array($type, ['image', 'file'], true);
-            $required = (bool) ($field['required'] ?? false) && !$isFile;
+            $required = (bool) ($field['required'] ?? false) && ! $isFile;
 
             $fieldRules = [$required ? 'required' : 'nullable'];
 
@@ -256,7 +260,7 @@ class ContentController extends Controller
                 if (isset($field['max'])) {
                     $fieldRules[] = 'max:'.$field['max'];
                 }
-            } elseif ($type === 'select' && !empty($field['options'])) {
+            } elseif ($type === 'select' && ! empty($field['options'])) {
                 $fieldRules[] = Rule::in(array_keys($field['options']));
             } else {
                 $fieldRules[] = in_array($type, ['textarea', 'richtext'], true) ? 'max:100000' : 'max:2000';
@@ -286,16 +290,17 @@ class ContentController extends Controller
 
             if ($type === 'boolean') {
                 $data[$column] = $request->boolean($column);
+
                 continue;
             }
 
             if (in_array($type, ['image', 'file'], true)) {
-                if (!$request->hasFile($column)) {
+                if (! $request->hasFile($column)) {
                     continue;
                 }
 
                 $oldPath = $existing?->{$column} ?? null;
-                if ($oldPath && !Str::startsWith((string) $oldPath, ['http://', 'https://'])) {
+                if ($oldPath && ! Str::startsWith((string) $oldPath, ['http://', 'https://'])) {
                     Storage::disk('public')->delete($this->storagePath((string) $oldPath));
                 }
 
@@ -303,6 +308,7 @@ class ContentController extends Controller
                     $this->registry->uploadDirectory($definition['key'], $column),
                     'public'
                 );
+
                 continue;
             }
 
@@ -313,6 +319,7 @@ class ContentController extends Controller
                     fn (string $item): bool => $item !== ''
                 ));
                 $data[$column] = $items ? json_encode($items, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) : null;
+
                 continue;
             }
 
@@ -323,7 +330,12 @@ class ContentController extends Controller
                     $value = trim($value);
                 }
 
-                $data[$column] = $value === '' ? null : $value;
+                if ($value === null || $value === '') {
+                    $value = match ($column) {
+                        'sort_order' => 0,'openings' => 1,'rating' => 5,default => null
+                    };
+                }
+                $data[$column] = $value;
             }
         }
 
@@ -350,7 +362,7 @@ class ContentController extends Controller
                 $query->where('id', '!=', $ignoreId);
             }
 
-            if (!$query->exists()) {
+            if (! $query->exists()) {
                 return $candidate;
             }
 
@@ -361,7 +373,7 @@ class ContentController extends Controller
     private function findRecord(array $definition, int $id): object
     {
         $record = DB::table($definition['table'])->where('id', $id)->first();
-        abort_if(!$record, 404, "{$definition['singular']} not found.");
+        abort_if(! $record, 404, "{$definition['singular']} not found.");
 
         return $record;
     }
@@ -369,12 +381,12 @@ class ContentController extends Controller
     private function gallery(array $definition, int $id): array
     {
         $table = $definition['gallery_table'] ?? null;
-        if (!$table || !Schema::hasTable($table)) {
+        if (! $table || ! Schema::hasTable($table)) {
             return [];
         }
 
         $foreignKey = $this->galleryForeignKey($table);
-        if (!$foreignKey) {
+        if (! $foreignKey) {
             return [];
         }
 

@@ -1,21 +1,198 @@
-.admin-status {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 999px;
-  background: var(--brand-red-soft);
-  color: var(--brand-red-dark);
-  padding: 6px 11px;
-  font-size: 0.72rem;
-  font-weight: 800;
-  text-transform: capitalize;
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/newsreader';
+@import '@fontsource-variable/newsreader/wght-italic.css';
+:is(.admin-shell, .admin-login-page) {
+  --paper: #f6f6f7;
+  --line: #e7e6e9;
+  --quiet: #72727c;
+  --accent: #ce3825;
+  --tone: #1e1c20;
+  --warm: #fff1e9;
+  --display: 'Newsreader Variable', Georgia, serif;
+  font:
+    480 14px/1.45 'DM Sans Variable',
+    sans-serif;
+  color: var(--tone);
+  background: var(--paper);
+  min-height: 100dvh;
 }
-.admin-field,
-.admin-login-card label {
+:is(.admin-shell, .admin-login-page) :is(h1, h2, h3, p) {
+  margin: 0;
+  font-family: inherit;
+  line-height: 1.22;
+  color: inherit;
+  letter-spacing: -0.035em;
+}
+:is(.admin-shell, .admin-login-page) h1 {
+  font-size: clamp(28px, 3vw, 36px);
+  font-weight: 720;
+}
+:is(.admin-shell, .admin-login-page) h2 {
+  font-size: 20px;
+  font-weight: 680;
+}
+:is(.admin-shell, .admin-login-page) p {
+  line-height: 1.6;
+  color: var(--quiet);
+  letter-spacing: 0;
+}
+:is(.admin-shell, .admin-login-page) svg {
+  height: 18px;
+  width: 18px;
+  flex: none;
+  stroke-width: 1.8;
+}
+:is(.admin-shell, .admin-login-page) button {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  padding: 0;
+}
+:is(.admin-shell, .admin-login-page) :is(a, button) {
+  transition:
+    color 0.18s,
+    background 0.18s,
+    border-color 0.18s,
+    box-shadow 0.18s;
+}
+:is(.admin-shell, .admin-login-page) :disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+:is(.admin-shell, .admin-login-page) :is(input, select, textarea) {
+  font: inherit;
+  padding: 10px 12px;
+  border-radius: 9px;
+  min-height: 43px;
+  min-width: 0;
+  width: 100%;
+  outline: none;
+  border: 1px solid #dadadf;
+  background: white;
+  color: var(--tone);
+  box-shadow: 0 1px 2px #14111d04;
+}
+:is(.admin-shell, .admin-login-page) :is(input, select, textarea):focus {
+  border-color: #d95a45;
+  box-shadow: 0 0 0 3px #d95a451a;
+}
+:is(.admin-shell, .admin-login-page) :is(a, button):focus-visible {
+  outline: 3px solid #e88a69;
+  outline-offset: 3px;
+}
+.admin-shell textarea {
+  resize: vertical;
+}
+.desk-actions,
+.desk-btn,
+.tool-btn,
+.visit-site,
+.desk-pager,
+.desk-filters,
+.desk-card-head,
+.admin-page-heading,
+.desk-person,
+.desk-line,
+.admin-user,
+.admin-topbar,
+.desk-find,
+.desk-wordmark,
+.admin-logout,
+.desk-wordmark a,
+.login-input,
+.login-back {
   display: flex;
-  flex-direction: column;
-  gap: 7px;
-  margin-bottom: 18px;
-  color: var(--ink-2);
-  font-size: 0.86rem;
-  font-weight: 750;
+  align-items: center;
+  gap: 10px;
+}
+.desk-actions {
+  flex-wrap: wrap;
+}
+:is(.admin-shell, .admin-login-page) .desk-btn {
+  border: 1px solid transparent;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--accent);
+  color: white;
+  justify-content: center;
+  font-weight: 650;
+  box-shadow: 0 2px 4px #531b1010;
+  min-height: 42px;
+  line-height: 1.35;
+  white-space: nowrap;
+  width: fit-content;
+}
+:is(.admin-shell, .admin-login-page) .desk-btn:hover {
+  background: #ad2c1a;
+}
+.admin-shell .desk-btn.light {
+  background: white;
+  color: #414044;
+  border-color: #e2e1e4;
+}
+.admin-shell .desk-btn.glass {
+  background: #ffffff0e;
+  border-color: #ffffff54;
+}
+.admin-shell .desk-btn.glass:hover {
+  background: #ffffff22;
+}
+:is(.admin-shell, .admin-login-page) .tool-btn {
+  border: 1px solid var(--line);
+  justify-content: center;
+  height: 35px;
+  width: 35px;
+  flex: none;
+  color: #565660;
+  border-radius: 9px;
+}
+.admin-shell .tool-btn svg {
+  width: 16px;
+}
+:is(.admin-shell, .admin-login-page) .tool-btn:hover,
+.admin-shell .desk-btn.light:hover {
+  background: #f4f3f5;
+  color: var(--tone);
+}
+.admin-shell .tool-btn.danger:hover {
+  background: #fff1ee;
+  color: var(--accent);
+  border-color: #ffd1c7;
+}
+.admin-alert {
+  background: #fff1eb;
+  color: #a52a1f;
+  border-radius: 10px;
+  margin: 12px 0;
+  padding: 13px 15px;
+  overflow-wrap: anywhere;
+}
+.admin-alert.ok {
+  background: #e3f6eb;
+  color: #156544;
+}
+.admin-empty {
+  text-align: center;
+  padding: 36px 18px;
+  color: var(--quiet);
+}
+.admin-empty > svg {
+  width: 28px;
+  height: 28px;
+  color: #aaa7ae;
+}
+.admin-empty h3 {
+  font-size: 16px;
+  margin: 9px 0 4px;
+}
+.admin-empty .desk-btn {
+  margin: 16px auto 0;
+}
+.admin-shell small,
+.admin-login-page small {
+  font-size: 12px;
+  display: block;
+  color: var(--quiet);
+  font-weight: 500;
+  letter-spacing: 0;
 }

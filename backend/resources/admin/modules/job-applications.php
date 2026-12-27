@@ -20,7 +20,7 @@ return [
         ['columns' => ['experience', 'experience_years'], 'label' => 'Experience', 'type' => 'text', 'readonly' => true],
         ['columns' => ['resume', 'resume_path', 'cv'], 'label' => 'Resume', 'type' => 'file', 'readonly' => true],
         ['columns' => ['cover_letter', 'message'], 'label' => 'Cover Letter', 'type' => 'textarea', 'readonly' => true, 'span' => 2],
-        ['columns' => ['status'], 'label' => 'Status', 'type' => 'select', 'options' => ['new' => 'New', 'reviewing' => 'Reviewing', 'shortlisted' => 'Shortlisted', 'interview' => 'Interview', 'selected' => 'Selected', 'rejected' => 'Rejected']],
-        ['columns' => ['admin_notes', 'notes'], 'label' => 'Admin Notes', 'type' => 'textarea', 'span' => 2],
+        ['columns' => ['status'], 'label' => 'Status', 'type' => 'select', 'options' => ['received' => 'Received', 'shortlisted' => 'Shortlisted', 'interview' => 'Interview', 'selected' => 'Selected', 'rejected' => 'Rejected']],
+        ['columns' => ['internal_notes', 'admin_notes', 'notes'], 'label' => 'Admin Notes', 'type' => 'textarea', 'span' => 2],
     ],
 ];

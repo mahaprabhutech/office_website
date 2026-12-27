@@ -47,7 +47,7 @@
                         </div>
                     </td>
                     <td><span class="role-badge">{{ ($user->role ?? 'admin') === 'super_admin' ? 'Super Admin' : 'Admin' }}</span></td>
-                    <td><span class="status-badge {{ ($user->status ?? 'active') === 'active' ? 'status-active' : 'status-inactive' }}">{{ ucfirst($user->status ?? 'active') }}</span></td>
+                    <td><span class="status-badge {{ (($user->status ?? (($user->is_active ?? true) ? 'active' : 'inactive'))) === 'active' ? 'status-active' : 'status-inactive' }}">{{ ucfirst(($user->status ?? (($user->is_active ?? true) ? 'active' : 'inactive'))) }}</span></td>
                     <td><span class="date-cell">{{ isset($user->last_login_at) && $user->last_login_at ? \Illuminate\Support\Carbon::parse($user->last_login_at)->format('d M Y, h:i A') : 'Never' }}</span></td>
                     <td class="cell-actions">
                         <div class="table-actions">

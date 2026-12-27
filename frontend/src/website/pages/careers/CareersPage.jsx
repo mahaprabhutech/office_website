@@ -1,17 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useCollection } from '@website/utils/useCollection';
+import { useState } from 'react';
 import api from '@website/services/api';
 import PageHero from '@website/components/PageHero';
-
-const fallback = [
-  {
-    id: 1,
-    title: 'React / React Native Developer',
-    department: 'Engineering',
-    employment_type: 'Full Time',
-    location: 'Odisha / Hybrid',
-    description: 'Build responsive React interfaces and mobile application features.',
-  },
-];
 
 const initialApplication = {
   name: '',
@@ -27,16 +17,10 @@ const initialApplication = {
 };
 
 export default function CareersPage() {
-  const [jobs, setJobs] = useState(fallback);
+  const jobs = useCollection('jobs');
   const [selected, setSelected] = useState(null);
   const [form, setForm] = useState(initialApplication);
   const [status, setStatus] = useState('');
-  useEffect(() => {
-    api
-      .get('/public/jobs')
-      .then((r) => setJobs(r.data))
-      .catch(() => {});
-  }, []);
 
   const apply = async (event) => {
     event.preventDefault();
@@ -69,17 +53,40 @@ export default function CareersPage() {
     <>
       <PageHero
         eyebrow="Careers"
-        title="Build meaningful digital products with us."
-        text="We value learning, ownership, clear communication and responsible engineering."
+        title="Work with us."
+        text="Help build software for farmers, rescue workers and the organisations that support them. Explore our current openings."
       />
       <section className="section">
         <div className="container jobs-list">
-          {jobs.map((job) => (
+          {jobs && !jobs.length && <p>There are no open positions at the moment.</p>}
+          {jobs?.map((job) => (
             <article key={job.id}>
               <div>
                 <span>{job.department}</span>
                 <h3>{job.title}</h3>
                 <p>{job.description}</p>
+                <details>
+                  <summary>Position details</summary>
+                  {[
+                    ['Qualification', job.qualification],
+                    ['Experience', job.experience],
+                    ['Skills', job.skills?.join(', ')],
+                    ['Salary', job.salary_range],
+                    ['Openings', job.openings],
+                    ['Apply by', job.deadline?.slice(0, 10)],
+                  ].map(([label, value]) =>
+                    value ? (
+                      <p key={label}>
+                        <b>{label}</b> · {value}
+                      </p>
+                    ) : null,
+                  )}
+                  <ul>
+                    {job.responsibilities?.map((v) => (
+                      <li key={v}>{v}</li>
+                    ))}
+                  </ul>
+                </details>
               </div>
               <div>
                 <b>{job.employment_type}</b>

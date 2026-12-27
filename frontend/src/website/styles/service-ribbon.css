@@ -1,0 +1,87 @@
+.service-ribbon {
+  position: relative;
+  z-index: 1;
+  background: #47130f;
+  border-block: 1px solid #ba763e;
+  color: #fff9ee;
+  overflow: hidden;
+  padding: 0;
+  display: flex;
+  isolation: isolate;
+}
+.ribbon-track,
+.ribbon-set,
+.ribbon-set a {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  flex: none;
+}
+.public-site[data-motion='on'] .service-ribbon:not(:has(:focus-visible)):after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #47130f, transparent 3% 97%, #47130f);
+}
+.ribbon-track {
+  animation: travel 84s linear infinite;
+}
+.ribbon-set a {
+  gap: 13px;
+  min-height: clamp(69px, 5.25vw, 86px);
+  font-size: clamp(17px, 1.31vw, 23px);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  white-space: nowrap;
+}
+.ribbon-set svg {
+  color: #ffbc61;
+  width: 1.3em;
+  height: 1.3em;
+}
+.ribbon-spark {
+  margin: 0 2.2vw 0 calc(2.2vw - 13px);
+  color: #f0b060;
+  font-size: 15px;
+}
+.ribbon-set a:hover {
+  color: #ffbb83;
+}
+.ribbon-set a:focus-visible {
+  outline-offset: -3px;
+}
+.service-ribbon:hover .ribbon-track {
+  animation-play-state: paused;
+}
+.service-ribbon:has(:focus-visible),
+.public-site[data-motion='off'] .service-ribbon {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.service-ribbon:has(:focus-visible) .ribbon-track,
+.public-site[data-motion='off'] .ribbon-track {
+  animation: none;
+  padding-left: var(--gutter);
+}
+.service-ribbon:has(:focus-visible) [aria-hidden='true']:is(a, .ribbon-set) {
+  display: none;
+}
+@keyframes travel {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (max-width: 760px) {
+  .ribbon-spark {
+    margin: 0 25px 0 12px;
+  }
+  .ribbon-set a {
+    min-height: 60px;
+    font-size: 16px;
+  }
+}

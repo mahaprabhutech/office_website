@@ -40,6 +40,7 @@ class AdminUserController extends Controller
     public function create(): View
     {
         $this->ensureSuperAdmin();
+
         return view('admin.users.form', ['user' => null]);
     }
 
@@ -57,6 +58,9 @@ class AdminUserController extends Controller
 
         if (in_array('role', $columns, true)) {
             $payload['role'] = $data['role'];
+        }
+        if (in_array('is_active', $columns, true)) {
+            $payload['is_active'] = $data['status'] === 'active';
         }
         if (in_array('status', $columns, true)) {
             $payload['status'] = $data['status'];
@@ -82,6 +86,7 @@ class AdminUserController extends Controller
     public function edit(int $user): View
     {
         $this->ensureSuperAdmin();
+
         return view('admin.users.form', ['user' => $this->find($user)]);
     }
 
@@ -97,11 +102,14 @@ class AdminUserController extends Controller
             'email' => strtolower(trim($data['email'])),
         ];
 
-        if (!empty($data['password'])) {
+        if (! empty($data['password'])) {
             $payload['password'] = Hash::make($data['password']);
         }
         if (in_array('role', $columns, true)) {
             $payload['role'] = $data['role'];
+        }
+        if (in_array('is_active', $columns, true)) {
+            $payload['is_active'] = $data['status'] === 'active';
         }
         if (in_array('status', $columns, true)) {
             $payload['status'] = $data['status'];
@@ -111,7 +119,13 @@ class AdminUserController extends Controller
         }
 
         if ((int) session('admin_user_id') === $user) {
-            $payload['status'] = 'active';
+            if (in_array('status', $columns, true)) {
+                $payload['status'] = 'active';
+            }
+            if (in_array('is_active', $columns, true)) {
+                $payload['is_active'] = true;
+            }
+            $payload['role'] = $existing->role;
             session([
                 'admin_user_name' => $payload['name'],
                 'admin_user_email' => $payload['email'],

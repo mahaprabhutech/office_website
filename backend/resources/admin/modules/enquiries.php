@@ -20,7 +20,7 @@ return [
         ['columns' => ['service'], 'label' => 'Interested Service', 'type' => 'text', 'readonly' => true],
         ['columns' => ['budget_range', 'budget'], 'label' => 'Budget Range', 'type' => 'text', 'readonly' => true],
         ['columns' => ['message'], 'label' => 'Message', 'type' => 'textarea', 'readonly' => true, 'span' => 2],
-        ['columns' => ['status'], 'label' => 'Status', 'type' => 'select', 'options' => ['new' => 'New', 'contacted' => 'Contacted', 'qualified' => 'Qualified', 'closed' => 'Closed', 'spam' => 'Spam']],
-        ['columns' => ['admin_notes', 'notes'], 'label' => 'Admin Notes', 'type' => 'textarea', 'span' => 2],
+        ['columns' => ['status'], 'label' => 'Status', 'type' => 'select', 'options' => ['new' => 'New', 'contacted' => 'Contacted', 'qualified' => 'Qualified', 'closed' => 'Closed', 'converted' => 'Converted']],
+        ['columns' => ['internal_notes', 'admin_notes', 'notes'], 'label' => 'Admin Notes', 'type' => 'textarea', 'span' => 2],
     ],
 ];

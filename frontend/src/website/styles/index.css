@@ -1,3 +1,4 @@
+@import './foundation.css';
 @import './navigation.css';
 @import './cards.css';
 @import './footer.css';
@@ -16,3 +17,8 @@
 @import './product-portfolio.css';
 @import './spiritual-purpose.css';
 @import './technology-security.css';
+
+@import './showcase.css';
+@import './heritage.css';
+@import './emblem.css';
+@import './service-ribbon.css';

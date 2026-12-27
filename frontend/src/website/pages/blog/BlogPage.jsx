@@ -1,29 +1,27 @@
-import { useEffect, useState } from 'react';
+import { useCollection, media } from '@website/utils/useCollection';
 import { Link } from 'react-router-dom';
-import api from '@website/services/api';
+
 import { fallbackPosts } from '@website/data/fallback';
 import PageHero from '@website/components/PageHero';
 
 export default function BlogPage() {
-  const [posts, setPosts] = useState(fallbackPosts);
-  useEffect(() => {
-    api
-      .get('/public/posts')
-      .then((r) => setPosts(r.data.data || r.data))
-      .catch(() => {});
-  }, []);
-
+  const rows = useCollection('posts', fallbackPosts);
+  const posts = rows || [];
   return (
     <>
       <PageHero
-        eyebrow="Insights and updates"
-        title="Ideas, company news and practical technology guidance."
-        text="Read about product planning, software development and digital innovation."
+        eyebrow="Insights"
+        title="Notes from our team."
+        text="Explore company news and practical advice on planning, building and launching software."
       />
       <section className="section section--soft">
         <div className="container blog-grid">
+          {!posts.length && <p>{rows ? 'No posts published yet.' : 'Loading…'}</p>}
           {posts.map((post) => (
             <article className="blog-card" key={post.id}>
+              {post.featured_image && (
+                <img className="site-cover" src={media(post.featured_image)} alt="" loading="lazy" />
+              )}
               <span>{post.category}</span>
               <h3>{post.title}</h3>
               <p>{post.excerpt}</p>

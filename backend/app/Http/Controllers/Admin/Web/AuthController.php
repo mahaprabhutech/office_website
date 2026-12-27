@@ -29,7 +29,7 @@ class AuthController extends Controller
             'password' => ['required', 'string', 'max:255'],
         ]);
 
-        if (!Schema::hasTable('users')) {
+        if (! Schema::hasTable('users')) {
             return back()
                 ->withInput($request->only('email'))
                 ->with('error', 'The users table is unavailable. Run the migrations first.');
@@ -41,13 +41,16 @@ class AuthController extends Controller
             $query->whereIn('role', ['admin', 'super_admin']);
         }
 
+        if (Schema::hasColumn('users', 'is_active')) {
+            $query->where('is_active', true);
+        }
         $user = $query->first();
 
         $isInactive = $user
             && Schema::hasColumn('users', 'status')
             && strtolower((string) $user->status) !== 'active';
 
-        if (!$user || $isInactive || !Hash::check($credentials['password'], (string) $user->password)) {
+        if (! $user || $isInactive || ! Hash::check($credentials['password'], (string) $user->password)) {
             return back()
                 ->withInput($request->only('email'))
                 ->withErrors(['email' => 'The administrator email or password is incorrect.']);

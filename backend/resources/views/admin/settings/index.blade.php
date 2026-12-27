@@ -18,7 +18,7 @@
         <span>The <code>site_settings</code> table needs key/value columns. Supported names are key, setting_key or name and value, setting_value or content.</span>
     </div>
 @else
-<form method="POST" action="{{ route('admin.settings.update') }}" class="settings-layout">
+<form method="POST" enctype="multipart/form-data" action="{{ route('admin.settings.update') }}" class="settings-layout">
     @csrf
     @method('PUT')
 
@@ -45,6 +45,12 @@
                             <label for="setting-{{ $key }}">{{ $definition['label'] }}</label>
                             @if(($definition['type'] ?? 'text') === 'textarea')
                                 <textarea id="setting-{{ $key }}" name="{{ $key }}" rows="5" class="@error($key) is-invalid @enderror">{{ old($key, $values[$key] ?? '') }}</textarea>
+                            @elseif($definition['type']==='image')
+                                @if(!empty($values[$key]))
+                                  <img src="{{ str_starts_with($values[$key], 'website/') ? asset('storage/'.$values[$key]) : $values[$key] }}" style="max-height:100px;max-width:100%;object-fit:contain" alt="">
+                                  <label><input type="checkbox" name="remove_{{ $key }}" value="1"> Restore default</label>
+                                @endif
+                                <input type="file" id="setting-{{ $key }}" name="{{ $key }}" accept="image/png,image/jpeg,image/webp">
                             @else
                                 <input
                                     id="setting-{{ $key }}"

@@ -1,8 +1,8 @@
 # File map
 
-Use this index to find a file from the previous ZIP. Each link opens the replacement within the extracted project. Unlisted application paths are unchanged. A file with several replacements was split by responsibility.
+Use this index to find a file from the original unorganized ZIP. Each link opens the replacement within the extracted project. Unlisted application paths are unchanged. A file with several replacements was split by responsibility.
 
-[Feature guide](../README.md) · [Setup](SETUP.md)
+[Feature guide](../README.md) · [New website files](WEBSITE-DESIGN.md) · [Setup](SETUP.md)
 
 ## React website and shared code
 

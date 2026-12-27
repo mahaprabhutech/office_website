@@ -1,3 +1,4 @@
+import { useSite } from '@website/SiteContext';
 import PageHero from '@website/components/PageHero';
 import SectionTitle from '@website/components/SectionTitle';
 
@@ -146,12 +147,13 @@ const incidentSteps = [
 ];
 
 export default function TechnologySecurityPage() {
+  const { settings } = useSite();
   return (
     <>
       <PageHero
-        eyebrow="Technology operations & protection"
-        title="GPS-verified operations and layered data protection."
-        text="See how Mahaprabhu Tech Innovation Private Limited manages animal-ambulance GPS tracking and the security, backup and recovery controls used for company-managed digital systems."
+        eyebrow="Technology and security"
+        title="GPS tracking and data protection."
+        text="Learn how we track animal ambulances and how we manage access, backups and data recovery."
       />
 
       <section className="tech-docbar">
@@ -183,284 +185,296 @@ export default function TechnologySecurityPage() {
         </div>
       </section>
 
-      <section className="section" id="gps-tracking">
-        <div className="container">
-          <SectionTitle
-            eyebrow="GPS ambulance tracking"
-            title="How GPS works in our company-managed system."
-            text="The approved GPS device, emergency case, ambulance, trip and Medical Admin dashboard remain linked from dispatch through completion."
-          />
+      {settings.tech_copy ? (
+        <section className="section container">
+          <p className="site-copy">{settings.tech_copy}</p>
+        </section>
+      ) : (
+        <>
+          <section className="section" id="gps-tracking">
+            <div className="container">
+              <SectionTitle
+                eyebrow="GPS ambulance tracking"
+                title="How GPS works in our company-managed system."
+                text="The approved GPS device, emergency case, ambulance, trip and Medical Admin dashboard remain linked from dispatch through completion."
+              />
 
-          <div className="gps-workflow" aria-label="GPS ambulance tracking workflow">
-            {gpsSteps.map((step, index) => (
-              <article className="gps-step" key={step.number}>
-                <div className="gps-step__top">
-                  <span>{step.number}</span>
-                  {index < gpsSteps.length - 1 && <b aria-hidden="true">→</b>}
-                </div>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </article>
-            ))}
-          </div>
+              <div className="gps-workflow" aria-label="GPS ambulance tracking workflow">
+                {gpsSteps.map((step, index) => (
+                  <article className="gps-step" key={step.number}>
+                    <div className="gps-step__top">
+                      <span>{step.number}</span>
+                      {index < gpsSteps.length - 1 && <b aria-hidden="true">→</b>}
+                    </div>
+                    <h3>{step.title}</h3>
+                    <p>{step.text}</p>
+                  </article>
+                ))}
+              </div>
 
-          <div className="gps-status-strip">
-            <strong>Operational journey</strong>
-            <span>EN ROUTE → ARRIVED → RESCUE / TREATMENT → TRANSPORT (IF REQUIRED) → COMPLETED</span>
-          </div>
+              <div className="gps-status-strip">
+                <strong>Operational journey</strong>
+                <span>
+                  EN ROUTE → ARRIVED → RESCUE / TREATMENT → TRANSPORT (IF REQUIRED) → COMPLETED
+                </span>
+              </div>
 
-          <div className="tech-note">
-            <strong>Control boundary:</strong> GPS location verifies vehicle movement. Rescue decisions
-            and case-status actions remain with authorized officials and staff. Registered GPS devices
-            are mapped to approved ambulances; unknown device IDs can be rejected or flagged. A
-            180-second stale threshold is recommended for highlighting delayed GPS updates.
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--soft">
-        <div className="container">
-          <SectionTitle
-            eyebrow="Operational visibility"
-            title="What the GPS system captures."
-            text="The system combines live movement with case and trip records so authorized teams can review operations and produce traceable MIS."
-          />
-
-          <div className="tech-card-grid tech-card-grid--five">
-            {capturedData.map(([title, text], index) => (
-              <article className="tech-info-card" key={title}>
-                <span>{String(index + 1).padStart(2, '0')}</span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--dark">
-        <div className="container">
-          <SectionTitle
-            eyebrow="Company management"
-            title="How Mahaprabhu Tech manages the technology layer."
-            text="The company role covers platform operation, GPS integration, monitoring, security, backup, technical support and authorized reporting."
-          />
-
-          <div className="responsibility-grid">
-            {gpsResponsibilities.map(([title, text]) => (
-              <article key={title}>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-
-          <div className="daily-cycle">
-            <h3>Daily operating cycle</h3>
-            <div>
-              <span>
-                <b>Morning</b> Verify server/API, GPS feed, backup success and offline vehicles.
-              </span>
-              <span>
-                <b>During operations</b> Monitor live locations, case-linked trips and GPS exceptions.
-              </span>
-              <span>
-                <b>Incident</b> Log → diagnose → coordinate/escalate → resolve → verify closure.
-              </span>
-              <span>
-                <b>End of day</b> Verify completed trips, GPS exceptions and backup status.
-              </span>
-              <span>
-                <b>Periodic</b> Submit authorized MIS and test backup restoration.
-              </span>
+              <div className="tech-note">
+                <strong>Control boundary:</strong> GPS location verifies vehicle movement. Rescue
+                decisions and case-status actions remain with authorized officials and staff. Registered
+                GPS devices are mapped to approved ambulances; unknown device IDs can be rejected or
+                flagged. A 180-second stale threshold is recommended for highlighting delayed GPS
+                updates.
+              </div>
             </div>
-          </div>
-        </div>
-      </section>
+          </section>
 
-      <section className="section" id="data-security">
-        <div className="container">
-          <SectionTitle
-            eyebrow="Data security"
-            title="How we protect company-managed data."
-            text="Our security plan uses layered access, encryption, application controls, monitoring, backups and tested recovery procedures to protect confidentiality, integrity and availability."
-          />
+          <section className="section section--soft">
+            <div className="container">
+              <SectionTitle
+                eyebrow="Operational visibility"
+                title="What the GPS system captures."
+                text="The system combines live movement with case and trip records so authorized teams can review operations and produce traceable MIS."
+              />
 
-          <div className="security-grid">
-            {securityControls.map(([title, text], index) => (
-              <article className="security-card" key={title}>
-                <span>{String(index + 1).padStart(2, '0')}</span>
+              <div className="tech-card-grid tech-card-grid--five">
+                {capturedData.map(([title, text], index) => (
+                  <article className="tech-info-card" key={title}>
+                    <span>{String(index + 1).padStart(2, '0')}</span>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="section section--dark">
+            <div className="container">
+              <SectionTitle
+                eyebrow="Company management"
+                title="How Mahaprabhu Tech manages the technology layer."
+                text="The company role covers platform operation, GPS integration, monitoring, security, backup, technical support and authorized reporting."
+              />
+
+              <div className="responsibility-grid">
+                {gpsResponsibilities.map(([title, text]) => (
+                  <article key={title}>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </article>
+                ))}
+              </div>
+
+              <div className="daily-cycle">
+                <h3>Daily operating cycle</h3>
                 <div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
+                  <span>
+                    <b>Morning</b> Verify server/API, GPS feed, backup success and offline vehicles.
+                  </span>
+                  <span>
+                    <b>During operations</b> Monitor live locations, case-linked trips and GPS
+                    exceptions.
+                  </span>
+                  <span>
+                    <b>Incident</b> Log → diagnose → coordinate/escalate → resolve → verify closure.
+                  </span>
+                  <span>
+                    <b>End of day</b> Verify completed trips, GPS exceptions and backup status.
+                  </span>
+                  <span>
+                    <b>Periodic</b> Submit authorized MIS and test backup restoration.
+                  </span>
                 </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+              </div>
+            </div>
+          </section>
 
-      <section className="section section--soft">
-        <div className="container recovery-grid">
-          <div>
-            <SectionTitle
-              eyebrow="Backup & disaster recovery"
-              title="Backups are useful only when recovery is proven."
-              text="Our plan follows a 3-2-1-oriented approach where practical: multiple copies of critical data, more than one storage location or class, and a logically separate recovery copy for major incidents."
-            />
+          <section className="section" id="data-security">
+            <div className="container">
+              <SectionTitle
+                eyebrow="Data security"
+                title="How we protect company-managed data."
+                text="Our security plan uses layered access, encryption, application controls, monitoring, backups and tested recovery procedures to protect confidentiality, integrity and availability."
+              />
 
-            <div className="recovery-list">
-              {recoveryItems.map(([title, text]) => (
-                <article key={title}>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </article>
-              ))}
+              <div className="security-grid">
+                {securityControls.map(([title, text], index) => (
+                  <article className="security-card" key={title}>
+                    <span>{String(index + 1).padStart(2, '0')}</span>
+                    <div>
+                      <h3>{title}</h3>
+                      <p>{text}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
-          </div>
+          </section>
 
-          <aside className="recovery-targets">
-            <span className="recovery-targets__eyebrow">Critical-system policy targets</span>
-            <div>
-              <strong>≤ 4 hours</strong>
-              <span>
-                Target RPO where platform capabilities permit; otherwise the latest successful scheduled
-                backup.
-              </span>
-            </div>
-            <div>
-              <strong>≤ 8 hours</strong>
-              <span>
-                Target RTO after infrastructure access is available, subject to incident severity and
-                external-provider availability.
-              </span>
-            </div>
-            <div>
-              <strong>Quarterly</strong>
-              <span>
-                Sample restore testing for critical databases/files, with issues and corrective actions
-                recorded.
-              </span>
-            </div>
-          </aside>
-        </div>
-      </section>
+          <section className="section section--soft">
+            <div className="container recovery-grid">
+              <div>
+                <SectionTitle
+                  eyebrow="Backup & disaster recovery"
+                  title="Backups are useful only when recovery is proven."
+                  text="Our plan follows a 3-2-1-oriented approach where practical: multiple copies of critical data, more than one storage location or class, and a logically separate recovery copy for major incidents."
+                />
 
-      <section className="section supabase-section">
-        <div className="container">
-          <SectionTitle
-            eyebrow="Supabase protection process"
-            title="Primary data, recovery paths and separate object protection."
-            text="Where a project uses Supabase, database recovery, replication and object-storage protection are treated as separate layers. Read replicas can improve availability or read performance, but are not treated as a replacement for backups."
-          />
+                <div className="recovery-list">
+                  {recoveryItems.map(([title, text]) => (
+                    <article key={title}>
+                      <h3>{title}</h3>
+                      <p>{text}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
 
-          <div className="architecture-flow" aria-label="Supabase data protection architecture">
-            <div className="architecture-node architecture-node--app">
-              <small>Applications</small>
-              <strong>Mobile / Web / Admin / API</strong>
-            </div>
-            <span className="architecture-arrow" aria-hidden="true">
-              →
-            </span>
-            <div className="architecture-node architecture-node--primary">
-              <small>Primary database</small>
-              <strong>Postgres read + write</strong>
-            </div>
-            <span className="architecture-arrow" aria-hidden="true">
-              →
-            </span>
-            <div className="architecture-node architecture-node--replica">
-              <small>Read replica(s)</small>
-              <strong>Asynchronous read-only copy</strong>
-            </div>
-          </div>
-
-          <div className="architecture-flow architecture-flow--secondary">
-            <div className="architecture-node">
-              <small>Storage buckets</small>
-              <strong>Files / object data</strong>
-            </div>
-            <span className="architecture-arrow" aria-hidden="true">
-              →
-            </span>
-            <div className="architecture-node">
-              <small>Separate object protection</small>
-              <strong>Copy / versioning / scheduled backup</strong>
-            </div>
-            <span className="architecture-arrow" aria-hidden="true">
-              →
-            </span>
-            <div className="architecture-node">
-              <small>Disaster recovery</small>
-              <strong>Encrypted off-account export / recovery copy</strong>
-            </div>
-          </div>
-
-          <p className="architecture-caption">
-            Provider-managed backup or PITR is used according to the active project capabilities. If
-            provider retention is shorter than the company policy target, additional encrypted exports or
-            off-account copies are maintained for the required period.
-          </p>
-        </div>
-      </section>
-
-      <section className="section section--dark">
-        <div className="container">
-          <SectionTitle
-            eyebrow="Incident response"
-            title="A clear process from detection to verified recovery."
-            text="Security and recovery events are handled through a documented sequence so actions can be traced, reviewed and improved."
-          />
-
-          <ol className="incident-timeline">
-            {incidentSteps.map(([title, text], index) => (
-              <li key={title}>
-                <span>{index + 1}</span>
+              <aside className="recovery-targets">
+                <span className="recovery-targets__eyebrow">Critical-system policy targets</span>
                 <div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
+                  <strong>≤ 4 hours</strong>
+                  <span>
+                    Target RPO where platform capabilities permit; otherwise the latest successful
+                    scheduled backup.
+                  </span>
                 </div>
-              </li>
-            ))}
-          </ol>
+                <div>
+                  <strong>≤ 8 hours</strong>
+                  <span>
+                    Target RTO after infrastructure access is available, subject to incident severity and
+                    external-provider availability.
+                  </span>
+                </div>
+                <div>
+                  <strong>Quarterly</strong>
+                  <span>
+                    Sample restore testing for critical databases/files, with issues and corrective
+                    actions recorded.
+                  </span>
+                </div>
+              </aside>
+            </div>
+          </section>
 
-          <div className="security-disclosure">
-            <strong>Transparency note</strong>
-            <p>
-              This page summarizes company security controls and policy targets. It does not represent
-              ISO, SOC or another external certification unless a separate valid certificate has been
-              issued.
-            </p>
-          </div>
-        </div>
-      </section>
+          <section className="section supabase-section">
+            <div className="container">
+              <SectionTitle
+                eyebrow="Supabase protection process"
+                title="Primary data, recovery paths and separate object protection."
+                text="Where a project uses Supabase, database recovery, replication and object-storage protection are treated as separate layers. Read replicas can improve availability or read performance, but are not treated as a replacement for backups."
+              />
 
-      <section className="tech-final-cta">
-        <div className="container tech-final-cta__inner">
-          <div>
-            <span className="eyebrow">Need the complete documents?</span>
-            <h2>Review our detailed GPS workflow and Data Security &amp; Backup Plan.</h2>
-          </div>
-          <div>
-            <a
-              className="button button--white"
-              href="/documents/gps-ambulance-workflow.pdf"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Open GPS Plan
-            </a>
-            <a
-              className="button button--ghost-dark"
-              href="/documents/data-security-backup-plan-2026.pdf"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Open Security Plan
-            </a>
-          </div>
-        </div>
-      </section>
+              <div className="architecture-flow" aria-label="Supabase data protection architecture">
+                <div className="architecture-node architecture-node--app">
+                  <small>Applications</small>
+                  <strong>Mobile / Web / Admin / API</strong>
+                </div>
+                <span className="architecture-arrow" aria-hidden="true">
+                  →
+                </span>
+                <div className="architecture-node architecture-node--primary">
+                  <small>Primary database</small>
+                  <strong>Postgres read + write</strong>
+                </div>
+                <span className="architecture-arrow" aria-hidden="true">
+                  →
+                </span>
+                <div className="architecture-node architecture-node--replica">
+                  <small>Read replica(s)</small>
+                  <strong>Asynchronous read-only copy</strong>
+                </div>
+              </div>
+
+              <div className="architecture-flow architecture-flow--secondary">
+                <div className="architecture-node">
+                  <small>Storage buckets</small>
+                  <strong>Files / object data</strong>
+                </div>
+                <span className="architecture-arrow" aria-hidden="true">
+                  →
+                </span>
+                <div className="architecture-node">
+                  <small>Separate object protection</small>
+                  <strong>Copy / versioning / scheduled backup</strong>
+                </div>
+                <span className="architecture-arrow" aria-hidden="true">
+                  →
+                </span>
+                <div className="architecture-node">
+                  <small>Disaster recovery</small>
+                  <strong>Encrypted off-account export / recovery copy</strong>
+                </div>
+              </div>
+
+              <p className="architecture-caption">
+                Provider-managed backup or PITR is used according to the active project capabilities. If
+                provider retention is shorter than the company policy target, additional encrypted
+                exports or off-account copies are maintained for the required period.
+              </p>
+            </div>
+          </section>
+
+          <section className="section section--dark">
+            <div className="container">
+              <SectionTitle
+                eyebrow="Incident response"
+                title="A clear process from detection to verified recovery."
+                text="Security and recovery events are handled through a documented sequence so actions can be traced, reviewed and improved."
+              />
+
+              <ol className="incident-timeline">
+                {incidentSteps.map(([title, text], index) => (
+                  <li key={title}>
+                    <span>{index + 1}</span>
+                    <div>
+                      <h3>{title}</h3>
+                      <p>{text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="security-disclosure">
+                <strong>Transparency note</strong>
+                <p>
+                  This page summarizes company security controls and policy targets. It does not
+                  represent ISO, SOC or another external certification unless a separate valid
+                  certificate has been issued.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section className="tech-final-cta">
+            <div className="container tech-final-cta__inner">
+              <div>
+                <span className="eyebrow">Need the complete documents?</span>
+                <h2>Review our detailed GPS workflow and Data Security &amp; Backup Plan.</h2>
+              </div>
+              <div>
+                <a
+                  className="button button--white"
+                  href="/documents/gps-ambulance-workflow.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Open GPS Plan
+                </a>
+                <a
+                  className="button button--ghost-dark"
+                  href="/documents/data-security-backup-plan-2026.pdf"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Open Security Plan
+                </a>
+              </div>
+            </div>
+          </section>
+        </>
+      )}
     </>
   );
 }

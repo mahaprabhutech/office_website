@@ -4,28 +4,15 @@ namespace App\Http\Controllers\Admin\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\JobApplication;
+use App\Support\Admin\RecordList;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class JobApplicationController extends Controller
 {
-    public function index(Request $request)
+    public function index()
     {
-        $query = JobApplication::with('job:id,title');
-
-        if ($request->filled('status')) {
-            $query->where('status', $request->status);
-        }
-
-        if ($request->filled('search')) {
-            $search = $request->string('search');
-            $query->where(fn ($q) => $q
-                ->where('name', 'like', "%{$search}%")
-                ->orWhere('email', 'like', "%{$search}%")
-                ->orWhere('mobile', 'like', "%{$search}%"));
-        }
-
-        return $query->latest()->paginate(30);
+        return RecordList::page(JobApplication::with('job:id,title')->latest(), ['name', 'email', 'mobile'], 'status', 30);
     }
 
     public function show(JobApplication $jobApplication)

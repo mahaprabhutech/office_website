@@ -1,3 +1,5 @@
+import { useCollection } from '@website/utils/useCollection';
+import { useCompany, useSite } from '@website/SiteContext';
 import { useState } from 'react';
 import api from '@website/services/api';
 import PageHero from '@website/components/PageHero';
@@ -13,6 +15,8 @@ const initial = {
 };
 
 export default function ContactPage() {
+  const services = useCollection('services');
+  const { email, phone, address } = useCompany();
   const [form, setForm] = useState(initial);
   const [status, setStatus] = useState('');
 
@@ -37,21 +41,21 @@ export default function ContactPage() {
     <>
       <PageHero
         eyebrow="Contact us"
-        title="Tell us what you want to build or improve."
-        text="Share your requirement and our team will contact you to understand the next practical step."
+        title="Let’s talk about your project."
+        text="Tell us what you want to build or improve. Our team will get in touch to discuss the details."
       />
 
       <section className="section">
         <div className="container contact-grid">
           {/* Company contact information */}
           <div className="contact-info">
-            <h2>Company Contact</h2>
+            <h2>Get in touch</h2>
 
             <div>
               <span>Email</span>
 
               <strong>
-                <a href="mailto:info@mahaprabhutech.com">info@mahaprabhutech.com</a>
+                <a href={'mailto:' + email}>{email}</a>
               </strong>
             </div>
 
@@ -59,20 +63,14 @@ export default function ContactPage() {
               <span>Phone</span>
 
               <strong>
-                <a href="tel:+917735776060">+91 77357 76060</a>
+                <a href={'tel:' + phone.replace(/[^+0-9]/g, '')}>{phone}</a>
               </strong>
             </div>
 
             <div>
               <span>Address</span>
 
-              <strong>
-                Baulanga, Kujanga Block
-                <br />
-                Jagatsinghpur District
-                <br />
-                Odisha, India – 754141
-              </strong>
+              <strong>{address}</strong>
             </div>
 
             <p>
@@ -158,10 +156,12 @@ export default function ContactPage() {
                 }
               >
                 <option value="">Select a service</option>
-                <option value="Website Development">Website Development</option>
-                <option value="Mobile Application">Mobile Application</option>
-                <option value="Custom Software">Custom Software</option>
-                <option value="Technology Consulting">Technology Consulting</option>
+                {services?.map((service) => (
+                  <option key={service.slug} value={service.title}>
+                    {service.title}
+                  </option>
+                ))}
+                <option value="Other">Other</option>
               </select>
             </label>
 
@@ -184,7 +184,11 @@ export default function ContactPage() {
               {status === 'sending' ? 'Submitting...' : 'Send Enquiry'}
             </button>
 
-            {status && status !== 'sending' && <p className="form-status">{status}</p>}
+            {status && status !== 'sending' && (
+              <p role="status" className="form-status">
+                {status}
+              </p>
+            )}
           </form>
         </div>
       </section>

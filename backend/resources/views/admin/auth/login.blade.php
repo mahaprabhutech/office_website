@@ -6,16 +6,13 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#111111">
     <title>Administrator Login | Mahaprabhu Tech</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('admin-assets/css/admin.css') }}">
 </head>
 <body class="login-page">
 <main class="login-shell">
     <section class="login-brand-panel">
         <div class="login-brand-top">
-            <img src="{{ asset('admin-assets/images/brand-eye.svg') }}" alt="" class="login-logo">
+            <img src="{{ asset('admin-assets/images/brand-symbol.webp') }}" alt="" class="login-logo">
             <div>
                 <strong>Mahaprabhu Tech</strong>
                 <span>Innovation Private Limited</span>
@@ -52,7 +49,7 @@
     <section class="login-form-panel">
         <div class="login-form-wrap">
             <div class="login-mobile-brand">
-                <img src="{{ asset('admin-assets/images/brand-eye.svg') }}" alt="" class="login-logo">
+                <img src="{{ asset('admin-assets/images/brand-symbol.webp') }}" alt="" class="login-logo">
                 <strong>Mahaprabhu Tech</strong>
             </div>
 

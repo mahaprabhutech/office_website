@@ -1,90 +1,140 @@
-.admin-panel-card,
-.admin-form-card {
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  background: white;
-  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.025);
+.desk-filters,
+.desk-pager {
+  padding: 20px 23px;
 }
-.admin-panel-card__head,
-.admin-form-head {
-  display: flex;
-  align-items: center;
+.desk-filters {
   justify-content: space-between;
-  gap: 20px;
-  padding: 21px 23px;
-  border-bottom: 1px solid var(--line);
 }
-.admin-panel-card__head h2,
-.admin-form-head h2 {
-  margin: 3px 0 0;
-  font-size: 1.2rem;
+.desk-filters select {
+  max-width: 180px;
 }
-.admin-panel-card__head a {
-  color: var(--brand-red);
-  font-size: 0.78rem;
-  font-weight: 800;
+.search-box {
+  position: relative;
+  width: min(365px, 60%);
+}
+.search-box svg {
+  position: absolute;
+  left: 13px;
+  top: 13px;
+  color: #908f98;
+}
+.search-box input {
+  padding-left: 40px;
 }
 .admin-table-wrap {
-  overflow-x: auto;
+  overflow: auto;
 }
 .admin-table {
-  width: 100%;
   border-collapse: collapse;
+  width: 100%;
   text-align: left;
-}
-.admin-table th {
-  background: #fafafa;
-  color: #8c8c90;
-  font-size: 0.66rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  white-space: nowrap;
 }
 .admin-table th,
 .admin-table td {
-  padding: 14px 18px;
-  border-bottom: 1px solid #eeeeef;
-  vertical-align: middle;
+  padding: 15px 22px;
+  border-bottom: 1px solid #eeedf0;
+  font-size: 13px;
 }
-.admin-table td {
-  font-size: 0.82rem;
+.admin-table th {
+  padding-block: 12px;
+  background: #f7f7f9;
+  font-size: 11px;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+  color: #777582;
+  border-block: 1px solid var(--line);
 }
-.admin-table td strong,
-.admin-table td small {
-  display: block;
+.admin-table :is(th, td):last-child {
+  text-align: right;
+  width: 120px;
 }
-.admin-table td small {
-  color: #96969a;
-  margin-top: 2px;
-  line-height: 1.45;
+.admin-table .desk-actions {
+  justify-content: flex-end;
+  flex-wrap: nowrap;
+  gap: 7px;
 }
-.admin-empty {
-  padding: 35px !important;
-  color: #999;
-  text-align: center;
+.desk-pager {
+  justify-content: flex-end;
+  font-size: 13px;
+  color: var(--quiet);
 }
-.admin-status--new,
-.admin-status--received {
-  background: #fff1e1;
-  color: #9b5a00;
+.desk-pager span {
+  margin-right: auto;
 }
-.admin-status--contacted,
-.admin-status--reviewing {
-  background: #eaf2ff;
-  color: #245ca7;
+.desk-person {
+  text-align: left;
+  max-width: clamp(180px, 25vw, 400px);
+  font-size: 14px;
+  gap: 13px;
 }
-.admin-status--qualified,
-.admin-status--converted,
-.admin-status--accepted,
-.admin-status--published {
-  background: #e8faef;
-  color: #16703c;
+.desk-person span:not(.desk-thumb) {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
 }
-.admin-status--closed,
-.admin-status--rejected {
-  background: #f0f0f1;
-  color: #666;
+.desk-thumb {
+  width: 41px;
+  height: 41px;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  overflow: hidden;
+  background: #faf6f2;
+  display: grid;
+  place-items: center;
+  color: #93462d;
+  font-size: 13px;
+  font-weight: 700;
 }
-.admin-status--proposal_sent {
-  background: #f0eaff;
-  color: #6843a0;
+.desk-thumb img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  background: white;
+  min-height: 0;
+}
+.desk-thumb.circle {
+  border-radius: 50%;
+}
+.desk-thumb.circle img {
+  object-fit: cover;
+}
+.desk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 620;
+  padding: 5px 10px;
+  border-radius: 99px;
+  background: #f1f1f4;
+  color: #64616e;
+  white-space: nowrap;
+}
+.desk-badge:before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  background: currentColor;
+}
+:is(
+  .state-visible,
+  .state-active,
+  .state-published,
+  .state-selected,
+  .state-accepted,
+  .state-converted
+) {
+  background: #e5f7ee;
+  color: #13734e;
+}
+:is(.state-received, .state-new, .state-qualified, .state-shortlisted) {
+  background: #fff1df;
+  color: #995400;
+}
+:is(.state-excluded, .state-rejected) {
+  background: #fff0f0;
+  color: #ab3c30;
 }

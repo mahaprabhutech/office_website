@@ -1,13 +1,13 @@
 .contact-grid {
   display: grid;
   grid-template-columns: 0.75fr 1.25fr;
-  gap: 55px;
+  gap: clamp(24px, 3.8vw, 55px);
   align-items: start;
 }
 .contact-info {
-  padding: 42px;
+  padding: clamp(24px, 3vw, 42px);
   border-radius: var(--radius-md);
-  background: #111;
+  background: var(--deep);
   color: white;
 }
 .contact-info > div {
@@ -19,16 +19,18 @@
   display: block;
 }
 .contact-info span {
-  color: #999;
+  color: #ffb584;
   font-size: 0.75rem;
   text-transform: uppercase;
 }
 .contact-info strong {
+  font-weight: 550;
+  overflow-wrap: anywhere;
   margin-top: 5px;
 }
 .contact-info p {
   margin-top: 28px;
-  color: #aaa;
+  color: #c8d8d1;
 }
 .choice-grid {
   display: grid;
@@ -36,7 +38,7 @@
   gap: 10px;
   margin: 8px 0 23px;
 }
-.choice-grid label {
+.form-card .choice-grid label {
   display: flex;
   flex-direction: row;
   align-items: center;

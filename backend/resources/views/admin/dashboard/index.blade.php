@@ -7,8 +7,8 @@
 <div class="page-heading">
     <div>
         <span class="page-kicker">Website control centre</span>
-        <h2>Good {{ now()->hour < 12 ? 'morning' : (now()->hour < 17 ? 'afternoon' : 'evening') }}, {{ explode(' ', session('admin_user_name', 'Administrator'))[0] }}.</h2>
-        <p>Here is a live overview of your corporate website content and incoming requests.</p>
+        <h2>Website overview</h2>
+        <p>Review content and incoming requests.</p>
     </div>
     <div class="page-heading-actions">
         <a href="{{ config('app.frontend_url') }}" target="_blank" rel="noopener" class="button button-outline">
@@ -21,8 +21,8 @@
 <section class="hero-panel">
     <div class="hero-copy">
         <span class="hero-badge">Mahaprabhu Tech Admin</span>
-        <h3>Everything required to manage the website, in one place.</h3>
-        <p>Publish updates, handle customer enquiries and keep the company profile current without changing code.</p>
+        <h3>Share what’s new at Mahaprabhu.</h3>
+        <p>Start an article or publish a project for visitors to explore.</p>
         <div class="hero-actions">
             @if(isset($availableModules['blog-posts']))
                 <a href="{{ route('admin.content.create', 'blog-posts') }}" class="button button-light">
@@ -40,7 +40,7 @@
     <div class="hero-visual">
         <div class="hero-ring hero-ring-one"></div>
         <div class="hero-ring hero-ring-two"></div>
-        <img src="{{ asset('admin-assets/images/brand-eye.svg') }}" alt="" class="hero-logo">
+        <img src="{{ asset('admin-assets/images/brand-symbol.webp') }}" alt="" class="hero-logo">
     </div>
 </section>
 

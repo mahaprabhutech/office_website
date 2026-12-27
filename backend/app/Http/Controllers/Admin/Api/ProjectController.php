@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Admin\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\Project;
+use App\Support\Admin\RecordList;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
@@ -12,15 +14,23 @@ class ProjectController extends Controller
 {
     public function index()
     {
-        return Project::with('images')->orderBy('sort_order')->paginate(20);
+        return RecordList::page(Project::with('images')->orderBy('sort_order'), ['title', 'slug', 'category', 'tagline'], 'active', 20);
     }
 
     public function store(Request $request)
     {
+        if (! $request->filled('slug') && $request->filled('title')) {
+            $base = Str::slug($request->string('title')) ?: Str::lower(Str::random(10));
+            $slug = $base;
+            for ($i = 2; Project::where('slug', $slug)->exists(); $i++) {
+                $slug = $base.'-'.$i;
+            }
+            $request->merge(['slug' => $slug]);
+        }
         $data = $this->validated($request);
         $data['slug'] = $data['slug'] ?? Str::slug($data['title']);
 
-        return response()->json(Project::create($data)->load('images'), 201);
+        return response()->json($this->persist(new Project, $data), 201);
     }
 
     public function show(Project $project)
@@ -31,10 +41,9 @@ class ProjectController extends Controller
     public function update(Request $request, Project $project)
     {
         $data = $this->validated($request, $project->id);
-        $data['slug'] = $data['slug'] ?? Str::slug($data['title']);
-        $project->update($data);
+        $data['slug'] ??= $project->slug;
 
-        return $project->fresh('images');
+        return $this->persist($project, $data);
     }
 
     public function destroy(Project $project)
@@ -42,6 +51,26 @@ class ProjectController extends Controller
         $project->delete();
 
         return response()->noContent();
+    }
+
+    private function persist(Project $project, array $data): Project
+    {
+        return DB::transaction(function () use ($project, $data) {
+            $gallery = $data['images'] ?? null;
+            unset($data['images']);
+            $project->fill($data)->save();
+            if ($gallery !== null) {
+                $keep = [];
+                foreach ($gallery as $order => $photo) {
+                    $row = isset($photo['id']) ? $project->images()->findOrFail($photo['id']) : $project->images()->make();
+                    $row->fill(['image' => $photo['image'], 'caption' => $photo['caption'] ?? null, 'sort_order' => $order])->save();
+                    $keep[] = $row->id;
+                }
+                $project->images()->whereNotIn('id', $keep)->delete();
+            }
+
+            return $project->fresh('images');
+        });
     }
 
     private function validated(Request $request, ?int $id = null): array
@@ -53,8 +82,7 @@ class ProjectController extends Controller
 
         return $request->validate([
             'title' => ['required', 'string', 'max:180'],
-            'slug' => [
-                'nullable',
+            'slug' => ['nullable', 'alpha_dash',
                 'string',
                 'max:190',
                 $slugRule,
@@ -67,6 +95,10 @@ class ProjectController extends Controller
             'problem_statement' => ['nullable', 'string'],
             'solution_overview' => ['nullable', 'string'],
             'project_plan' => ['nullable', 'string'],
+            'images' => ['sometimes', 'array', 'max:60'],
+            'images.*.id' => ['nullable', 'integer', 'distinct'],
+            'images.*.image' => ['required', 'string', 'max:255'],
+            'images.*.caption' => ['nullable', 'string', 'max:255'],
             'cover_image' => ['nullable', 'string', 'max:500'],
             'logo_image' => ['nullable', 'string', 'max:500'],
             'features' => ['nullable', 'array'],

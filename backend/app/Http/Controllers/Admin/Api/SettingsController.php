@@ -4,30 +4,25 @@ namespace App\Http\Controllers\Admin\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\SiteSetting;
+use App\Support\Admin\WebsiteSettings;
 use Illuminate\Http\Request;
 
 class SettingsController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        if ($request->boolean('schema')) {
+            return response()->json(['fields' => config('website_fields'), 'values' => WebsiteSettings::values()]);
+        }
+
         return SiteSetting::orderBy('group')->orderBy('key')->get()->groupBy('group');
     }
 
     public function update(Request $request)
     {
-        $data = $request->validate(['settings' => ['required','array']]);
+        $input = $request->validate(['settings' => ['required', 'array']]);
+        WebsiteSettings::save($input['settings']);
 
-        foreach ($data['settings'] as $key => $value) {
-            SiteSetting::updateOrCreate(
-                ['key' => $key],
-                [
-                    'value' => is_array($value) ? json_encode($value) : $value,
-                    'type' => is_array($value) ? 'json' : 'text',
-                    'group' => 'public',
-                ]
-            );
-        }
-
-        return response()->json(['message' => 'Settings updated successfully.']);
+        return response()->json(['message' => 'Website settings saved.', 'values' => WebsiteSettings::values()]);
     }
 }

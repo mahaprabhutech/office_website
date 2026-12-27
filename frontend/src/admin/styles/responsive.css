@@ -1,139 +1,300 @@
-@media (max-width: 1120px) {
-  .admin-dashboard-grid {
-    grid-template-columns: 1fr;
+@media (max-width: 1200px) {
+  .desk-metrics {
+    gap: 11px;
   }
-  .admin-quick-grid {
-    grid-template-columns: 1fr 1fr;
+  .desk-metrics a {
+    padding: 18px 13px;
+    gap: 10px;
   }
-  .admin-quick-grid a:nth-child(2) {
-    border-right: 0;
-  }
-  .metric-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-@media (max-width: 860px) {
-  .admin-shell {
-    grid-template-columns: 76px minmax(0, 1fr);
-  }
-  .admin-sidebar {
-    padding-inline: 9px;
-  }
-  .admin-sidebar .brand-logo img {
-    width: 44px;
-    height: 44px;
-  }
-  .admin-company {
+  .desk-metrics a > svg {
     display: none;
   }
-  .admin-sidebar nav {
-    margin-top: 20px;
+  .desk-welcome {
+    background-size:
+      cover,
+      auto 110%;
   }
-  .admin-sidebar nav a {
-    overflow: hidden;
-    white-space: nowrap;
-    text-indent: -999px;
-    height: 44px;
-    position: relative;
+  .desk-welcome h1 {
+    max-width: 70%;
   }
-  .admin-sidebar nav a::after {
-    content: attr(href);
-    position: absolute;
+}
+@media (max-width: 1050px) {
+  .admin-shell {
+    --rail: 0px;
+  }
+  .admin-shell .nav-mobile {
+    display: flex;
+  }
+  .admin-sidebar {
+    display: none;
+    width: min(290px, 88vw);
+  }
+  .drawer-open .admin-sidebar {
+    display: flex;
+  }
+  .admin-shell .nav-shade {
+    position: fixed;
     inset: 0;
-    display: grid;
-    place-items: center;
-    text-indent: 0;
-    font-size: 0;
+    background: #15121c78;
+    z-index: 29;
+    backdrop-filter: blur(3px);
   }
-  .admin-sidebar nav a::first-letter {
-    font-size: 0.7rem;
+  .admin-sidebar .nav-mobile {
+    border: 0;
+    color: white;
   }
-  .admin-logout {
-    padding: 10px 4px;
-    font-size: 0;
-    text-align: center;
+  .admin-user span {
+    display: none;
   }
-  .admin-logout::after {
-    content: 'OUT';
-    font-size: 0.65rem;
+  .desk-metrics {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .admin-content {
-    padding: 24px;
+}
+@media (max-width: 800px) {
+  .desk-settings,
+  .desk-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .desk-tabs {
+    display: flex;
+    overflow: auto;
   }
   .admin-login-page {
     grid-template-columns: 1fr;
   }
-  .admin-login-brand {
-    min-height: 500px;
-  }
-  .admin-login-panel {
-    padding: 55px 20px;
-  }
-}
-@media (max-width: 650px) {
-  .admin-topbar {
-    padding: 0 18px;
-  }
-  .admin-topbar > div:first-child small,
-  .admin-user span {
+  .desk-scene {
     display: none;
   }
+  .admin-topbar {
+    gap: 14px;
+  }
+  .admin-user {
+    padding-left: 0;
+    border: 0;
+  }
+  .desk-find kbd {
+    display: none;
+  }
+  .desk-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .desk-welcome {
+    background-image:
+      linear-gradient(90deg, #191011fa, #1a1010ae 53%, #190e0933), url('/art/puri-jagannath-small.webp');
+  }
+}
+@media (max-width: 620px) {
+  .admin-shell {
+    --inset: 15px;
+  }
   .admin-content {
-    padding: 18px 13px;
+    padding-block: 18px 40px;
   }
-  .admin-page-heading {
-    align-items: flex-start;
+  .admin-topbar {
+    height: 64px;
+    gap: 10px;
+  }
+  .admin-shell .desk-find {
+    width: 35px;
+    height: 35px;
+    justify-content: center;
+    padding: 0;
+    background: white;
+  }
+  .desk-find span,
+  .desk-line time {
+    display: none;
+  }
+  .admin-user b,
+  .admin-shell .desk-bell {
+    height: 34px;
+    width: 34px;
+    font-size: 12px;
+  }
+  .visit-site {
+    font-size: 12px;
+    gap: 3px;
+  }
+  .desk-welcome {
+    padding: 23px 19px;
+    background-position:
+      center,
+      91% center;
+    background-size:
+      cover,
+      auto 100%;
+    border-radius: 16px;
+  }
+  .desk-welcome h1 {
+    max-width: 82%;
+    margin: 19px 0 7px;
+  }
+  .desk-welcome p {
+    font-size: 13px;
+    max-width: 76%;
+    color: white;
+  }
+  .admin-shell .desk-btn {
+    padding: 10px 12px;
+    font-size: 13px;
+    gap: 6px;
+    min-height: 40px;
+  }
+  .desk-welcome .desk-actions {
+    gap: 8px;
+  }
+  .desk-welcome .desk-btn {
+    font-size: 12px;
+    padding: 9px 10px;
+  }
+  .desk-welcome .desk-btn svg {
+    width: 15px;
+  }
+  .desk-metrics,
+  .desk-two {
+    margin: 14px 0;
+    gap: 11px;
+  }
+  .desk-metrics a {
+    font-size: 12px;
+    padding: 14px 10px;
+  }
+  .desk-metrics strong {
+    font-size: 24px;
+  }
+  .desk-metrics i {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+  }
+  .desk-metrics i svg {
+    width: 19px;
+  }
+  .desk-card-head,
+  .desk-line,
+  .desk-line.short,
+  .desk-filters,
+  .desk-pager {
+    padding: 16px 14px;
+    gap: 10px;
+  }
+  .desk-line {
+    font-size: 13px;
+  }
+  .desk-line > svg:last-child {
+    display: none;
+  }
+  .desk-card-head h2 {
+    font-size: 17px;
+  }
+  .desk-badge {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+  .desk-filters {
     flex-direction: column;
-  }
-  .metric-grid {
-    grid-template-columns: 1fr;
-  }
-  .admin-form-grid {
-    grid-template-columns: 1fr;
-  }
-  .admin-field--wide {
-    grid-column: auto;
-  }
-  .admin-quick-grid {
-    grid-template-columns: 1fr;
-  }
-  .admin-quick-grid a {
-    border-right: 0;
-    border-bottom: 1px solid var(--line);
-  }
-  .admin-list-toolbar,
-  .admin-list-toolbar--filters {
     align-items: stretch;
-    flex-direction: column;
   }
-  .admin-list-toolbar > input,
-  .admin-list-toolbar--filters select {
+  .desk-filters select,
+  .search-box {
+    width: 100%;
     max-width: none;
   }
-  .admin-list-toolbar--filters form {
-    flex-direction: column;
+  .admin-table td,
+  .admin-table th {
+    padding: 12px;
   }
-  .admin-login-brand {
-    min-height: 440px;
-    padding: 35px 26px;
+  .desk-person {
+    max-width: 200px;
   }
-  .admin-login-brand .brand-logo img {
-    width: 280px;
+  .admin-table :is(td, th):last-child {
+    position: sticky;
+    right: 0;
+    background: white;
+    box-shadow: -5px 0 9px #13131905;
   }
-  .admin-login-brand h1 {
-    font-size: 2.6rem;
+  .admin-table th:last-child {
+    background: #f7f7f9;
   }
-  .admin-login-card {
-    padding: 30px 24px;
+  .desk-fields {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .admin-sticky-save {
-    align-items: stretch;
-    flex-direction: column;
+  .desk-scroll,
+  .desk-dialog header,
+  .admin-form-card footer {
+    padding: 18px;
   }
-  .admin-sticky-save .button {
+  .desk-dialog .admin-field input {
+    font-size: 16px;
+  }
+  .admin-page-heading {
+    margin-bottom: 18px;
+  }
+}
+@media (max-width: 680px) {
+  .admin-table,
+  .admin-table tbody {
+    display: block;
     width: 100%;
   }
-  .admin-lead-summary {
-    grid-template-columns: 1fr;
+  .admin-table thead {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .admin-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    align-items: center;
+    padding: 15px 16px;
+    border-block-start: 1px solid var(--line);
+  }
+  .admin-table td,
+  .admin-table td:last-child {
+    padding: 0;
+    border: 0;
+    position: static;
+    width: auto;
+    box-shadow: none;
+    background: transparent;
+    text-align: left;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .admin-table td:first-child {
+    grid-column: 1/-1;
+  }
+  .admin-table .desk-person {
+    width: 100%;
+    max-width: 100%;
+  }
+  .admin-table td:nth-child(2),
+  .admin-table td:nth-child(3):not(:nth-last-child(2)) {
+    font-size: 12px;
+    color: var(--quiet);
+  }
+  .admin-table td:nth-child(2) {
+    grid-column: 1/2;
+    padding-left: 54px;
+  }
+  .admin-table td:nth-child(3):not(:nth-last-child(2)) {
+    text-align: right;
+  }
+  .admin-table td:nth-last-child(2) {
+    grid-column: 1;
+    padding-left: 54px;
+  }
+  .admin-table td:last-child {
+    justify-self: end;
+  }
+  .desk-pager {
+    border-top: 1px solid var(--line);
+  }
+  .desk-metrics a {
+    font-size: clamp(10.5px, 3.15vw, 13px);
   }
 }

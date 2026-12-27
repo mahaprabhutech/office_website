@@ -1,43 +1,61 @@
-.metric-grid {
+.desk-metrics {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-bottom: 22px;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 17px;
+  margin: 22px 0;
 }
-.metric-card {
+.desk-metrics a {
   display: flex;
   align-items: center;
-  gap: 15px;
-  padding: 22px;
-  border: 1px solid var(--line);
-  border-radius: 15px;
-  background: white;
+  gap: 14px;
+  padding: 22px 19px;
+  font-size: 13px;
+  color: #66646e;
+  font-weight: 550;
+  position: relative;
 }
-.metric-card__icon {
-  width: 46px;
-  height: 46px;
+.desk-metrics a:hover {
+  border-color: #d0c6c1;
+  box-shadow: 0 4px 10px #1e173009;
+}
+.desk-metrics strong {
+  display: block;
+  font-size: 30px;
+  line-height: 1.1;
+  color: var(--tone);
+  letter-spacing: -1px;
+  margin-top: 5px;
+}
+.desk-metrics a > svg {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  color: #949098;
+  width: 16px;
+}
+.desk-metrics i {
   display: grid;
   place-items: center;
-  flex: 0 0 auto;
-  border-radius: 12px;
-  background: var(--brand-red-soft);
-  color: var(--brand-red);
-  font-size: 0.72rem;
-  font-weight: 900;
+  color: var(--accent);
+  background: #ffebe4;
+  border-radius: 14px;
+  width: 47px;
+  height: 47px;
+  flex: none;
 }
-.metric-card strong,
-.metric-card span {
-  display: block;
+.desk-metrics i svg {
+  width: 23px;
+  height: 23px;
 }
-.metric-card strong {
-  font-size: 1.55rem;
+.desk-metrics a:nth-child(2) i {
+  color: #7050ae;
+  background: #f2ebfe;
 }
-.metric-card span {
-  color: #888;
-  font-size: 0.76rem;
+.desk-metrics a:nth-child(3) i {
+  color: #20806d;
+  background: #dff7ef;
 }
-.admin-dashboard-grid {
-  display: grid;
-  grid-template-columns: 1.35fr 0.65fr;
-  gap: 20px;
+.desk-metrics a:nth-child(4) i {
+  color: #ae7217;
+  background: #fff2d7;
 }

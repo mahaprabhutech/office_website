@@ -2,50 +2,65 @@
 .detail-hero,
 .project-detail-hero {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  background: #0e0e0f;
-  color: white;
-  padding: 115px 0 100px;
+  background: #fff2df;
+  color: var(--ink);
+  padding: clamp(56px, 6.1vw, 103px) 0;
 }
-.page-hero::after,
-.detail-hero::after,
-.project-detail-hero::after {
-  content: '';
+.page-hero.illustrated .intro-copy {
+  width: 53%;
+}
+.intro-art {
   position: absolute;
-  width: 420px;
-  height: 420px;
-  border: 65px solid var(--brand-red);
-  border-radius: 50%;
-  right: -180px;
-  top: -230px;
-  opacity: 0.8;
+  inset: 0 0 0 auto;
+  width: 46%;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, #000 28%);
 }
-.page-hero h1,
-.detail-hero h1,
-.project-detail-hero h1 {
-  position: relative;
-  z-index: 1;
-  max-width: 920px;
-  margin: 18px 0;
-  font-size: clamp(2.8rem, 5.7vw, 5.3rem);
+.intro-art img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: right center;
 }
-.page-hero p,
-.detail-hero p,
-.project-detail-hero p {
-  position: relative;
-  z-index: 1;
-  max-width: 720px;
-  color: #b8b8bd;
-  font-size: 1.08rem;
+:is(.page-hero, .detail-hero, .project-detail-hero) h1 {
+  max-width: 870px;
+  margin: 16px 0 20px;
+  font-size: clamp(44px, 4.95vw, 80px);
+  line-height: 1.045;
+  overflow-wrap: anywhere;
 }
-.page-hero .eyebrow,
-.detail-hero .eyebrow,
-.project-detail-hero .eyebrow {
-  position: relative;
-  z-index: 1;
+:is(.page-hero, .detail-hero, .project-detail-hero) p {
+  max-width: 640px;
+  margin: 0;
+  font-size: clamp(16px, 1.3vw, 20px);
+  color: #485449;
+  text-wrap: pretty;
 }
 .detail-hero .button {
-  position: relative;
-  z-index: 2;
-  margin-top: 18px;
+  margin-top: 26px;
+}
+@media (max-width: 760px) {
+  .page-hero,
+  .detail-hero,
+  .project-detail-hero {
+    padding: 48px 0;
+  }
+  .page-hero.illustrated {
+    padding-bottom: 0;
+  }
+  .page-hero.illustrated .intro-copy {
+    width: 100%;
+  }
+  .intro-art {
+    position: relative;
+    width: 100%;
+    height: clamp(205px, 55vw, 340px);
+    mask-image: linear-gradient(transparent, #000 21%);
+    margin-top: 18px;
+  }
+  :is(.page-hero, .detail-hero, .project-detail-hero) h1 {
+    font-size: clamp(36px, 10vw, 54px);
+  }
 }

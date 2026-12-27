@@ -1,6 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { isFulawalaProject } from '@website/utils/projectVisibility';
+import { useRecord, media, coverFor } from '@website/utils/useCollection';
+import Artwork from '@website/components/Artwork';
+import Tilt from '@website/motion/Tilt';
 import { Link, useParams } from 'react-router-dom';
-import api from '@website/services/api';
 import { fallbackProjects } from '@website/data/fallback';
 import { getProductProfile } from '@website/data/productProfiles';
 import Loading from '@shared/components/Loading';
@@ -34,43 +36,23 @@ function number(value) {
 
 export default function ProjectDetailPage() {
   const { slug } = useParams();
-  const fallback = fallbackProjects.find((item) => item.slug === slug);
-  const [project, setProject] = useState(fallback || null);
-  const [loading, setLoading] = useState(!fallback);
-
-  useEffect(() => {
-    let active = true;
-    setLoading(!fallback);
-
-    api
-      .get(`/public/projects/${slug}`)
-      .then(({ data }) => {
-        if (!active) return;
-        setProject({ ...(fallback || {}), ...data });
-      })
-      .catch(() => {
-        if (active) setProject(fallback || null);
-      })
-      .finally(() => {
-        if (active) setLoading(false);
-      });
-
-    return () => {
-      active = false;
-    };
-  }, [slug]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  const profile = useMemo(() => getProductProfile(slug), [slug]);
-
+  const project = useRecord(
+    'projects',
+    slug,
+    fallbackProjects.find((item) => item.slug === slug),
+  );
+  const loading = project === undefined;
   if (loading) return <Loading />;
-  if (!project && !profile) return <div className="empty-state">Project not found.</div>;
+  const profile = getProductProfile(slug);
+  if (!project || isFulawalaProject(project))
+    return <div className="empty-state">Project not found.</div>;
 
   const current = {
     ...(project || {}),
     slug,
     title: project?.title || (slug === 'gaumitra' ? 'GauMitra' : 'Jeev Sathi'),
   };
-  const logo = mediaUrl(current.logo_image || current.cover_image || profile?.logo);
+  const logo = mediaUrl(current.logo_image || profile?.logo);
   const features = list(current.features);
   const technologies = list(current.technologies);
   const audiences = list(current.audiences);
@@ -114,13 +96,10 @@ export default function ProjectDetailPage() {
     current.android_url && { label: 'Android app', href: current.android_url },
     current.ios_url && { label: 'iOS app', href: current.ios_url },
     current.brochure && { label: 'View brochure', href: mediaUrl(current.brochure) },
-  ].filter(Boolean);
-
+  ].filter((item) => item && /^(https?:|\/)/i.test(item.href));
   return (
     <div className={`product-detail product-detail--${slug}`}>
       <section className={`product-hero product-hero--${slug}`}>
-        <div className="product-hero__glow product-hero__glow--one" />
-        <div className="product-hero__glow product-hero__glow--two" />
         <div className="container product-hero__grid">
           <div className="product-hero__copy">
             <Link to="/projects" className="product-back-link">
@@ -128,7 +107,7 @@ export default function ProjectDetailPage() {
             </Link>
             <span className="product-kicker">{profile?.eyebrow || productType}</span>
             <h1>{current.title}</h1>
-            <p className="product-hero__tagline">{tagline}</p>
+            {tagline !== current.summary && <p className="product-hero__tagline">{tagline}</p>}
             <p className="product-hero__summary">{current.summary}</p>
 
             <div className="product-hero__meta">
@@ -136,14 +115,16 @@ export default function ProjectDetailPage() {
               <span>{productType}</span>
             </div>
 
-            <div className="product-hero__actions">
-              <a className="button" href="#features">
-                Explore features
-              </a>
-              <a className="button button--ghost-dark" href="#roadmap">
-                View project plan
-              </a>
-            </div>
+            {profile && (
+              <div className="product-hero__actions">
+                <a className="button" href="#features">
+                  Explore features
+                </a>
+                <a className="button button--ghost-dark" href="#roadmap">
+                  View project plan
+                </a>
+              </div>
+            )}
 
             {externalLinks.length > 0 && (
               <div className="product-hero__external">
@@ -156,249 +137,302 @@ export default function ProjectDetailPage() {
             )}
           </div>
 
-          <div className="product-hero__visual">
-            <div className="product-hero__visual-card">
-              {logo ? (
-                <img src={logo} alt={`${current.title} product logo`} />
+          <Tilt className="product-illustration">
+            <div className="work-art">
+              {coverFor(current) ? (
+                <img className="scene-art" src={coverFor(current)} alt="" />
               ) : (
-                <strong>{current.title}</strong>
+                <Artwork
+                  name={['gaumitra', 'jeev-sathi'].includes(slug) ? slug : 'studio'}
+                  priority
+                  decorative
+                />
+              )}
+              {logo && (
+                <span className="product-stamp">
+                  <img src={logo} alt={current.title + ' logo'} />
+                </span>
               )}
             </div>
-            <div className="product-hero__mini product-hero__mini--top">
-              <b>{heroHighlights[0]?.value}</b>
-              <span>{heroHighlights[0]?.label}</span>
+          </Tilt>
+        </div>
+      </section>
+
+      <section className="section container managed-details">
+        <h2>Project overview</h2>
+        <p className="site-copy">{current.description}</p>
+        {(!profile
+          ? [
+              ['The challenge', current.problem_statement],
+              ['Our approach', current.solution_overview],
+              ['Project plan', current.project_plan],
+            ]
+          : []
+        ).map(([title, body]) =>
+          body ? (
+            <div key={title}>
+              <h3>{title}</h3>
+              <p className="site-copy">{body}</p>
             </div>
-            <div className="product-hero__mini product-hero__mini--bottom">
-              <b>{heroHighlights[1]?.value}</b>
-              <span>{heroHighlights[1]?.label}</span>
-            </div>
+          ) : null,
+        )}
+        {!profile && (
+          <div className="card-grid card-grid--three">
+            {[
+              ['Features', features],
+              ['Technology', technologies],
+              ['Who it serves', audiences],
+              ['Workflow', workflow],
+              ['Roadmap', roadmap],
+              ['Security', security],
+              ['Impact', outcomes],
+            ].map(([label, values]) =>
+              values.length ? (
+                <article className="team-card" key={label}>
+                  <h3>{label}</h3>
+                  <ul>
+                    {values.map((v, i) => (
+                      <li key={i}>{v}</li>
+                    ))}
+                  </ul>
+                </article>
+              ) : null,
+            )}
           </div>
-        </div>
+        )}
       </section>
-
-      <section className="product-stat-strip">
-        <div className="container product-stat-grid">
-          {heroHighlights.map((item) => (
-            <div key={`${item.value}-${item.label}`}>
-              <strong>{item.value}</strong>
-              <span>{item.label}</span>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="section product-overview" id="overview">
-        <div className="container product-section-heading">
-          <span className="eyebrow">Product overview</span>
-          <h2>Built around a real problem, not just a list of screens.</h2>
-        </div>
-
-        <div className="container product-problem-grid">
-          <article className="product-narrative-card product-narrative-card--dark">
-            <span>01 · The problem</span>
-            <h3>What this product is designed to improve</h3>
-            <p>
-              {current.problem_statement || profile?.problem || current.description || current.summary}
-            </p>
-          </article>
-          <article className="product-narrative-card">
-            <span>02 · The solution</span>
-            <h3>How {current.title} approaches it</h3>
-            <p>
-              {current.solution_overview || profile?.solution || current.description || current.summary}
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section className="section section--soft" id="features">
-        <div className="container product-section-heading product-section-heading--split">
-          <div>
-            <span className="eyebrow">Platform capabilities</span>
-            <h2>Detailed modules designed around the user journey.</h2>
-          </div>
-          <p>
-            Each capability connects to the same product workflow so users do not have to manage
-            important information in disconnected tools.
-          </p>
-        </div>
-
-        {profile?.featureGroups ? (
-          <div className="container product-feature-grid">
-            {profile.featureGroups.map((group) => (
-              <article className="product-feature-card" key={group.number}>
-                <div className="product-feature-card__head">
-                  <b>{group.number}</b>
-                  <div>
-                    <h3>{group.title}</h3>
-                    <p>{group.description}</p>
-                  </div>
+      {profile && (
+        <>
+          <section className="product-stat-strip">
+            <div className="container product-stat-grid">
+              {heroHighlights.map((item) => (
+                <div key={`${item.value}-${item.label}`}>
+                  <strong>{item.value}</strong>
+                  <span>{item.label}</span>
                 </div>
+              ))}
+            </div>
+          </section>
+
+          <section className="section product-overview" id="overview">
+            <div className="container product-section-heading">
+              <span className="eyebrow">Product overview</span>
+              <h2>How {current.title} helps.</h2>
+            </div>
+
+            <div className="container product-problem-grid">
+              <article className="product-narrative-card product-narrative-card--dark">
+                <span>01 · The problem</span>
+                <h3>What this product is designed to improve</h3>
+                <p>
+                  {current.problem_statement ||
+                    profile?.problem ||
+                    current.description ||
+                    current.summary}
+                </p>
+              </article>
+              <article className="product-narrative-card">
+                <span>02 · The solution</span>
+                <h3>How {current.title} approaches it</h3>
+                <p>
+                  {current.solution_overview ||
+                    profile?.solution ||
+                    current.description ||
+                    current.summary}
+                </p>
+              </article>
+            </div>
+          </section>
+
+          <section className="section section--soft" id="features">
+            <div className="container product-section-heading product-section-heading--split">
+              <div>
+                <span className="eyebrow">Platform capabilities</span>
+                <h2>What you can do with {current.title}.</h2>
+              </div>
+              <p>
+                Each capability connects to the same product workflow so users do not have to manage
+                important information in disconnected tools.
+              </p>
+            </div>
+
+            {profile?.featureGroups ? (
+              <div className="container product-feature-grid">
+                {profile.featureGroups.map((group) => (
+                  <article className="product-feature-card" key={group.number}>
+                    <div className="product-feature-card__head">
+                      <b>{group.number}</b>
+                      <div>
+                        <h3>{group.title}</h3>
+                        <p>{group.description}</p>
+                      </div>
+                    </div>
+                    <ul>
+                      {group.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <div className="container product-feature-grid product-feature-grid--simple">
+                {features.map((feature, index) => (
+                  <article className="product-feature-card" key={feature}>
+                    <div className="product-feature-card__head">
+                      <b>{number(index)}</b>
+                      <div>
+                        <h3>{feature}</h3>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            )}
+
+            {profile?.featureGroups && features.length > 0 && (
+              <div className="container product-capability-list">
+                <span>Configured core capabilities</span>
+                <div>
+                  {features.map((feature) => (
+                    <b key={feature}>{feature}</b>
+                  ))}
+                </div>
+              </div>
+            )}
+          </section>
+
+          <section className="section product-workflow-section">
+            <div className="container product-section-heading">
+              <span className="eyebrow">End-to-end workflow</span>
+              <h2>Easy to understand from first action to final outcome.</h2>
+            </div>
+            <div className="container product-workflow">
+              {workflow.map((step, index) => (
+                <article key={`${index}-${step}`}>
+                  <b>{number(index)}</b>
+                  <p>{step}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          {stakeholderCards.length > 0 && (
+            <section className="section section--dark product-audience-section">
+              <div className="container product-section-heading">
+                <span className="eyebrow">Who uses it</span>
+                <h2>Different users, one connected service journey.</h2>
+              </div>
+              <div className="container product-audience-grid">
+                {stakeholderCards.map((item, index) => (
+                  <article key={`${item.title}-${index}`}>
+                    <span>{number(index)}</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <section className="section product-roadmap-section" id="roadmap">
+            <div className="container product-section-heading product-section-heading--split">
+              <div>
+                <span className="eyebrow">Project plan & roadmap</span>
+                <h2>A phased path from foundation to scalable operations.</h2>
+              </div>
+              <p>
+                {current.project_plan ||
+                  'The product is structured in phases so the core user journey can be validated before adding wider operational integrations and scale.'}
+              </p>
+            </div>
+
+            <div className="container product-roadmap">
+              {roadmapCards.map((item, index) => (
+                <article key={`${item.phase}-${index}`}>
+                  <span>{item.phase}</span>
+                  <b>{String(index + 1).padStart(2, '0')}</b>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </article>
+              ))}
+            </div>
+
+            {planLines.length > 0 && (
+              <div className="container product-plan-lines">
+                {planLines.map((item) => (
+                  <div key={item}>{item}</div>
+                ))}
+              </div>
+            )}
+          </section>
+
+          <section className="section section--soft product-architecture-section">
+            <div className="container product-architecture-grid">
+              <div>
+                <span className="eyebrow">Technology architecture</span>
+                <h2>Designed as connected layers rather than isolated features.</h2>
+                <p>
+                  The exact deployment can evolve with scale, but the architecture keeps user experience,
+                  application workflows, operational data, integrations and security responsibilities
+                  clearly separated.
+                </p>
+
+                <div className="tech-tags product-tech-tags">
+                  {technologies.map((technology) => (
+                    <span key={technology}>{technology}</span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="product-architecture-stack">
+                {(profile?.architecture || []).map((layer, index) => (
+                  <article key={layer.label}>
+                    <b>{number(index)}</b>
+                    <div>
+                      <h3>{layer.label}</h3>
+                      <p>{layer.value}</p>
+                    </div>
+                  </article>
+                ))}
+                {!profile?.architecture &&
+                  technologies.map((technology, index) => (
+                    <article key={technology}>
+                      <b>{number(index)}</b>
+                      <div>
+                        <h3>{technology}</h3>
+                        <p>Part of the project technology stack.</p>
+                      </div>
+                    </article>
+                  ))}
+              </div>
+            </div>
+          </section>
+
+          <section className="section product-trust-section">
+            <div className="container product-trust-grid">
+              <div className="product-trust-card">
+                <span className="eyebrow">Security & trust</span>
+                <h2>Operational data should remain protected, scoped and recoverable.</h2>
                 <ul>
-                  {group.items.map((item) => (
+                  {security.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
-              </article>
-            ))}
-          </div>
-        ) : (
-          <div className="container product-feature-grid product-feature-grid--simple">
-            {features.map((feature, index) => (
-              <article className="product-feature-card" key={feature}>
-                <div className="product-feature-card__head">
-                  <b>{number(index)}</b>
-                  <div>
-                    <h3>{feature}</h3>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        )}
-
-        {profile?.featureGroups && features.length > 0 && (
-          <div className="container product-capability-list">
-            <span>Configured core capabilities</span>
-            <div>
-              {features.map((feature) => (
-                <b key={feature}>{feature}</b>
-              ))}
+              </div>
+              <div className="product-trust-card product-trust-card--impact">
+                <span className="eyebrow">Expected impact</span>
+                <h2>What better coordination can enable.</h2>
+                <ul>
+                  {outcomes.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
-          </div>
-        )}
-      </section>
-
-      <section className="section product-workflow-section">
-        <div className="container product-section-heading">
-          <span className="eyebrow">End-to-end workflow</span>
-          <h2>Easy to understand from first action to final outcome.</h2>
-        </div>
-        <div className="container product-workflow">
-          {workflow.map((step, index) => (
-            <article key={`${index}-${step}`}>
-              <b>{number(index)}</b>
-              <p>{step}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {stakeholderCards.length > 0 && (
-        <section className="section section--dark product-audience-section">
-          <div className="container product-section-heading">
-            <span className="eyebrow">Who uses it</span>
-            <h2>Different users, one connected service journey.</h2>
-          </div>
-          <div className="container product-audience-grid">
-            {stakeholderCards.map((item, index) => (
-              <article key={`${item.title}-${index}`}>
-                <span>{number(index)}</span>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
+          </section>
+        </>
       )}
-
-      <section className="section product-roadmap-section" id="roadmap">
-        <div className="container product-section-heading product-section-heading--split">
-          <div>
-            <span className="eyebrow">Project plan & roadmap</span>
-            <h2>A phased path from foundation to scalable operations.</h2>
-          </div>
-          <p>
-            {current.project_plan ||
-              'The product is structured in phases so the core user journey can be validated before adding wider operational integrations and scale.'}
-          </p>
-        </div>
-
-        <div className="container product-roadmap">
-          {roadmapCards.map((item, index) => (
-            <article key={`${item.phase}-${index}`}>
-              <span>{item.phase}</span>
-              <b>{String(index + 1).padStart(2, '0')}</b>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </article>
-          ))}
-        </div>
-
-        {!profile?.roadmap && planLines.length > 0 && (
-          <div className="container product-plan-lines">
-            {planLines.map((item) => (
-              <div key={item}>{item}</div>
-            ))}
-          </div>
-        )}
-      </section>
-
-      <section className="section section--soft product-architecture-section">
-        <div className="container product-architecture-grid">
-          <div>
-            <span className="eyebrow">Technology architecture</span>
-            <h2>Designed as connected layers rather than isolated features.</h2>
-            <p>
-              The exact deployment can evolve with scale, but the architecture keeps user experience,
-              application workflows, operational data, integrations and security responsibilities clearly
-              separated.
-            </p>
-
-            <div className="tech-tags product-tech-tags">
-              {technologies.map((technology) => (
-                <span key={technology}>{technology}</span>
-              ))}
-            </div>
-          </div>
-
-          <div className="product-architecture-stack">
-            {(profile?.architecture || []).map((layer, index) => (
-              <article key={layer.label}>
-                <b>{number(index)}</b>
-                <div>
-                  <h3>{layer.label}</h3>
-                  <p>{layer.value}</p>
-                </div>
-              </article>
-            ))}
-            {!profile?.architecture &&
-              technologies.map((technology, index) => (
-                <article key={technology}>
-                  <b>{number(index)}</b>
-                  <div>
-                    <h3>{technology}</h3>
-                    <p>Part of the project technology stack.</p>
-                  </div>
-                </article>
-              ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section product-trust-section">
-        <div className="container product-trust-grid">
-          <div className="product-trust-card">
-            <span className="eyebrow">Security & trust</span>
-            <h2>Operational data should remain protected, scoped and recoverable.</h2>
-            <ul>
-              {security.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="product-trust-card product-trust-card--impact">
-            <span className="eyebrow">Expected impact</span>
-            <h2>What better coordination can enable.</h2>
-            <ul>
-              {outcomes.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
       {gallery.length > 0 && (
         <section className="section section--soft">
           <div className="container product-section-heading">

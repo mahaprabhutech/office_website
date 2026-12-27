@@ -11,9 +11,7 @@ use Throwable;
 
 class DashboardController extends Controller
 {
-    public function __construct(private readonly AdminModuleRegistry $registry)
-    {
-    }
+    public function __construct(private readonly AdminModuleRegistry $registry) {}
 
     public function index(): View
     {
@@ -36,7 +34,7 @@ class DashboardController extends Controller
                     $columns = Schema::getColumnListing($module['table']);
                     if (in_array('status', $columns, true)) {
                         $attention += DB::table($module['table'])
-                            ->whereRaw('LOWER(status) IN (?, ?)', ['new', 'pending'])
+                            ->whereRaw('LOWER(status) IN (?, ?, ?)', ['new', 'received', 'pending'])
                             ->count();
                     }
                 }
@@ -67,7 +65,7 @@ class DashboardController extends Controller
                 $dateColumn = $this->registry->dateColumn($resolved);
                 $titleColumn = $this->registry->titleColumn($resolved);
 
-                if (!$dateColumn) {
+                if (! $dateColumn) {
                     continue;
                 }
 
@@ -98,7 +96,7 @@ class DashboardController extends Controller
 
     private function recentActivities(): array
     {
-        if (!Schema::hasTable('admin_activity_logs')) {
+        if (! Schema::hasTable('admin_activity_logs')) {
             return [];
         }
 
