@@ -1,0 +1,43 @@
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.metric-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: white;
+}
+.metric-card__icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 12px;
+  background: var(--brand-red-soft);
+  color: var(--brand-red);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+.metric-card strong,
+.metric-card span {
+  display: block;
+}
+.metric-card strong {
+  font-size: 1.55rem;
+}
+.metric-card span {
+  color: #888;
+  font-size: 0.76rem;
+}
+.admin-dashboard-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  gap: 20px;
+}

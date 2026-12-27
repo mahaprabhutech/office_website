@@ -16,9 +16,18 @@ class AdminUserSeeder extends Seeder
             return;
         }
 
-        $email = env('ADMIN_EMAIL', 'admin@mahaprabhutech.online');
-        $password = env('ADMIN_PASSWORD', 'ChangeMe@2026!');
+        $email = env('ADMIN_EMAIL', 'admin@mahaprabhutech.com');
+        $password = env('ADMIN_PASSWORD');
         $name = env('ADMIN_NAME', 'Website Administrator');
+
+        if (DB::table('users')->where('email', $email)->exists()) {
+            return; // A seed run must never reset an existing account.
+        }
+
+        if (blank($password)) {
+            $this->command?->warn('No ADMIN_PASSWORD set. Skipping initial administrator creation.');
+            return;
+        }
 
         $data = [
             'name' => $name,
@@ -39,16 +48,10 @@ class AdminUserSeeder extends Seeder
             $data['updated_at'] = now();
         }
 
-        $existing = DB::table('users')->where('email', $email)->first();
-
-        if ($existing) {
-            DB::table('users')->where('id', $existing->id)->update($data);
-        } else {
-            if (Schema::hasColumn('users', 'created_at')) {
-                $data['created_at'] = now();
-            }
-            DB::table('users')->insert($data);
+        if (Schema::hasColumn('users', 'created_at')) {
+            $data['created_at'] = now();
         }
+        DB::table('users')->insert($data);
 
         $this->command?->info("Admin user ready: {$email}");
     }

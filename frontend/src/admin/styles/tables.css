@@ -1,0 +1,90 @@
+.admin-panel-card,
+.admin-form-card {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.025);
+}
+.admin-panel-card__head,
+.admin-form-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 21px 23px;
+  border-bottom: 1px solid var(--line);
+}
+.admin-panel-card__head h2,
+.admin-form-head h2 {
+  margin: 3px 0 0;
+  font-size: 1.2rem;
+}
+.admin-panel-card__head a {
+  color: var(--brand-red);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+.admin-table-wrap {
+  overflow-x: auto;
+}
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.admin-table th {
+  background: #fafafa;
+  color: #8c8c90;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.admin-table th,
+.admin-table td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #eeeeef;
+  vertical-align: middle;
+}
+.admin-table td {
+  font-size: 0.82rem;
+}
+.admin-table td strong,
+.admin-table td small {
+  display: block;
+}
+.admin-table td small {
+  color: #96969a;
+  margin-top: 2px;
+  line-height: 1.45;
+}
+.admin-empty {
+  padding: 35px !important;
+  color: #999;
+  text-align: center;
+}
+.admin-status--new,
+.admin-status--received {
+  background: #fff1e1;
+  color: #9b5a00;
+}
+.admin-status--contacted,
+.admin-status--reviewing {
+  background: #eaf2ff;
+  color: #245ca7;
+}
+.admin-status--qualified,
+.admin-status--converted,
+.admin-status--accepted,
+.admin-status--published {
+  background: #e8faef;
+  color: #16703c;
+}
+.admin-status--closed,
+.admin-status--rejected {
+  background: #f0f0f1;
+  color: #666;
+}
+.admin-status--proposal_sent {
+  background: #f0eaff;
+  color: #6843a0;
+}

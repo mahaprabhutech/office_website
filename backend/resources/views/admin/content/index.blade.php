@@ -75,7 +75,9 @@
                         <td>
                             @if($type === 'image')
                                 @if($value)
-                                    @php($src = \Illuminate\Support\Str::startsWith((string) $value, ['http://', 'https://']) ? $value : asset('storage/'.ltrim((string) $value, '/')))
+                                    @php
+                                        $src = \Illuminate\Support\Str::startsWith((string) $value, ['http://', 'https://']) ? $value : asset('storage/'.ltrim((string) $value, '/'));
+                                    @endphp
                                     <img src="{{ $src }}" alt="" class="table-image">
                                 @else
                                     <span class="table-image-placeholder">—</span>
@@ -96,7 +98,9 @@
                         </td>
                     @endforeach
                     <td>
-                        @php($date = $record->updated_at ?? $record->created_at ?? null)
+                        @php
+                            $date = $record->updated_at ?? $record->created_at ?? null;
+                        @endphp
                         <span class="date-cell">{{ $date ? \Illuminate\Support\Carbon::parse($date)->format('d M Y') : '—' }}</span>
                     </td>
                     <td class="cell-actions">

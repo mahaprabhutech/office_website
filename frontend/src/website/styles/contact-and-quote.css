@@ -1,0 +1,51 @@
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  gap: 55px;
+  align-items: start;
+}
+.contact-info {
+  padding: 42px;
+  border-radius: var(--radius-md);
+  background: #111;
+  color: white;
+}
+.contact-info > div {
+  padding: 18px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.13);
+}
+.contact-info span,
+.contact-info strong {
+  display: block;
+}
+.contact-info span {
+  color: #999;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+.contact-info strong {
+  margin-top: 5px;
+}
+.contact-info p {
+  margin-top: 28px;
+  color: #aaa;
+}
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 8px 0 23px;
+}
+.choice-grid label {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+.choice-grid input {
+  width: auto;
+}

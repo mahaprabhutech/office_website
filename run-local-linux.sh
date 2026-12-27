@@ -1,27 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
+cd "$(dirname "$0")"
+( cd backend && composer install --no-interaction --prefer-dist )
+php scripts/setup-local.php
+if [ ! -f frontend/node_modules/vite/bin/vite.js ]; then
+  ( cd frontend && npm ci --no-audit --no-fund )
+fi
 
-ROOT="$(cd "$(dirname "$0")" && pwd)"
-[ -f "$ROOT/backend/.env" ] || cp "$ROOT/backend/.env.example" "$ROOT/backend/.env"
-[ -f "$ROOT/frontend/.env" ] || cp "$ROOT/frontend/.env.example" "$ROOT/frontend/.env"
-touch "$ROOT/backend/database/database.sqlite"
-
-(
-  cd "$ROOT/backend"
-  composer install
-  php artisan key:generate --force
-  php artisan migrate --seed
-  php artisan storage:link || true
-  php artisan serve
-) &
-BACKEND_PID=$!
-
-(
-  cd "$ROOT/frontend"
-  npm install
-  npm run dev
-) &
-FRONTEND_PID=$!
-
-trap 'kill "$BACKEND_PID" "$FRONTEND_PID" 2>/dev/null || true' EXIT
-wait
+( cd backend && exec php artisan serve --no-reload --host=127.0.0.1 --port=8000 --tries=1 ) &
+backend_pid=$!
+trap 'kill "$backend_pid" 2>/dev/null || true' EXIT
+trap 'exit 130' INT TERM
+cd frontend
+npm run dev

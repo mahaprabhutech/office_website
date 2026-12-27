@@ -1,0 +1,51 @@
+.page-hero,
+.detail-hero,
+.project-detail-hero {
+  position: relative;
+  overflow: hidden;
+  background: #0e0e0f;
+  color: white;
+  padding: 115px 0 100px;
+}
+.page-hero::after,
+.detail-hero::after,
+.project-detail-hero::after {
+  content: '';
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border: 65px solid var(--brand-red);
+  border-radius: 50%;
+  right: -180px;
+  top: -230px;
+  opacity: 0.8;
+}
+.page-hero h1,
+.detail-hero h1,
+.project-detail-hero h1 {
+  position: relative;
+  z-index: 1;
+  max-width: 920px;
+  margin: 18px 0;
+  font-size: clamp(2.8rem, 5.7vw, 5.3rem);
+}
+.page-hero p,
+.detail-hero p,
+.project-detail-hero p {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+  color: #b8b8bd;
+  font-size: 1.08rem;
+}
+.page-hero .eyebrow,
+.detail-hero .eyebrow,
+.project-detail-hero .eyebrow {
+  position: relative;
+  z-index: 1;
+}
+.detail-hero .button {
+  position: relative;
+  z-index: 2;
+  margin-top: 18px;
+}

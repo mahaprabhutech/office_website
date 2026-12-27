@@ -1,6 +1,8 @@
 @extends('admin.layouts.app')
 
-@php($editing = (bool) $record)
+@php
+    $editing = (bool) $record;
+@endphp
 @section('title', ($editing ? 'Edit ' : 'Add ').$definition['singular'])
 @section('page-title', ($editing ? 'Edit ' : 'Add ').$definition['singular'])
 
@@ -112,7 +114,9 @@
                         </div>
                     @elseif($type === 'file')
                         @if($value)
-                            @php($fileUrl = \Illuminate\Support\Str::startsWith((string) $value, ['http://', 'https://']) ? $value : asset('storage/'.ltrim((string) $value, '/')))
+                            @php
+                                $fileUrl = \Illuminate\Support\Str::startsWith((string) $value, ['http://', 'https://']) ? $value : asset('storage/'.ltrim((string) $value, '/'));
+                            @endphp
                             <a href="{{ $fileUrl }}" target="_blank" rel="noopener" class="file-link">
                                 @include('admin.partials.icon', ['name' => 'file-text', 'size' => 18])
                                 Open uploaded file

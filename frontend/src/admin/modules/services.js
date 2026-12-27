@@ -1,0 +1,27 @@
+export default {
+  singular: 'Service',
+  titleField: 'title',
+  subtitleField: 'summary',
+  defaults: {
+    title: '',
+    summary: '',
+    description: '',
+    icon: '01',
+    benefits: [],
+    process: [],
+    featured: false,
+    active: true,
+    sort_order: 0,
+  },
+  fields: [
+    ['title', 'Service title', 'text', true],
+    ['icon', 'Short icon/code', 'text'],
+    ['summary', 'Short summary', 'textarea', true],
+    ['description', 'Full description', 'textarea', true],
+    ['benefits', 'Benefits (one per line)', 'list'],
+    ['process', 'Process steps (one per line)', 'list'],
+    ['sort_order', 'Display order', 'number'],
+    ['featured', 'Featured on home page', 'checkbox'],
+    ['active', 'Active', 'checkbox'],
+  ],
+};

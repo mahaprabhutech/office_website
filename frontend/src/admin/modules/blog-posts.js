@@ -1,0 +1,27 @@
+export default {
+  singular: 'Article',
+  titleField: 'title',
+  subtitleField: 'category',
+  defaults: {
+    title: '',
+    category: 'Company News',
+    excerpt: '',
+    content: '',
+    tags: [],
+    status: 'draft',
+    published_at: '',
+    seo_title: '',
+    seo_description: '',
+  },
+  fields: [
+    ['title', 'Article title', 'text', true],
+    ['category', 'Category', 'text', true],
+    ['excerpt', 'Short excerpt', 'textarea', true],
+    ['content', 'Article content', 'textarea', true],
+    ['tags', 'Tags (one per line)', 'list'],
+    ['status', 'Publishing status', 'select', true, ['draft', 'published']],
+    ['published_at', 'Publish date and time', 'datetime-local'],
+    ['seo_title', 'SEO title', 'text'],
+    ['seo_description', 'SEO description', 'textarea'],
+  ],
+};

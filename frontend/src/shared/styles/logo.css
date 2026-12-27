@@ -1,0 +1,31 @@
+.brand-logo {
+  display: block;
+  flex: 0 0 auto;
+}
+.brand-logo img {
+  width: 310px;
+  height: 62px;
+  object-fit: contain;
+  object-position: left center;
+}
+.brand-logo--compact img {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+@media (max-width: 1030px) {
+  .brand-logo img {
+    width: 240px;
+  }
+}
+@media (max-width: 790px) {
+  .brand-logo img {
+    width: 215px;
+    height: 50px;
+  }
+}
+@media (max-width: 520px) {
+  .brand-logo img {
+    width: 190px;
+  }
+}

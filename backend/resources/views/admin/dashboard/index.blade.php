@@ -11,7 +11,7 @@
         <p>Here is a live overview of your corporate website content and incoming requests.</p>
     </div>
     <div class="page-heading-actions">
-        <a href="{{ config('app.url') }}" target="_blank" rel="noopener" class="button button-outline">
+        <a href="{{ config('app.frontend_url') }}" target="_blank" rel="noopener" class="button button-outline">
             @include('admin.partials.icon', ['name' => 'external-link', 'size' => 18])
             Open Live Website
         </a>

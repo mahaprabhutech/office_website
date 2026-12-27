@@ -2,6 +2,7 @@
 .env
 .env.*
 !.env.example
+!frontend/.env.production
 
 backend/.env
 frontend/.env
@@ -10,9 +11,10 @@ frontend/.env
 backend/vendor/
 backend/node_modules/
 backend/storage/logs/*
-backend/storage/framework/cache/*
+backend/storage/framework/cache/data/*
 backend/storage/framework/sessions/*
 backend/storage/framework/views/*
+!backend/storage/**/.gitkeep
 backend/bootstrap/cache/*.php
 backend/database/*.sqlite
 backend/public/storage

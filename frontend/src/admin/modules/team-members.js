@@ -1,0 +1,27 @@
+export default {
+  singular: 'Team member',
+  titleField: 'name',
+  subtitleField: 'designation',
+  defaults: {
+    name: '',
+    designation: '',
+    department: '',
+    bio: '',
+    skills: [],
+    linkedin_url: '',
+    email: '',
+    active: true,
+    sort_order: 0,
+  },
+  fields: [
+    ['name', 'Full name', 'text', true],
+    ['designation', 'Designation', 'text', true],
+    ['department', 'Department', 'text'],
+    ['bio', 'Professional summary', 'textarea'],
+    ['skills', 'Skills (one per line)', 'list'],
+    ['linkedin_url', 'LinkedIn URL', 'url'],
+    ['email', 'Public email', 'email'],
+    ['sort_order', 'Display order', 'number'],
+    ['active', 'Active', 'checkbox'],
+  ],
+};

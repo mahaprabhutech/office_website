@@ -1,5 +1,5 @@
 @php
-    $modules = app(\App\Support\AdminModuleRegistry::class)->all();
+    $modules = app(\App\Support\Admin\AdminModuleRegistry::class)->all();
     $currentModule = request()->route('module');
 @endphp
 

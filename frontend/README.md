@@ -1,40 +1,9 @@
-# React Corporate Website and Admin Panel
+# React frontend
 
-This React application provides:
+Run `npm ci`, then `npm run dev` from this folder. Run `npm test` for structure checks and `npm run build` to regenerate `dist/`. The public pages have fallback content. Admin login, saved content and form submissions require Laravel.
 
-- Responsive public corporate website
-- Home, About, Services, Projects, Team, Careers, Blog, Contact and Quotation pages
-- Protected administration interface
-- Service, project, team, career, article and testimonial content management
-- Enquiry follow-up management
-- Website settings
-- API fallback content so the public design can still be previewed before the Laravel API is started
+[App.jsx](src/App.jsx) loads [admin](src/admin/) for `/admin/*` and [website](src/website/) for the remaining paths. Both use [shared](src/shared/). Keep dependencies in that direction. [Vite](vite.config.js) and [editor settings](jsconfig.json) define the same aliases, `@website`, `@admin` and `@shared`.
 
-## Start
+[Public API client](src/website/services/api.js) and [admin API client](src/admin/services/api.js) use separate Axios instances. Only the admin instance handles the sign-in token. [Auth state](src/admin/auth/) and [navigation](src/admin/config/navigation.js) belong to the panel.
 
-```bash
-npm install
-cp .env.example .env
-npm run dev
-```
-
-Windows PowerShell:
-
-```powershell
-Copy-Item .env.example .env
-npm run dev
-```
-
-The default API URL is `http://127.0.0.1:8000/api`.
-
-## Production build
-
-```bash
-npm run build
-```
-
-Upload the generated `dist/` files to the public web root, or deploy them using your preferred static hosting service.
-
-## Branding
-
-Brand variables are stored in `src/styles/theme.css` and the supplied logo files are under `public/images/`.
+[Feature guide](../README.md) · [Local setup and deployment](../docs/SETUP.md)

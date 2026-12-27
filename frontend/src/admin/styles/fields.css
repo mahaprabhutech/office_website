@@ -1,0 +1,21 @@
+.admin-status {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: var(--brand-red-soft);
+  color: var(--brand-red-dark);
+  padding: 6px 11px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+.admin-field,
+.admin-login-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 18px;
+  color: var(--ink-2);
+  font-size: 0.86rem;
+  font-weight: 750;
+}

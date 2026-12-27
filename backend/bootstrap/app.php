@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Middleware\EnsureAdmin;
-use App\Http\Middleware\EnsureModuleAccess;
+use App\Http\Middleware\Admin\EnsureAdmin;
+use App\Http\Middleware\Admin\EnsureModuleAccess;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;

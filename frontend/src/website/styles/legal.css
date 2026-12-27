@@ -1,0 +1,14 @@
+.legal-content {
+  width: min(calc(100% - 40px), 900px);
+}
+.legal-content section {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+.legal-content h2 {
+  font-size: 1.5rem;
+}
+.legal-content p {
+  max-width: 760px;
+  margin-bottom: 0;
+}

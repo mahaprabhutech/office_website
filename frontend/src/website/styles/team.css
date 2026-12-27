@@ -1,0 +1,38 @@
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.team-card {
+  min-height: 340px;
+  padding: 34px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: white;
+}
+.team-card > div {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--brand-red);
+  color: white;
+  font-weight: 850;
+}
+.team-card h3 {
+  margin: 75px 0 7px;
+  font-size: 1.5rem;
+}
+.team-card > span {
+  color: var(--brand-red);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.team-card__photo {
+  width: 86px;
+  height: 86px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--brand-red-soft);
+}

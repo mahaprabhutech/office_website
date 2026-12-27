@@ -44,7 +44,9 @@
                         @endif
                     @elseif($type === 'file')
                         @if($value)
-                            @php($fileUrl = \Illuminate\Support\Str::startsWith((string) $value, ['http://', 'https://']) ? $value : asset('storage/'.ltrim((string) $value, '/')))
+                            @php
+                                $fileUrl = \Illuminate\Support\Str::startsWith((string) $value, ['http://', 'https://']) ? $value : asset('storage/'.ltrim((string) $value, '/'));
+                            @endphp
                             <a href="{{ $fileUrl }}" target="_blank" rel="noopener" class="file-link">
                                 @include('admin.partials.icon', ['name' => 'file-text', 'size' => 18])
                                 Open uploaded file
@@ -53,7 +55,9 @@
                             <span class="muted-value">No file uploaded</span>
                         @endif
                     @elseif($type === 'list')
-                        @php($listItems = is_array($value) ? $value : (json_decode((string) $value, true) ?: []))
+                        @php
+                            $listItems = is_array($value) ? $value : (json_decode((string) $value, true) ?: []);
+                        @endphp
                         @if($listItems)
                             <ul class="preserve-lines" style="margin:0;padding-left:20px">
                                 @foreach($listItems as $listItem)<li>{{ $listItem }}</li>@endforeach

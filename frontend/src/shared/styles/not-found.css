@@ -1,0 +1,16 @@
+.not-found {
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 50px 20px;
+}
+.not-found strong {
+  display: block;
+  color: var(--brand-red);
+  font-size: 8rem;
+  line-height: 1;
+}
+.not-found h1 {
+  font-size: 2.5rem;
+}

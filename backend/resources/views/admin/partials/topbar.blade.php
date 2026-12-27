@@ -10,7 +10,7 @@
     </div>
 
     <div class="topbar-actions">
-        <a href="{{ config('app.url') }}" target="_blank" rel="noopener" class="button button-soft topbar-site-link">
+        <a href="{{ config('app.frontend_url') }}" target="_blank" rel="noopener" class="button button-soft topbar-site-link">
             @include('admin.partials.icon', ['name' => 'external-link', 'size' => 18])
             <span>View Website</span>
         </a>

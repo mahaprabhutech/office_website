@@ -1,0 +1,19 @@
+input,
+textarea,
+select {
+  width: 100%;
+  border: 1px solid #d9d9dc;
+  border-radius: 10px;
+  background: white;
+  color: var(--ink);
+  padding: 13px 14px;
+  outline: none;
+  resize: vertical;
+  transition: 0.2s;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--brand-red);
+  box-shadow: 0 0 0 4px rgba(239, 23, 23, 0.08);
+}
