@@ -37,11 +37,6 @@
             @endif
         </div>
     </div>
-    <div class="hero-visual">
-        <div class="hero-ring hero-ring-one"></div>
-        <div class="hero-ring hero-ring-two"></div>
-        <img src="{{ asset('admin-assets/images/brand-symbol.webp') }}" alt="" class="hero-logo">
-    </div>
 </section>
 
 <div class="stats-grid">

@@ -6,7 +6,7 @@
 <aside class="admin-sidebar" data-sidebar>
     <div class="sidebar-brand">
         <a href="{{ route('admin.dashboard') }}" class="brand-link">
-            <img src="{{ asset('admin-assets/images/brand-symbol.webp') }}" alt="" class="brand-mark">
+            <img src="data:image/webp;base64,{{ base64_encode(file_get_contents(resource_path('admin/brand/brand-symbol.webp'))) }}" alt="" class="brand-mark">
             <span class="brand-copy">
                 <strong>Mahaprabhu Tech</strong>
                 <small>Website Admin</small>

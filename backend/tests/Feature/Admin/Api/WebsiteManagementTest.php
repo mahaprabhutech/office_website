@@ -25,7 +25,7 @@ class WebsiteManagementTest extends TestCase
     {
         $this->signIn('editor');
         Storage::fake('public');
-        $file = UploadedFile::fake()->createWithContent('eye.webp', file_get_contents(public_path('admin-assets/images/brand-symbol.webp')));
+        $file = UploadedFile::fake()->createWithContent('eye.webp', file_get_contents(resource_path('admin/brand/brand-symbol.webp')));
         $path = $this->postJson('/api/admin/media', ['kind' => 'image', 'file' => $file])->assertCreated()->json('path');
         Storage::disk('public')->assertExists($path);
         $data = ['name' => 'Test editor', 'designation' => 'Developer', 'skills' => ['Web', 'Mobile'], 'photo' => $path, 'active' => true];

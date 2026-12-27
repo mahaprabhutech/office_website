@@ -2,6 +2,10 @@
 
 [Admin guide](docs/ADMIN-GUIDE.md) · [Start locally](START-HERE.md) · [Website design and motion](docs/WEBSITE-DESIGN.md) · [Setup and deployment](docs/SETUP.md) · [Moved files](docs/FILE-MAP.md) · [Tests](docs/VERIFICATION.md)
 
+## Admin sign-in
+
+Start with [the admin login guide](docs/ADMIN-LOGIN-UPDATE.md). The [React login](frontend/src/admin/pages/auth/) and [Laravel login](backend/resources/views/admin/auth/) are separated from the panel layouts. Each deployment supplies its own login styling.
+
 ## Homepage and world map
 
 See [editing the homepage and map](docs/HOMEPAGE-AND-MAP.md) for the new admin workflow and [updating Hostinger](docs/HOSTINGER-UPDATE.md) for a step-by-step release checklist. This version keeps your existing project's table structure.
@@ -69,6 +73,6 @@ For a new saved field, also check the relevant migration, model, API validation,
 | Website | [Website CSS](frontend/src/website/styles/index.css) | [WebP illustrations](frontend/public/art/), [Product logos](frontend/public/images/), [public PDFs](frontend/public/documents/) |
 | React admin | [Admin CSS](frontend/src/admin/styles/index.css) | [Eye symbol](frontend/public/art/brand-symbol.webp) |
 | Both React areas | [Colour tokens](frontend/src/shared/styles/theme.css), [base CSS](frontend/src/shared/styles/) | [Brand images](frontend/public/images/) |
-| Blade admin | [Blade CSS](backend/public/admin-assets/css/admin.css) | [Blade assets](backend/public/admin-assets/), [server images](backend/public/images/) |
+| Blade admin | [Blade CSS](backend/resources/admin/panel/css/) | [Blade assets](backend/resources/admin/brand/), [server images](backend/public/images/) |
 
 The existing image and PDF URLs remain stable. Frontend and backend image folders are served by different hosts and contain different product image sizes. Keep both when deploying separately. The compiled [dist](frontend/dist/) folder is replaceable. Edit the source, then rebuild.

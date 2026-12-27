@@ -6,7 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="theme-color" content="#111111">
     <title>@yield('title', 'Dashboard') | {{ config('site_admin.brand.name', 'Mahaprabhu Tech') }}</title>
-    <link rel="stylesheet" href="{{ asset('admin-assets/css/admin.css') }}">
+    @include('admin.layouts.appearance')
     @stack('head')
 </head>
 <body>
@@ -30,7 +30,7 @@
     </main>
 </div>
 
-<script src="{{ asset('admin-assets/js/admin.js') }}"></script>
+<script>{!! file_get_contents(resource_path('admin/panel/js/admin.js')) !!}</script>
 @stack('scripts')
 </body>
 </html>

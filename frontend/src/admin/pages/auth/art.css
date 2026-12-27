@@ -1,0 +1,12 @@
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/newsreader';
+@import '@fontsource-variable/newsreader/wght-italic.css';
+
+.mti-login {
+  --mt-scene: url('/art/puri-jagannath.webp');
+}
+@media (max-width: 850px) {
+  .mti-login {
+    --mt-scene: url('/art/puri-jagannath-small.webp');
+  }
+}

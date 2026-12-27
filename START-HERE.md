@@ -1,5 +1,9 @@
 # Mahaprabhu Tech Innovation
 
+## Admin login update
+
+Read [Admin login and Hostinger installation](docs/ADMIN-LOGIN-UPDATE.md) first if the live administrator screen appears without styles. The Laravel sign-in form now includes its design and artwork in the page. The React login has a separate entry point and matching design. This release includes the full website and admin project.
+
 ## Homepage and world map update
 
 - **Already hosting the site?** Follow the [Hostinger release checklist](docs/HOSTINGER-UPDATE.md) to publish the compiled website and updated Laravel application together.
