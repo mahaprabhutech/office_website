@@ -41,7 +41,9 @@ See the [Hostinger checklist](HOSTINGER-UPDATE.md) for the compiled release and 
 | --- | --- |
 | Website origin, including `/admin/*` | Serve `frontend/dist/` with fallback to `index.html` for React routes. |
 | Website origin, `/api/*` and `/storage/*` | Forward these paths to Laravel before the React fallback. Preserve the request path. |
-| Laravel origin, including `/admin/*` and `/admin-assets/*` | Use `backend/public/` as document root and route dynamic requests to `index.php`. |
+| Laravel origin, including `/admin/*` | Use `backend/public/` as document root and route dynamic requests to `index.php`. |
+
+Blade ships [its own login design](ADMIN-LOGIN-UPDATE.md) with the page. Keep the entire backend resources folder in the deployment.
 
 The two servers share the path `/admin`. Use different origins to expose both panels. If you choose one panel on a single host, explicitly route `/admin/*` to the chosen application. The Vite proxy only runs during development and local preview. A static host needs the production routing above.
 

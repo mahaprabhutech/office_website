@@ -1,5 +1,7 @@
 # Publishing this update on an existing Hostinger site
 
+For an unstyled Laravel login, see the [admin sign-in guide](ADMIN-LOGIN-UPDATE.md). The smaller patch only needs the Laravel resource updates.
+
 Use this checklist for the existing Mahaprabhu deployment. The full ZIP includes private server code and a compiled public website. Keep these in separate locations. For a new setup, use the [setup guide](SETUP.md).
 
 1. **Back up your current site.** Keep a restorable copy of the deployed website, Laravel application, database, environment, application key, uploads, storage links, index files and rewrite rules. Test on a staging copy first. Keep the backup outside the public web root.
@@ -19,7 +21,7 @@ php artisan route:list --path=api/admin/reach
 The route list should include GET and PUT. If you normally rebuild Laravel caches after deploying, use `php artisan config:cache`, `php artisan route:cache` and `php artisan view:cache`. Run each command separately.
 
 4. **Publish the frontend.** The [compiled frontend](../frontend/dist/) expects the API at `/api` on the website domain and uploaded files under `/storage`. If that matches your site, use the included build. Otherwise review [hosting](SETUP.md#hosting) and rebuild first. Copy the contents of `frontend/dist/` into the confirmed frontend root. Copy `assets/`, `art/`, `images/`, `documents/`, `licenses/` and `favicon.png` first, then replace the frontend `index.html` last. Keep the old assets until verification is complete.
-5. **Retain your routing.** Preserve the working `.htaccess`, `index.php`, `/api` and `/storage` configuration. The sample frontend `.htaccess` is a simple React fallback. A mixed Laravel and React deployment needs Laravel requests handled before that fallback. Keep Laravel source, environment files and private storage outside the public root. If you use the React panel on the website, `/admin/login` must serve the React application.
+5. **Retain your routing.** Preserve the working `.htaccess`, `index.php`, `/api` and `/storage` configuration. The sample frontend `.htaccess` is a simple React fallback. A mixed Laravel and React deployment needs Laravel requests handled before that fallback. Keep Laravel source, environment files and private storage outside the public root. If you use the React panel on the website, `/admin/login` must serve the React application. If you use the Laravel panel on this domain, keep the existing Laravel routes for `/admin/*` ahead of the React fallback.
 6. **Check the result.** Clear any enabled hosting or CDN cache and hard-refresh with **Ctrl + F5**. Open `/art/world-land.svg` to check the map asset. Open `/api/public/home` and confirm it returns JSON containing `reach`. In **More**, choose **World map**. Sign in and check **Homepage** and **World map**. Verify an existing project, a team photo and a contact submission on staging.
 
 If the old design remains, compare the JavaScript filename in the live page source with [the new index](../frontend/dist/index.html). If they differ, confirm the document root and cached HTML. If the map works but the admin has no new controls, check the deployed Laravel routes, config cache, admin role and which panel the domain serves. Restore the previous application and frontend together if the update fails.

@@ -26,8 +26,7 @@
   color: white;
   gap: 9px;
 }
-.admin-sidebar .brand-logo img,
-.admin-login-card > img {
+.admin-sidebar .brand-logo img {
   width: 48px;
   height: 48px;
   clip-path: circle(43.55% at 51.75% 50.8%);
@@ -190,8 +189,7 @@
   gap: 18px;
 }
 .admin-page-heading small,
-.desk-dialog header small,
-.admin-login-card > span {
+.desk-dialog header small {
   letter-spacing: 0.14em;
   color: var(--accent);
   text-transform: uppercase;

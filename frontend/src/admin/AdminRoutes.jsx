@@ -3,7 +3,6 @@ import NotFoundPage from '@shared/components/NotFoundPage';
 import { AuthProvider } from './auth/AuthContext';
 import ProtectedRoute from './auth/ProtectedRoute';
 import AdminLayout from './layouts/AdminLayout';
-import AdminLoginPage from './pages/auth/AdminLoginPage';
 import AdminDashboardPage from './pages/dashboard/AdminDashboardPage';
 import AdminContentPage from './pages/content/AdminContentPage';
 import AdminEnquiriesPage from './pages/enquiries/AdminEnquiriesPage';
@@ -18,7 +17,6 @@ export default function AdminRoutes() {
   return (
     <AuthProvider>
       <Routes>
-        <Route path="login" element={<AdminLoginPage />} />
         <Route element={<ProtectedRoute />}>
           <Route element={<AdminLayout />}>
             <Route index element={<Navigate to="/admin/dashboard" replace />} />

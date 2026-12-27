@@ -1,7 +1,7 @@
 @import '@fontsource-variable/dm-sans';
 @import '@fontsource-variable/newsreader';
 @import '@fontsource-variable/newsreader/wght-italic.css';
-:is(.admin-shell, .admin-login-page) {
+.admin-shell {
   --paper: #f6f6f7;
   --line: #e7e6e9;
   --quiet: #72727c;
@@ -16,50 +16,50 @@
   background: var(--paper);
   min-height: 100dvh;
 }
-:is(.admin-shell, .admin-login-page) :is(h1, h2, h3, p) {
+.admin-shell :is(h1, h2, h3, p) {
   margin: 0;
   font-family: inherit;
   line-height: 1.22;
   color: inherit;
   letter-spacing: -0.035em;
 }
-:is(.admin-shell, .admin-login-page) h1 {
+.admin-shell h1 {
   font-size: clamp(28px, 3vw, 36px);
   font-weight: 720;
 }
-:is(.admin-shell, .admin-login-page) h2 {
+.admin-shell h2 {
   font-size: 20px;
   font-weight: 680;
 }
-:is(.admin-shell, .admin-login-page) p {
+.admin-shell p {
   line-height: 1.6;
   color: var(--quiet);
   letter-spacing: 0;
 }
-:is(.admin-shell, .admin-login-page) svg {
+.admin-shell svg {
   height: 18px;
   width: 18px;
   flex: none;
   stroke-width: 1.8;
 }
-:is(.admin-shell, .admin-login-page) button {
+.admin-shell button {
   background: transparent;
   border: 0;
   color: inherit;
   padding: 0;
 }
-:is(.admin-shell, .admin-login-page) :is(a, button) {
+.admin-shell :is(a, button) {
   transition:
     color 0.18s,
     background 0.18s,
     border-color 0.18s,
     box-shadow 0.18s;
 }
-:is(.admin-shell, .admin-login-page) :disabled {
+.admin-shell :disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
-:is(.admin-shell, .admin-login-page) :is(input, select, textarea) {
+.admin-shell :is(input, select, textarea) {
   font: inherit;
   padding: 10px 12px;
   border-radius: 9px;
@@ -72,11 +72,11 @@
   color: var(--tone);
   box-shadow: 0 1px 2px #14111d04;
 }
-:is(.admin-shell, .admin-login-page) :is(input, select, textarea):focus {
+.admin-shell :is(input, select, textarea):focus {
   border-color: #d95a45;
   box-shadow: 0 0 0 3px #d95a451a;
 }
-:is(.admin-shell, .admin-login-page) :is(a, button):focus-visible {
+.admin-shell :is(a, button):focus-visible {
   outline: 3px solid #e88a69;
   outline-offset: 3px;
 }
@@ -98,9 +98,7 @@
 .desk-find,
 .desk-wordmark,
 .admin-logout,
-.desk-wordmark a,
-.login-input,
-.login-back {
+.desk-wordmark a {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -108,7 +106,7 @@
 .desk-actions {
   flex-wrap: wrap;
 }
-:is(.admin-shell, .admin-login-page) .desk-btn {
+.admin-shell .desk-btn {
   border: 1px solid transparent;
   padding: 10px 16px;
   border-radius: 10px;
@@ -122,7 +120,7 @@
   white-space: nowrap;
   width: fit-content;
 }
-:is(.admin-shell, .admin-login-page) .desk-btn:hover {
+.admin-shell .desk-btn:hover {
   background: #ad2c1a;
 }
 .admin-shell .desk-btn.light {
@@ -137,7 +135,7 @@
 .admin-shell .desk-btn.glass:hover {
   background: #ffffff22;
 }
-:is(.admin-shell, .admin-login-page) .tool-btn {
+.admin-shell .tool-btn {
   border: 1px solid var(--line);
   justify-content: center;
   height: 35px;
@@ -149,7 +147,7 @@
 .admin-shell .tool-btn svg {
   width: 16px;
 }
-:is(.admin-shell, .admin-login-page) .tool-btn:hover,
+.admin-shell .tool-btn:hover,
 .admin-shell .desk-btn.light:hover {
   background: #f4f3f5;
   color: var(--tone);
@@ -188,8 +186,7 @@
 .admin-empty .desk-btn {
   margin: 16px auto 0;
 }
-.admin-shell small,
-.admin-login-page small {
+.admin-shell small {
   font-size: 12px;
   display: block;
   color: var(--quiet);

@@ -107,7 +107,7 @@ Use this index to find a file from the original unorganized ZIP. Each link opens
 | `backend/app/Support/AdminActivity.php` | [backend/app/Support/Admin/AdminActivity.php](../backend/app/Support/Admin/AdminActivity.php) |
 | `backend/app/Support/AdminModuleRegistry.php` | [backend/app/Support/Admin/AdminModuleRegistry.php](../backend/app/Support/Admin/AdminModuleRegistry.php) |
 | `backend/config/site_admin.php` | [backend/config/site_admin.php](../backend/config/site_admin.php) · [backend/resources/admin/modules/](../backend/resources/admin/modules/) |
-| `backend/public/admin-assets/css/admin.css` | [backend/public/admin-assets/css/admin.css](../backend/public/admin-assets/css/admin.css) · [backend/public/admin-assets/css/](../backend/public/admin-assets/css/) |
+| `backend/public/admin-assets/css/admin.css` | [Panel styles](../backend/resources/admin/panel/css/) · [Load order](../backend/resources/views/admin/layouts/appearance.blade.php) · [Login styles](../backend/resources/admin/auth/login.css) |
 | `backend/database/seeders/DatabaseSeeder.php` | [backend/database/seeders/DatabaseSeeder.php](../backend/database/seeders/DatabaseSeeder.php) · [backend/database/seeders/AdminUserSeeder.php](../backend/database/seeders/AdminUserSeeder.php) · [backend/database/seeders/WebsiteContentSeeder.php](../backend/database/seeders/WebsiteContentSeeder.php) |
 | `backend/tests/Feature/PublicApiTest.php` | [backend/tests/Feature/Website/PublicApiTest.php](../backend/tests/Feature/Website/PublicApiTest.php) |
 

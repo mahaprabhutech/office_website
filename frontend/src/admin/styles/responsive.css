@@ -59,12 +59,6 @@
     display: flex;
     overflow: auto;
   }
-  .admin-login-page {
-    grid-template-columns: 1fr;
-  }
-  .desk-scene {
-    display: none;
-  }
   .admin-topbar {
     gap: 14px;
   }
