@@ -11,6 +11,8 @@ Open [React Admin](http://localhost:5173/admin/login) after following [Start her
 
 | Menu | What you can do |
 | --- | --- |
+| Homepage | Edit the mission, vision, project steps, deliverables, stories, questions and artwork. [Homepage guide](HOMEPAGE-AND-MAP.md) |
+| World map | Preview, add or hide locations, review totals and change the reporting date. [Publish a location](HOMEPAGE-AND-MAP.md#publish-the-first-location) |
 | Dashboard | Review totals, incoming work and project visibility. Jump directly to an editor or create a project or team member. Totals include hidden records. |
 | Projects | Set category, status, text, visibility, display order, project plan, features, technology and links. Upload a cover, logo, PDF brochure and captioned gallery images. Reorder photos with the arrows. |
 | Team | Set a name, role, department, portrait, biography, skills, email and LinkedIn link. The email and link appear publicly when provided. This menu is separate from login accounts. |
@@ -47,6 +49,6 @@ The [Laravel panel](http://127.0.0.1:8000/admin/login) is available to administr
 
 ## Deploying an update
 
-Install both the Laravel backend and the frontend in this release. Follow [Setup and deployment](SETUP.md) and preserve the current database, key, environment and uploads. No new migration is required relative to the Puri website release. Never run demo seeders against edited data. Keep the public storage link and route both `/api` and `/storage` to Laravel. The compiled website and panel are in [frontend/dist](../frontend/dist/).
+Install both the Laravel backend and the frontend in this release. Follow [Setup and deployment](SETUP.md) and preserve the current database, key, environment and uploads. No new migration is required relative to the previous Premium Admin release. Never run demo seeders against edited data. Keep the public storage link and route both `/api` and `/storage` to Laravel. The compiled website and panel are in [frontend/dist](../frontend/dist/).
 
 The public site's visual layout, 3D model, custom animation, extended product profiles and linked technology PDFs remain in the source tree. The [developer guide](../README.md) maps the files.

@@ -3,11 +3,42 @@ import { ArrowUpRight, Save } from 'lucide-react';
 import { Alert, Upload } from '../../components/Common';
 import { message } from '../../components/tools';
 import api from '../../services/api';
-export default function AdminSettingsPage() {
+import { Link, useSearchParams } from 'react-router-dom';
+import { companyCopy } from '@shared/companyCopy';
+const homeTabs = [
+  'Homepage',
+  'Mission & vision',
+  'Project slides',
+  'How we work',
+  'Life at Mahaprabhu',
+  'Emblem',
+  'World map text',
+  'Questions & answers',
+];
+const hints = {
+  'Mission & vision': 'The mission and vision also appear on the standard About page.',
+  'World map text': 'Change the map introduction here. Manage locations and counts separately.',
+  'Life at Mahaprabhu':
+    'Each story has a tab label, heading, paragraph and illustration. Use landscape images.',
+  'How we work': 'Each step includes a short description and what the client receives.',
+  'Questions & answers': 'The four answers open on the homepage. Keep each response short and specific.',
+};
+const anchors = {
+  'Mission & vision': 'our-purpose',
+  'How we work': 'how-we-work',
+  'Life at Mahaprabhu': 'life',
+  'World map text': 'our-reach',
+  'Questions & answers': 'questions',
+  Emblem: 'our-emblem',
+};
+export default function AdminSettingsPage({ homepage = false }) {
+  const [params] = useSearchParams();
   const [fields, schema] = useState({}),
     [values, set] = useState({}),
     [original, keep] = useState({}),
-    [tab, choose] = useState('Company'),
+    [tab, choose] = useState(
+      homepage ? (params.get('section') === 'map' ? 'World map text' : 'Homepage') : 'Company',
+    ),
     [busy, wait] = useState(false),
     [uploads, uploading] = useState(0),
     [error, fail] = useState(''),
@@ -22,7 +53,7 @@ export default function AdminSettingsPage() {
       })
       .catch((e) => fail(message(e)));
   }, []);
-  const groups = [...new Set(Object.values(fields).map((f) => f.group))],
+  const groups = homepage ? homeTabs : [...new Set(Object.values(fields).map((f) => f.group))],
     keys = Object.keys(fields).filter((k) => fields[k].group === tab);
   const changed = keys.filter((k) => values[k] !== original[k]);
   function update(key, v) {
@@ -52,9 +83,14 @@ export default function AdminSettingsPage() {
       <div className="admin-page-heading">
         <div>
           <small>Administration</small>
-          <h1>Website settings</h1>
+          <h1>{homepage ? 'Homepage' : 'Website settings'}</h1>
         </div>
-        <a target="_blank" rel="noreferrer" className="desk-btn light" href="/">
+        <a
+          target="_blank"
+          rel="noreferrer"
+          className="desk-btn light"
+          href={anchors[tab] ? '/#' + anchors[tab] : '/'}
+        >
           View website <ArrowUpRight />
         </a>
       </div>
@@ -85,22 +121,47 @@ export default function AdminSettingsPage() {
           <div className="desk-scroll">
             <h2>{tab}</h2>
             <p>
-              {tab === 'Menu labels'
-                ? 'Keep navigation labels short to fit the header.'
-                : tab === 'Homepage'
-                  ? 'The original Puri artwork and text appear when these fields are empty.'
-                  : 'Empty fields use website defaults where available.'}
+              {hints[tab] ||
+                (tab === 'Menu labels'
+                  ? 'Keep navigation labels short to fit the header.'
+                  : tab === 'Homepage'
+                    ? 'The original Puri artwork and text appear when these fields are empty.'
+                    : 'Empty fields use website defaults where available.')}
             </p>
+            {tab === 'World map text' && (
+              <Link className="home-section-hint" to="/admin/reach">
+                Manage world map <ArrowUpRight />
+              </Link>
+            )}
+            {Object.keys(fields).length === 0 && !error && <p role="status">Loading controls…</p>}
+            {keys.length === 0 && Object.keys(fields).length > 0 && (
+              <Alert>
+                Deploy the updated Laravel settings files and clear the configuration cache to enable
+                this section.
+              </Alert>
+            )}
             <div className="desk-fields">
               {keys.map((k) => {
                 const { type, label } = fields[k],
                   props = {
                     name: k,
+                    placeholder: companyCopy[k] || undefined,
                     value: values[k] ?? '',
                     disabled: busy,
                     onChange: (e) => update(k, e.target.value),
                   };
-                return type === 'image' ? (
+                return type === 'visibility' ? (
+                  <label key={k} className="desk-toggle full">
+                    <input
+                      type="checkbox"
+                      name={k}
+                      disabled={busy}
+                      checked={values[k] !== 'hide'}
+                      onChange={(e) => update(k, e.target.checked ? 'show' : 'hide')}
+                    />
+                    {label}
+                  </label>
+                ) : type === 'image' ? (
                   <Upload
                     key={k}
                     label={label}
@@ -113,7 +174,7 @@ export default function AdminSettingsPage() {
                   <label className={'admin-field' + (type === 'textarea' ? ' full' : '')} key={k}>
                     {label}
                     {type === 'textarea' ? (
-                      <textarea {...props} rows={tab === 'Company pages' ? 7 : 3} />
+                      <textarea {...props} rows={tab === 'Company pages' ? 7 : 4} />
                     ) : (
                       <input type={type} {...props} />
                     )}

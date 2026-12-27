@@ -1,5 +1,7 @@
 import {
   LayoutDashboard,
+  House,
+  Globe2,
   FolderKanban,
   UsersRound,
   Layers3,
@@ -15,6 +17,8 @@ import {
 
 export const icons = {
   dashboard: LayoutDashboard,
+  homepage: House,
+  reach: Globe2,
   projects: FolderKanban,
   team: UsersRound,
   services: Layers3,
@@ -29,7 +33,7 @@ export const icons = {
 };
 export const groups = [
   ['Overview', ['dashboard']],
-  ['Website', ['projects', 'team', 'services', 'blog', 'testimonials', 'jobs']],
+  ['Website', ['homepage', 'reach', 'projects', 'team', 'services', 'blog', 'testimonials', 'jobs']],
   ['Inbox', ['enquiries', 'quotations', 'job-applications']],
   ['Administration', ['users', 'settings']],
 ];

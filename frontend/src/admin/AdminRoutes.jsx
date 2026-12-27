@@ -11,6 +11,7 @@ import AdminQuotationsPage from './pages/quotations/AdminQuotationsPage';
 import AdminJobApplicationsPage from './pages/job-applications/AdminJobApplicationsPage';
 import AdminUsersPage from './pages/users/AdminUsersPage';
 import AdminSettingsPage from './pages/settings/AdminSettingsPage';
+import ReachPage from './pages/reach/ReachPage';
 import './styles/index.css';
 
 export default function AdminRoutes() {
@@ -35,7 +36,9 @@ export default function AdminRoutes() {
             <Route path="quotations" element={<AdminQuotationsPage />} />
             <Route path="job-applications" element={<AdminJobApplicationsPage />} />
             <Route path="users" element={<AdminUsersPage />} />
-            <Route path="settings" element={<AdminSettingsPage />} />
+            <Route path="settings" element={<AdminSettingsPage key="general" />} />
+            <Route path="homepage" element={<AdminSettingsPage key="homepage" homepage />} />
+            <Route path="reach" element={<ReachPage />} />
           </Route>
         </Route>
         <Route path="*" element={<NotFoundPage />} />

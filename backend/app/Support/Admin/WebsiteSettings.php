@@ -28,7 +28,7 @@ class WebsiteSettings
         foreach ($definitions as $key => $field) {
             $rules[$key] = ['sometimes', 'nullable', 'string', match ($field['type']) {
                 'url' => 'url:http,https','email' => 'email','image' => 'regex:~^(?:website/media/|/art/|/images/|https?://)[^\s]+$~i',
-                default => 'max:20000'
+                'visibility' => 'in:show,hide',default => 'max:20000'
             }, $field['type'] === 'textarea' ? 'max:20000' : 'max:500'];
         }
         $values = validator($input, $rules)->validate();

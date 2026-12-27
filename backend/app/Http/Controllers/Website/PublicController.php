@@ -9,6 +9,7 @@ use App\Models\Project;
 use App\Models\Service;
 use App\Models\TeamMember;
 use App\Models\Testimonial;
+use App\Support\Admin\ReachMap;
 use App\Support\Admin\WebsiteSettings;
 use Illuminate\Http\JsonResponse;
 
@@ -21,6 +22,7 @@ class PublicController extends Controller
             'projects' => Project::where('active', true)->where('featured', true)->orderBy('sort_order')->orderBy('id')->get(),
             'testimonials' => Testimonial::where('active', true)->orderBy('sort_order')->orderBy('id')->get(),
             'posts' => BlogPost::released()->latest('published_at')->take(3)->get(),
+            'reach' => ReachMap::published(),
             'settings' => WebsiteSettings::values(),
         ]);
     }

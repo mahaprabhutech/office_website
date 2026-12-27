@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\Api\JobController;
 use App\Http\Controllers\Admin\Api\MediaController;
 use App\Http\Controllers\Admin\Api\ProjectController;
 use App\Http\Controllers\Admin\Api\QuotationController;
+use App\Http\Controllers\Admin\Api\ReachController;
 use App\Http\Controllers\Admin\Api\ServiceController;
 use App\Http\Controllers\Admin\Api\SettingsController;
 use App\Http\Controllers\Admin\Api\TeamMemberController;
@@ -42,6 +43,8 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'admin'])->group(function ()
 
     Route::middleware('module:settings')->group(function () {
         Route::apiResource('users', UserController::class);
+        Route::get('/reach', [ReachController::class, 'index']);
+        Route::put('/reach', [ReachController::class, 'update']);
         Route::get('/settings', [SettingsController::class, 'index']);
         Route::put('/settings', [SettingsController::class, 'update']);
     });

@@ -2,6 +2,10 @@
 
 [Admin guide](docs/ADMIN-GUIDE.md) · [Start locally](START-HERE.md) · [Website design and motion](docs/WEBSITE-DESIGN.md) · [Setup and deployment](docs/SETUP.md) · [Moved files](docs/FILE-MAP.md) · [Tests](docs/VERIFICATION.md)
 
+## Homepage and world map
+
+See [editing the homepage and map](docs/HOMEPAGE-AND-MAP.md) for the new admin workflow and [updating Hostinger](docs/HOSTINGER-UPDATE.md) for a step-by-step release checklist. This version keeps your existing project's table structure.
+
 ## How to identify the admin panel
 
 Both admin interfaces use `/admin/login` on different servers. A link such as `/admin/projects` on the website opens the React panel. A link such as `/admin/manage/projects` on the Laravel host opens the Blade panel. They share records. Their menus, forms, authentication and permission checks are separate.
@@ -22,6 +26,8 @@ Website paths in this table start inside [website/pages](frontend/src/website/pa
 
 | Feature | Website | React admin | Blade module or view | Admin API controller |
 | --- | --- | --- | --- | --- |
+| Homepage | `home/sections/CompanyStory.jsx` and `BuildProcess.jsx` | `pages/settings/` | `views/admin/settings/index.blade.php` | `SettingsController` |
+| World map | `home/sections/GlobalReach.jsx` | `pages/reach/` | `views/admin/settings/reach.blade.php` | `ReachController` |
 | Dashboard | — | `pages/dashboard/` | `views/admin/dashboard/` | `DashboardController` |
 | Services | `services/` | `modules/services.js` | `services.php` | `ServiceController` |
 | Products and projects | `projects/` | `modules/projects.js` | `projects.php` | `ProjectController` |

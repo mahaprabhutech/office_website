@@ -27,6 +27,8 @@ If you created `.env` manually and left `ADMIN_PASSWORD` empty, no initial admin
 
 ## Existing installation
 
+See the [Hostinger checklist](HOSTINGER-UPDATE.md) for the compiled release and the [homepage guide](HOMEPAGE-AND-MAP.md) for the new controls.
+
 1. Extract to a clean folder. Preserve your existing database, Laravel `.env`, application key, storage and deployment configuration. Back them up before switching. The ZIP includes an empty SQLite placeholder.
 2. Bring your environment configuration into the new checkout. Do not overwrite the existing database with the empty placeholder. Keep `APP_URL` pointed at Laravel and `FRONTEND_URL` at the website. The latter also powers the Blade panel's website link.
 3. In `backend/` run `composer install`, `php artisan config:clear`, `php artisan route:clear` and `php artisan view:clear`. Check `php artisan migrate:status` before applying any pending migrations. This reorganization adds no migration. Skip the fresh-install launcher and demo seeders for an existing deployment.

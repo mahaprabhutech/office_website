@@ -45,6 +45,10 @@
                             <label for="setting-{{ $key }}">{{ $definition['label'] }}</label>
                             @if(($definition['type'] ?? 'text') === 'textarea')
                                 <textarea id="setting-{{ $key }}" name="{{ $key }}" rows="5" class="@error($key) is-invalid @enderror">{{ old($key, $values[$key] ?? '') }}</textarea>
+                            @elseif($definition['type']==='visibility')
+                                <select id="setting-{{ $key }}" name="{{ $key }}">
+                                    <option value="show">Show</option><option value="hide" @selected(old($key,$values[$key]??'show')==='hide')>Hide</option>
+                                </select>
                             @elseif($definition['type']==='image')
                                 @if(!empty($values[$key]))
                                   <img src="{{ str_starts_with($values[$key], 'website/') ? asset('storage/'.$values[$key]) : $values[$key] }}" style="max-height:100px;max-width:100%;object-fit:contain" alt="">

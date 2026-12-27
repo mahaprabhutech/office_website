@@ -3,9 +3,16 @@ import api from './services/api';
 import { fallbackServices, fallbackPosts } from './data/fallback';
 import { mergePortfolio } from './utils/portfolio';
 const Site = createContext(null);
-const empty = { settings: {}, projects: [], services: [], posts: [], testimonials: [] };
+const empty = {
+  reach: { enabled: true, locations: [] },
+  settings: {},
+  projects: [],
+  services: [],
+  posts: [],
+  testimonials: [],
+};
 export function SiteProvider({ children }) {
-  const [data, set] = useState(empty);
+  const [data, set] = useState({ ...empty, reach: null });
   const [article, setArticle] = useState(null);
   useEffect(() => {
     let ctl;
@@ -25,7 +32,7 @@ export function SiteProvider({ children }) {
         .catch((e) => {
           if (e.code !== 'ERR_CANCELED' && !e.response)
             set((old) =>
-              old === empty
+              old.reach === null
                 ? {
                     ...empty,
                     projects: mergePortfolio(),

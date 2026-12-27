@@ -43,6 +43,9 @@
 
         <p class="sidebar-label">Administration</p>
         <nav class="sidebar-nav">
+            <a href="{{ route('admin.reach.index') }}" class="nav-link {{ request()->routeIs('admin.reach.*') ? 'is-active' : '' }}">
+                @include('admin.partials.icon', ['name'=>'folder']) <span>World Map</span>
+            </a>
             <a href="{{ route('admin.settings.index') }}"
                class="nav-link {{ request()->routeIs('admin.settings.*') ? 'is-active' : '' }}">
                 @include('admin.partials.icon', ['name' => 'settings'])

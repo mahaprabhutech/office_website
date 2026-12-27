@@ -1,5 +1,7 @@
 export const menu = [
   ['dashboard', 'Dashboard', 'all'],
+  ['homepage', 'Homepage', 'settings'],
+  ['reach', 'World map', 'settings'],
   ['services', 'Services', 'content'],
   ['projects', 'Projects', 'content'],
   ['team', 'Team', 'content'],

@@ -1,5 +1,11 @@
 # Mahaprabhu Tech Innovation
 
+## Homepage and world map update
+
+- **Already hosting the site?** Follow the [Hostinger release checklist](docs/HOSTINGER-UPDATE.md) to publish the compiled website and updated Laravel application together.
+- **Editing the new sections?** Open **Homepage** for mission, vision, project process, culture and client questions. Open **World map** to publish confirmed locations and optional counts. See [the illustrated homepage and map guide](docs/HOMEPAGE-AND-MAP.md).
+- The default map shows only Mahaprabhu's Odisha base. Add verified aggregate data in the panel when you are ready. Review the draft copy and illustrations with your team before publishing.
+
 ## Website and administration
 
 Open this project at its root in your editor. The website and React admin use one Vite build. Laravel serves their API and a separate Blade admin panel. Both panels use the same database.

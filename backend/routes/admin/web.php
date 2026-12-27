@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\Web\ContentController;
 use App\Http\Controllers\Admin\Web\DashboardController;
 use App\Http\Controllers\Admin\Web\ProfileController;
 use App\Http\Controllers\Admin\Web\ProjectImageController;
+use App\Http\Controllers\Admin\Web\ReachController;
 use App\Http\Controllers\Admin\Web\SettingsController;
 use App\Http\Middleware\Admin\AdminAuthenticate;
 use Illuminate\Support\Facades\Route;
@@ -26,6 +27,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
         Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
 
+        Route::get('/reach', [ReachController::class, 'index'])->name('reach.index');
+        Route::put('/reach', [ReachController::class, 'update'])->name('reach.update');
         Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');
         Route::put('/settings', [SettingsController::class, 'update'])->name('settings.update');
 

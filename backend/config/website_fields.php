@@ -52,4 +52,25 @@ foreach (range(1, 4) as $number) {
 }
 $section('Company pages', ['tech_copy' => ['Technology page body (replaces the standard sections)', 'textarea'], 'about_copy' => ['About page body (replaces the standard sections and story)', 'textarea']]);
 
+$section('Mission & vision', [
+    'purpose_visibility' => ['Show on homepage', 'visibility'], 'purpose_heading' => 'Section heading',
+    'mission_copy' => ['Our mission', 'textarea'], 'vision_copy' => ['Our vision', 'textarea'], 'purpose_copy' => ['Our purpose on About', 'textarea'],
+    'purpose_image' => ['Odisha illustration', 'image'],
+]);
+$section('How we work', ['work_visibility' => ['Show on homepage', 'visibility']]);
+foreach (range(1, 4) as $n) {
+    $section('How we work', ["step_{$n}_result" => "Step $n deliverable"]);
+}
+$section('Life at Mahaprabhu', ['life_visibility' => ['Show on homepage', 'visibility'], 'life_heading' => 'Section heading']);
+foreach (range(1, 3) as $n) {
+    $section('Life at Mahaprabhu', [
+        "life_{$n}_label" => "Story $n label", "life_{$n}_title" => "Story $n heading", "life_{$n}_text" => ["Story $n text", 'textarea'], "life_{$n}_image" => ["Story $n artwork", 'image'],
+    ]);
+}
+$section('World map text', ['reach_heading' => 'Map heading', 'reach_intro' => ['Introduction', 'textarea'], 'reach_cta' => 'Contact button']);
+$section('Questions & answers', ['faq_visibility' => ['Show on homepage', 'visibility'], 'faq_heading' => 'Section heading']);
+foreach (range(1, 4) as $n) {
+    $section('Questions & answers', ["faq_{$n}_q" => "Question $n", "faq_{$n}_a" => ["Answer $n", 'textarea']]);
+}
+
 return $fields;

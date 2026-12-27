@@ -1,3 +1,4 @@
+import { companyCopy as copy } from '@shared/companyCopy';
 import { useSite } from '@website/SiteContext';
 import { Link } from 'react-router-dom';
 import PageHero from '@website/components/PageHero';
@@ -114,28 +115,19 @@ export default function AboutPage() {
                 <article>
                   <span>01</span>
                   <h3>Vision</h3>
-                  <p>
-                    To become a trusted spiritual and social-impact technology company that uses
-                    innovation to improve services, protect animals and strengthen communities.
-                  </p>
+                  <p>{settings.vision_copy || copy.vision_copy}</p>
                 </article>
 
                 <article>
                   <span>02</span>
                   <h3>Mission</h3>
-                  <p>
-                    To build secure, documented and user-friendly digital solutions for spiritual
-                    institutions, animal-welfare organisations, government, NGOs and businesses.
-                  </p>
+                  <p>{settings.mission_copy || copy.mission_copy}</p>
                 </article>
 
                 <article>
                   <span>03</span>
                   <h3>Purpose</h3>
-                  <p>
-                    To make technology a practical instrument of seva, compassion, transparency and
-                    responsible development.
-                  </p>
+                  <p>{settings.purpose_copy || copy.purpose_copy}</p>
                 </article>
               </div>
             </div>

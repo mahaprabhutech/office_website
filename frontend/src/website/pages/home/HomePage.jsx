@@ -1,3 +1,5 @@
+import GlobalReach from './sections/GlobalReach';
+import { Purpose, Life, Questions } from './sections/CompanyStory';
 import { useEffect } from 'react';
 import { useSite } from '@website/SiteContext';
 import Testimonials from './sections/Testimonials';
@@ -26,16 +28,28 @@ function SectionHead({ label, children, link, to }) {
 }
 
 export default function HomePage() {
-  const { settings, projects, services, posts, testimonials } = useSite();
+  const { settings, projects, services, posts, testimonials, reach } = useSite();
   useEffect(() => {
-    if (testimonials.length && location.hash === '#testimonials')
-      document.getElementById('testimonials')?.scrollIntoView();
-  }, [testimonials.length]);
+    if (
+      location.hash &&
+      reach &&
+      [
+        '#testimonials',
+        '#our-reach',
+        '#life',
+        '#how-we-work',
+        '#questions',
+        '#our-purpose',
+        '#our-emblem',
+      ].includes(location.hash)
+    )
+      document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' });
+  }, [Boolean(reach), testimonials.length]);
   return (
     <>
       <Showcase projects={projects} settings={settings} />
       <ServiceRibbon services={services} />
-      <EmblemStory settings={settings} />
+      <Purpose />
       {projects.length > 0 && (
         <section className="home-section featured-work">
           <div className="container">
@@ -59,6 +73,7 @@ export default function HomePage() {
           </div>
         </section>
       )}
+      <GlobalReach />
       {services.length > 0 && (
         <section className="home-section service-list" data-reveal>
           <div className="container">
@@ -78,6 +93,8 @@ export default function HomePage() {
         </section>
       )}
       <BuildProcess />
+      <Life />
+      <EmblemStory settings={settings} />
       {testimonials.length > 0 && <Testimonials items={testimonials} />}
       {posts.length > 0 && (
         <section className="home-section latest" data-reveal>
@@ -104,6 +121,7 @@ export default function HomePage() {
           </div>
         </section>
       )}
+      <Questions />
     </>
   );
 }

@@ -19,7 +19,7 @@ const other = [
 ];
 
 export default function Header() {
-  const { settings: s } = useSite();
+  const { settings: s, reach } = useSite();
   const [mobile, setMobile] = useState(false);
   const [more, setMore] = useState(false);
   const head = useRef(null),
@@ -91,6 +91,31 @@ export default function Header() {
             </button>
             <div className={'extra-links' + (more ? ' expanded' : '')} id="extra-links">
               {other.map(item)}
+              {s.purpose_visibility !== 'hide' && (
+                <Link to="/#our-purpose" onClick={close}>
+                  Mission &amp; vision
+                </Link>
+              )}
+              {reach?.enabled && (
+                <Link to="/#our-reach" onClick={close}>
+                  World map
+                </Link>
+              )}
+              {s.work_visibility !== 'hide' && (
+                <Link to="/#how-we-work" onClick={close}>
+                  How we work
+                </Link>
+              )}
+              {s.life_visibility !== 'hide' && (
+                <Link to="/#life" onClick={close}>
+                  Life at Mahaprabhu
+                </Link>
+              )}
+              {s.faq_visibility !== 'hide' && (
+                <Link to="/#questions" onClick={close}>
+                  Common questions
+                </Link>
+              )}
             </div>
           </div>
           <Link className="mobile-quote" to="/request-quote" onClick={close}>

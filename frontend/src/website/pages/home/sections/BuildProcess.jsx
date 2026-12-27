@@ -3,33 +3,17 @@ import { media } from '@website/utils/useCollection';
 import { useState } from 'react';
 import { Plus, Minus } from 'lucide-react';
 import Artwork from '@website/components/Artwork';
-const phases = [
-  [
-    'Understand the work',
-    'We talk to the people who will use the software and trace a real task from start to finish.',
-  ],
-  [
-    'Plan the product',
-    'We map out user roles, costs, integrations and milestones so you can review the scope before work begins.',
-  ],
-  [
-    'Design and develop',
-    'We prototype the main screens, test the flow with your team and build the application and APIs.',
-  ],
-  [
-    'Launch and support',
-    'We test on real devices, train your team and plan updates based on what users need.',
-  ],
-];
+import { companyCopy as copy } from '@shared/companyCopy';
 export default function BuildProcess() {
   const { settings: s } = useSite();
   const [open, setOpen] = useState(0);
+  if (s.work_visibility === 'hide') return null;
   return (
-    <section className="home-section process" data-reveal>
+    <section id="how-we-work" className="home-section process" data-reveal>
       <div className="container build-grid">
         <div className="studio-art">
           {s.process_image ? (
-            <img className="scene-art" src={media(s.process_image)} alt="" />
+            <img className="scene-art" loading="lazy" src={media(s.process_image)} alt="" />
           ) : (
             <Artwork name="studio" />
           )}
@@ -39,13 +23,13 @@ export default function BuildProcess() {
           <h2>
             {s.process_title || (
               <>
-                From idea to <em>launch.</em>
+                From first conversation <em>to launch.</em>
               </>
             )}
           </h2>
           <div className="phase-list">
-            {phases.map(([step, text], i) => (
-              <div key={step}>
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i}>
                 <h3>
                   <button
                     aria-expanded={open === i}
@@ -53,12 +37,16 @@ export default function BuildProcess() {
                     onClick={() => setOpen(open === i ? -1 : i)}
                   >
                     <small>0{i + 1}</small>
-                    {s['step_' + (i + 1) + '_title'] || step}
+                    {s['step_' + (i + 1) + '_title'] || copy['step_' + (i + 1) + '_title']}
                     {open === i ? <Minus size={20} /> : <Plus size={20} />}
                   </button>
                 </h3>
                 <p id={'phase-' + i} hidden={open !== i}>
-                  {s['step_' + (i + 1) + '_description'] || text}
+                  {s['step_' + (i + 1) + '_description'] || copy['step_' + (i + 1) + '_description']}
+                  <span className="work-deliverable">
+                    <strong>What you get</strong>
+                    {s['step_' + (i + 1) + '_result'] || copy['step_' + (i + 1) + '_result']}
+                  </span>
                 </p>
               </div>
             ))}
