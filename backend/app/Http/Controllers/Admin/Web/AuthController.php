@@ -4,12 +4,15 @@ namespace App\Http\Controllers\Admin\Web;
 
 use App\Http\Controllers\Controller;
 use App\Support\Admin\AdminActivity;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
+use RuntimeException;
 
 class AuthController extends Controller
 {
@@ -29,53 +32,94 @@ class AuthController extends Controller
             'password' => ['required', 'string', 'max:255'],
         ]);
 
-        if (! Schema::hasTable('users')) {
-            return back()
-                ->withInput($request->only('email'))
-                ->with('error', 'The users table is unavailable. Run the migrations first.');
+        try {
+            $columns = array_flip(Schema::getColumnListing('users'));
+            // Both shipped schemas identify an administrator by role and account state.
+            if (! isset($columns['id'], $columns['name'], $columns['email'], $columns['password'], $columns['role'])
+                || (! isset($columns['status']) && ! isset($columns['is_active']))) {
+                Log::error('admin.login.schema_unavailable');
+
+                return $this->unavailable($request);
+            }
+
+            $query = DB::table('users')
+                ->where('email', strtolower(trim($credentials['email'])))
+                ->whereIn('role', ['admin', 'super_admin']);
+
+            if (isset($columns['is_active'])) {
+                $query->where('is_active', true);
+            }
+            if (isset($columns['status'])) {
+                $query->where('status', 'active');
+            }
+
+            $user = $query->first();
+        } catch (QueryException $exception) {
+            // Do not log the SQL, bound values, email or submitted password.
+            Log::error('admin.login.lookup_failed', ['sqlstate' => $exception->getCode()]);
+
+            return $this->unavailable($request);
         }
 
-        $query = DB::table('users')->where('email', strtolower($credentials['email']));
-
-        if (Schema::hasColumn('users', 'role')) {
-            $query->whereIn('role', ['admin', 'super_admin']);
-        }
-
-        if (Schema::hasColumn('users', 'is_active')) {
-            $query->where('is_active', true);
-        }
-        $user = $query->first();
-
-        $isInactive = $user
-            && Schema::hasColumn('users', 'status')
-            && strtolower((string) $user->status) !== 'active';
-
-        if (! $user || $isInactive || ! Hash::check($credentials['password'], (string) $user->password)) {
-            return back()
+        if (! $user || ! $this->validPassword($credentials['password'], $user->password)) {
+            return redirect()->route('admin.login')
                 ->withInput($request->only('email'))
                 ->withErrors(['email' => 'The administrator email or password is incorrect.']);
         }
 
         $request->session()->regenerate();
-
-        session([
+        $request->session()->put([
             'admin_user_id' => $user->id,
             'admin_user_name' => $user->name ?? 'Administrator',
             'admin_user_email' => $user->email,
-            'admin_user_role' => $user->role ?? 'admin',
+            'admin_user_role' => $user->role,
         ]);
 
-        if (Schema::hasColumn('users', 'last_login_at')) {
-            DB::table('users')->where('id', $user->id)->update([
-                'last_login_at' => now(),
-                ...(Schema::hasColumn('users', 'updated_at') ? ['updated_at' => now()] : []),
-            ]);
+        // Authentication is complete. This optional timestamp is display metadata.
+        if (isset($columns['last_login_at'])) {
+            $now = now();
+            try {
+                DB::table('users')->where('id', $user->id)->update([
+                    'last_login_at' => $now,
+                    ...(isset($columns['updated_at']) ? ['updated_at' => $now] : []),
+                ]);
+            } catch (QueryException $exception) {
+                Log::warning('admin.login.timestamp_skipped', ['sqlstate' => $exception->getCode()]);
+            }
         }
 
         AdminActivity::record('login', 'authentication', (int) $user->id, 'Administrator signed in.');
 
         return redirect()->intended(route('admin.dashboard'))
             ->with('success', 'Welcome back, '.($user->name ?? 'Administrator').'.');
+    }
+
+    private function validPassword(
+        #[\SensitiveParameter] string $password,
+        #[\SensitiveParameter] ?string $storedHash
+    ): bool {
+        if ($storedHash === null || $storedHash === '') {
+            Log::warning('admin.login.hash_missing');
+
+            return false;
+        }
+
+        try {
+            return Hash::check($password, $storedHash);
+        } catch (RuntimeException $exception) {
+            // A malformed or incompatible stored value can make Laravel throw.
+            // Reject the attempt. Never switch algorithms or rewrite the password here.
+            Log::warning('admin.login.hash_rejected', ['driver' => config('hashing.driver')]);
+
+            return false;
+        }
+    }
+
+    private function unavailable(Request $request): RedirectResponse
+    {
+        return redirect()->route('admin.login')
+            ->withInput($request->only('email'))
+            ->with('error', 'Administrator sign-in is temporarily unavailable. Please contact the site administrator.');
     }
 
     public function logout(Request $request): RedirectResponse
