@@ -2,6 +2,7 @@ import { useCollection, media } from '@website/utils/useCollection';
 import { Link } from 'react-router-dom';
 
 import { fallbackPosts } from '@website/data/fallback';
+import { Painting } from '@website/components/heritage/Paintings';
 import PageHero from '@website/components/PageHero';
 
 export default function BlogPage() {
@@ -17,10 +18,21 @@ export default function BlogPage() {
       <section className="section section--soft">
         <div className="container blog-grid">
           {!posts.length && <p>{rows ? 'No posts published yet.' : 'Loading…'}</p>}
-          {posts.map((post) => (
+          {posts.map((post, index) => (
             <article className="blog-card" key={post.id}>
-              {post.featured_image && (
-                <img className="site-cover" src={media(post.featured_image)} alt="" loading="lazy" />
+              {post.featured_image ? (
+                <img
+                  className="site-cover"
+                  src={media(post.featured_image)}
+                  alt=""
+                  loading="lazy"
+                />
+              ) : (
+                <Painting
+                  name={['team', 'gaumitra', 'boita', 'studio'][index % 4]}
+                  className="article-painting"
+                  decorative
+                />
               )}
               <span>{post.category}</span>
               <h3>{post.title}</h3>

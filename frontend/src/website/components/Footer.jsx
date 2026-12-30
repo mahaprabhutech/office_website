@@ -1,6 +1,7 @@
 import { useCompany, useSite } from '@website/SiteContext';
 import { Link } from 'react-router-dom';
 import { ArrowUp, ArrowUpRight, MapPin, Mail, Phone } from 'lucide-react';
+import SevaMural from './heritage/SevaMural';
 import Brand from './brand/Brand';
 import { MotionToggle, useMotion } from '../motion/Motion';
 
@@ -30,6 +31,7 @@ export default function Footer() {
   const { enabled } = useMotion();
   return (
     <footer className="site-footer">
+      <SevaMural />
       <div className="container">
         <div className="footer-call">
           <h2>

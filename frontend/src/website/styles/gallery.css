@@ -1,0 +1,243 @@
+.public-site .site-footer {
+  background: linear-gradient(150deg, #3b0c0b, #210c09 59%, #170a09);
+  padding-bottom: var(--band);
+  color: #ffedd9;
+}
+.public-site .site-footer::before {
+  background: none;
+}
+.public-site .site-footer .footer-call h2 {
+  font: 450 clamp(40px, 5.35vw, 85px)/1.08 var(--serif);
+  letter-spacing: -0.045em;
+}
+.public-site .site-footer :is(.footer-group, .footer-end, .motion-toggle, p, svg) {
+  color: #efddc9;
+}
+.public-site .site-footer :is(em, h3) {
+  color: #ffc374;
+}
+.public-site .site-footer .action.accent {
+  background: #ffbf6c;
+  color: #301608;
+}
+.public-site .site-footer .action.accent svg {
+  color: inherit;
+}
+.public-site .site-footer .action.accent:hover {
+  background: #ffdb98;
+}
+.public-site .footer-end {
+  padding-block: 24px 31px;
+}
+.public-site .footer-group {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.public-site .footer-group a {
+  max-width: 100%;
+}
+.public-site .mural-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: clamp(27px, 3.4vw, 60px);
+  gap: 4%;
+}
+.mural-heading > span {
+  font:
+    600 clamp(28px, 3vw, 46px)/1.3 'Noto Sans Oriya',
+    sans-serif;
+  white-space: nowrap;
+  color: #ffcb75;
+}
+.mural-heading p {
+  max-width: 55ch;
+  line-height: 1.62;
+  margin: 0;
+  font-size: clamp(15px, 1.12vw, 18px);
+}
+.mural-heading p em {
+  font-size: 1.24em;
+  letter-spacing: -0.025em;
+}
+.public-site .mural-heading button {
+  min-height: 46px;
+  padding: 10px 19px;
+  flex: none;
+  color: #ffdfaa;
+  border-radius: 80px;
+  border: 1px solid #ffdc9c80;
+  font-size: 14px;
+  font-weight: 550;
+}
+.public-site .site-footer .mural-painting {
+  display: block;
+  width: min(92%, 1500px);
+  position: relative;
+  margin: 0 auto;
+  padding: 0;
+  cursor: zoom-in;
+  outline-offset: 4px;
+  box-shadow:
+    0 0 0 1px #f6c577,
+    0 0 0 4px #541809,
+    0 0 0 5px #d0843c,
+    0 14px 48px #11040070;
+}
+.mural-painting img {
+  width: 100%;
+  height: auto;
+}
+.mural-painting .lamp-glow {
+  display: block;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  width: 5.5%;
+}
+html:has(.painting-viewer[open]) {
+  overflow: hidden;
+}
+.painting-viewer {
+  --h: min(9dvh, 76px);
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: radial-gradient(ellipse at 50% 40%, #522015, #190a08 78%);
+  color: #ffe6c0;
+  font:
+    500 16px/1.3 'DM Sans',
+    sans-serif;
+}
+.painting-viewer[open] {
+  display: grid;
+  grid-template-rows: max(54px, var(--h)) 1fr max(74px, var(--h));
+}
+.painting-viewer::backdrop {
+  background: #180705;
+}
+.viewer-tools,
+.viewer-navigation {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  padding-inline: 4vw;
+}
+.viewer-tools strong {
+  margin-right: auto;
+  font-size: 17px;
+  font-weight: 550;
+}
+.painting-viewer button {
+  color: #ffdeaa;
+  border: 1px solid #fed69878;
+  border-radius: 50%;
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  background: transparent;
+}
+.painting-viewer button:hover {
+  background: #723223;
+}
+.painting-viewer button:focus-visible {
+  outline: 2px solid #ffda85;
+  outline-offset: 2px;
+}
+.painting-viewer button svg {
+  width: 20px;
+}
+.viewer-stage {
+  overflow: auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  overscroll-behavior: contain;
+}
+.viewer-stage img {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+  margin: auto;
+  flex: none;
+}
+.viewer-stage.zoomed img {
+  width: max(180%, 1080px);
+  max-width: none;
+  height: auto;
+  align-self: flex-start;
+}
+.viewer-navigation {
+  justify-content: center;
+  text-align: center;
+}
+.viewer-navigation span {
+  width: min(48vw, 380px);
+  font-size: 17px;
+}
+.viewer-navigation small {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #f2ba78;
+}
+@media (max-width: 960px) {
+  .public-site .mural-heading {
+    flex-wrap: wrap;
+    gap: 14px 23px;
+    justify-content: center;
+    text-align: center;
+  }
+  .mural-heading p {
+    flex-basis: 100%;
+    width: 100%;
+    max-width: 60ch;
+  }
+  .public-site .mural-heading button {
+    min-height: 42px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 660px) {
+  .public-site .site-footer .mural-painting {
+    width: 96%;
+  }
+  .public-site .footer-call {
+    padding-block: 42px 32px;
+    gap: 20px;
+  }
+  .public-site .mural-heading {
+    padding: 38px 0 29px;
+  }
+  .mural-heading > span {
+    font-size: 32px;
+  }
+  .viewer-navigation span {
+    font-size: 15px;
+  }
+  .viewer-tools strong {
+    font-size: 14px;
+  }
+}
+.viewer-stage:not(.zoomed) {
+  touch-action: pan-y pinch-zoom;
+}
+@media (max-height: 500px) {
+  .painting-viewer[open] {
+    grid-template-rows: 50px 1fr 56px;
+  }
+  .viewer-navigation span {
+    font-size: 14px;
+  }
+  .viewer-navigation small {
+    display: inline;
+    margin-left: 12px;
+  }
+}

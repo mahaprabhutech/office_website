@@ -1,6 +1,7 @@
 import { useSite } from '@website/SiteContext';
 import { useEffect } from 'react';
-import { useRecord, media, coverFor } from '@website/utils/useCollection';
+import PageHero from '@website/components/PageHero';
+import { useRecord, media } from '@website/utils/useCollection';
 import { Link, useParams } from 'react-router-dom';
 import { fallbackPosts } from '@website/data/fallback';
 import Loading from '@shared/components/Loading';
@@ -19,20 +20,33 @@ export default function BlogDetailPage() {
     return () => setArticle(null);
   }, [post, setArticle]);
   if (loading) return <Loading />;
-  if (!post) return <div className="empty-state">Article not found.</div>;
+  if (!post)
+    return (
+      <PageHero
+        eyebrow="Insights"
+        title="Article not found."
+        text="Browse the latest articles from our team."
+        artwork="artist"
+      >
+        <Link className="button" to="/blog">
+          All articles
+        </Link>
+      </PageHero>
+    );
 
   return (
     <>
-      <section className="page-hero">
-        <div className="container">
-          <span className="eyebrow">{post.category}</span>
-          <h1>{post.title}</h1>
-          <p>{post.excerpt}</p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow={post.category}
+        title={post.title}
+        text={post.excerpt}
+        artwork={slug.includes('social-impact') ? 'gaumitra' : 'artist'}
+      />
       <section className="section">
         <article className="container article-content">
-          {post.featured_image && <img className="site-cover" src={media(post.featured_image)} alt="" />}
+          {post.featured_image && (
+            <img className="site-cover" src={media(post.featured_image)} alt="" />
+          )}
           <div className="article-meta">
             Published{' '}
             {post.published_at

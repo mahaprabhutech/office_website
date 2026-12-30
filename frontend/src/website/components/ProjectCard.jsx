@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import { getProductProfile } from '../data/productProfiles';
 import Tilt from '../motion/Tilt';
-import Artwork from './Artwork';
+import { Painting } from './heritage/Paintings';
 
 export default function ProjectCard({ project }) {
   const profile = getProductProfile(project.slug);
@@ -15,11 +15,11 @@ export default function ProjectCard({ project }) {
     <article className="work-card" data-reveal>
       <Link to={'/projects/' + project.slug}>
         <Tilt degrees={3.5}>
-          <div className="work-art">
+          <div className={coverFor(project) ? 'work-art' : 'work-art painted-cover'}>
             {coverFor(project) ? (
               <img className="scene-art" src={coverFor(project)} alt="" loading="lazy" />
             ) : (
-              <Artwork name={illustrated ? project.slug : 'studio'} decorative />
+              <Painting className="scene-art" name={illustrated ? project.slug : 'studio'} decorative />
             )}
             {url && (
               <span className="product-stamp">

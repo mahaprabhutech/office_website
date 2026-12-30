@@ -1,6 +1,8 @@
 import { SiteProvider } from '../SiteContext';
 import { useEffect, useLayoutEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { GalleryProvider } from '../components/heritage/Paintings';
+import TempleBells from '../components/heritage/TempleBells';
 import Header from '@website/components/Header';
 import Footer from '@website/components/Footer';
 import { MotionProvider } from '@website/motion/Motion';
@@ -33,16 +35,19 @@ export default function PublicLayout() {
   }, [pathname]);
   return (
     <SiteProvider>
-      <MotionProvider>
-        <a className="skip-nav" href="#main-content">
-          Skip to content
-        </a>
-        <Header />
-        <main id="main-content" tabIndex="-1">
-          <Outlet />
-        </main>
-        <Footer />
-      </MotionProvider>
+      <GalleryProvider>
+        <MotionProvider>
+          <a className="skip-nav" href="#main-content">
+            Skip to content
+          </a>
+          <Header />
+          <main id="main-content" tabIndex="-1">
+            <TempleBells />
+            <Outlet />
+          </main>
+          <Footer />
+        </MotionProvider>
+      </GalleryProvider>
     </SiteProvider>
   );
 }

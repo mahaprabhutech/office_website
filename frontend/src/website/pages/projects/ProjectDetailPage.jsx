@@ -1,6 +1,7 @@
 import { isFulawalaProject } from '@website/utils/projectVisibility';
 import { useRecord, media, coverFor } from '@website/utils/useCollection';
-import Artwork from '@website/components/Artwork';
+import { PaintingFrame } from '@website/components/heritage/Paintings';
+import PageHero from '@website/components/PageHero';
 import Tilt from '@website/motion/Tilt';
 import { Link, useParams } from 'react-router-dom';
 import { fallbackProjects } from '@website/data/fallback';
@@ -45,7 +46,18 @@ export default function ProjectDetailPage() {
   if (loading) return <Loading />;
   const profile = getProductProfile(slug);
   if (!project || isFulawalaProject(project))
-    return <div className="empty-state">Project not found.</div>;
+    return (
+      <PageHero
+        eyebrow="Projects"
+        title="Project not found."
+        text="Explore our current projects."
+        artwork="team"
+      >
+        <Link className="button" to="/projects">
+          All projects
+        </Link>
+      </PageHero>
+    );
 
   const current = {
     ...(project || {}),
@@ -102,59 +114,67 @@ export default function ProjectDetailPage() {
       <section className={`product-hero product-hero--${slug}`}>
         <div className="container product-hero__grid">
           <div className="product-hero__copy">
-            <Link to="/projects" className="product-back-link">
-              ← Products & projects
-            </Link>
-            <span className="product-kicker">{profile?.eyebrow || productType}</span>
-            <h1>{current.title}</h1>
-            {tagline !== current.summary && <p className="product-hero__tagline">{tagline}</p>}
-            <p className="product-hero__summary">{current.summary}</p>
-
-            <div className="product-hero__meta">
-              <span className="status-pill">{current.project_status || 'In Development'}</span>
-              <span>{productType}</span>
+            <div className="project-name">
+              <Link to="/projects" className="product-back-link">
+                ← Products & projects
+              </Link>
+              <span className="product-kicker">{profile?.eyebrow || productType}</span>
+              <h1>{current.title}</h1>
             </div>
+            <div className="project-summary-copy">
+              {tagline !== current.summary && <p className="product-hero__tagline">{tagline}</p>}
+              <p className="product-hero__summary">{current.summary}</p>
 
-            {profile && (
-              <div className="product-hero__actions">
-                <a className="button" href="#features">
-                  Explore features
-                </a>
-                <a className="button button--ghost-dark" href="#roadmap">
-                  View project plan
-                </a>
+              <div className="product-hero__meta">
+                <span className="status-pill">{current.project_status || 'In Development'}</span>
+                <span>{productType}</span>
               </div>
-            )}
 
-            {externalLinks.length > 0 && (
-              <div className="product-hero__external">
-                {externalLinks.map((item) => (
-                  <a key={item.label} href={item.href} target="_blank" rel="noreferrer">
-                    {item.label} ↗
+              {profile && (
+                <div className="product-hero__actions">
+                  <a className="button" href="#features">
+                    Explore features
                   </a>
-                ))}
-              </div>
+                  <a className="button button--ghost-dark" href="#roadmap">
+                    View project plan
+                  </a>
+                </div>
+              )}
+
+              {externalLinks.length > 0 && (
+                <div className="product-hero__external">
+                  {externalLinks.map((item) => (
+                    <a key={item.label} href={item.href} target="_blank" rel="noreferrer">
+                      {item.label} ↗
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+          <div className="project-painting">
+            {coverFor(current) ? (
+              <Tilt className="product-illustration">
+                <div className="work-art">
+                  <img className="scene-art" src={coverFor(current)} alt="" />
+                  {logo && (
+                    <span className="product-stamp">
+                      <img src={logo} alt={current.title + ' logo'} />
+                    </span>
+                  )}
+                </div>
+              </Tilt>
+            ) : (
+              <>
+                <PaintingFrame name={['gaumitra', 'jeev-sathi'].includes(slug) ? slug : 'studio'} />
+                {logo && (
+                  <span className="painting-stamp">
+                    <img src={logo} alt={current.title + ' logo'} />
+                  </span>
+                )}
+              </>
             )}
           </div>
-
-          <Tilt className="product-illustration">
-            <div className="work-art">
-              {coverFor(current) ? (
-                <img className="scene-art" src={coverFor(current)} alt="" />
-              ) : (
-                <Artwork
-                  name={['gaumitra', 'jeev-sathi'].includes(slug) ? slug : 'studio'}
-                  priority
-                  decorative
-                />
-              )}
-              {logo && (
-                <span className="product-stamp">
-                  <img src={logo} alt={current.title + ' logo'} />
-                </span>
-              )}
-            </div>
-          </Tilt>
         </div>
       </section>
 
@@ -373,9 +393,9 @@ export default function ProjectDetailPage() {
                 <span className="eyebrow">Technology architecture</span>
                 <h2>Designed as connected layers rather than isolated features.</h2>
                 <p>
-                  The exact deployment can evolve with scale, but the architecture keeps user experience,
-                  application workflows, operational data, integrations and security responsibilities
-                  clearly separated.
+                  The exact deployment can evolve with scale, but the architecture keeps user
+                  experience, application workflows, operational data, integrations and security
+                  responsibilities clearly separated.
                 </p>
 
                 <div className="tech-tags product-tech-tags">

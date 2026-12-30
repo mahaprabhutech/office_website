@@ -1,6 +1,7 @@
 import { useSite } from '@website/SiteContext';
 import { useEffect } from 'react';
-import { useRecord, media, coverFor } from '@website/utils/useCollection';
+import PageHero from '@website/components/PageHero';
+import { useRecord, media } from '@website/utils/useCollection';
 import { Link, useParams } from 'react-router-dom';
 import { fallbackServices } from '@website/data/fallback';
 import Loading from '@shared/components/Loading';
@@ -19,20 +20,39 @@ export default function ServiceDetailPage() {
     return () => setArticle(null);
   }, [item, setArticle]);
   if (loading) return <Loading />;
-  if (!item) return <div className="empty-state">Service not found.</div>;
+  if (!item)
+    return (
+      <PageHero
+        eyebrow="Services"
+        title="Service not found."
+        text="Explore our current services."
+        artwork="studio"
+      >
+        <Link className="button" to="/services">
+          All services
+        </Link>
+      </PageHero>
+    );
 
   return (
     <>
-      <section className="detail-hero">
-        <div className="container">
-          <span className="eyebrow">Technology service</span>
-          <h1>{item.title}</h1>
-          <p>{item.summary}</p>
-          <Link className="button" to="/request-quote">
-            Request this service
-          </Link>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Technology service"
+        title={item.title}
+        text={item.summary}
+        artwork={
+          {
+            'ui-ux-design': 'artist',
+            'cloud-server-solutions': 'boita',
+            'mobile-application-development': 'jeev-sathi',
+            'technology-consulting': 'team',
+          }[slug] || 'studio'
+        }
+      >
+        <Link className="button" to="/request-quote">
+          Request this service
+        </Link>
+      </PageHero>
       <section className="section">
         <div className="container detail-grid">
           <div>

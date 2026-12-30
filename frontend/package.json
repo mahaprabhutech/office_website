@@ -1,26 +1,26 @@
 {
-  "name": "mahaprabhu-tech-corporate-frontend",
+  "name": "mahaprabhu-tech-website",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview",
-    "test": "node --test"
+    "preview": "vite preview"
   },
   "dependencies": {
-    "@fontsource-variable/dm-sans": "^6.0.0",
-    "@fontsource-variable/newsreader": "^6.0.0",
-    "axios": "^1.10.0",
-    "lucide-react": "^1.96.0",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0",
-    "react-router-dom": "^7.0.0",
-    "three": "^0.188.0"
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/newsreader": "5.3.1",
+    "@fontsource/noto-sans-oriya": "5.3.1",
+    "axios": "1.23.0",
+    "lucide-react": "0.577.0",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-router-dom": "7.18.8",
+    "three": "0.188.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^5.0.0",
-    "vite": "^7.0.0"
+    "@vitejs/plugin-react": "5.2.0",
+    "vite": "7.3.8"
   }
 }

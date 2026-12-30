@@ -1,9 +1,9 @@
 import { media } from '@website/utils/useCollection';
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, ArrowRight, ArrowLeft, ArrowDown, MapPin } from 'lucide-react';
+import { ArrowUpRight, ArrowRight, ArrowLeft, ArrowDown, Images } from 'lucide-react';
 import { MotionToggle, useMotion, useOnScreen } from '@website/motion/Motion';
-import Artwork from '@website/components/Artwork';
+import { Painting, useGallery } from '@website/components/heritage/Paintings';
 import { Wheel } from '@website/components/brand/Brand';
 
 import TempleLights from './TempleLights';
@@ -16,7 +16,8 @@ export default function Showcase({ settings, projects }) {
       const project = projects.find((p) => p.slug === s.art);
       const prefix = s.art === 'jeev-sathi' ? 'jeev' : project ? 'gaumitra' : 'hero';
       const image = settings[prefix + '_image'];
-      const renamed = project && project.title !== (s.art === 'jeev-sathi' ? 'Jeev Sathi' : 'GauMitra');
+      const renamed =
+        project && project.title !== (s.art === 'jeev-sathi' ? 'Jeev Sathi' : 'GauMitra');
       return {
         ...s,
         image,
@@ -28,6 +29,7 @@ export default function Showcase({ settings, projects }) {
       };
     });
 
+  const { open } = useGallery();
   const { running } = useMotion();
   const [stage, inView] = useOnScreen();
   const [position, setIndex] = useState(0);
@@ -71,14 +73,19 @@ export default function Showcase({ settings, projects }) {
             aria-hidden={i !== index}
             className={
               'scene-layer ' +
-              (item.caption ? 'temple-scene' : 'product-scene') +
+              (item.image ? 'product-scene' : item.caption ? 'patta-temple' : 'patta-project') +
               (i === index ? ' current' : '')
             }
           >
             {item.image ? (
               <img className="scene-art" src={media(item.image)} alt="" />
             ) : (
-              <Artwork name={item.art} hero priority={i === 0} />
+              <Painting
+                className="scene-art"
+                name={i === 0 ? 'mahaprabhu' : item.art}
+                sizes="(max-width:760px) 100vw, (max-width:1700px) 62vw, 1060px"
+                priority={i === 0}
+              />
             )}
             {item.caption && i === index && running && inView && <TempleLights />}
           </div>
@@ -117,7 +124,11 @@ export default function Showcase({ settings, projects }) {
             </Link>
             <Link className="action outline" to={story.secondary}>
               {story.other}{' '}
-              {story.secondary.startsWith('/#') ? <ArrowDown size={18} /> : <ArrowRight size={18} />}
+              {story.secondary.startsWith('/#') ? (
+                <ArrowDown size={18} />
+              ) : (
+                <ArrowRight size={18} />
+              )}
             </Link>
           </div>
         </div>
@@ -130,7 +141,10 @@ export default function Showcase({ settings, projects }) {
               <button type="button" aria-label="Next slide" onClick={() => change(1)}>
                 <ArrowRight size={17} />
               </button>
-              <div className="story-meter" aria-label={'Slide ' + (index + 1) + ' of ' + stories.length}>
+              <div
+                className="story-meter"
+                aria-label={'Slide ' + (index + 1) + ' of ' + stories.length}
+              >
                 <b>{String(index + 1).padStart(2, '0')}</b>
                 <span>
                   <i style={{ width: ((index + 1) / stories.length) * 100 + '%' }} />
@@ -140,13 +154,18 @@ export default function Showcase({ settings, projects }) {
             </>
           )}
           <MotionToggle />
+          {!story.image && (
+            <button
+              type="button"
+              className="open-painting"
+              aria-haspopup="dialog"
+              aria-label="View Pattachitra gallery"
+              onClick={() => open(index === 0 ? 'mahaprabhu' : story.art)}
+            >
+              <Images size={17} /> <span>View art</span>
+            </button>
+          )}
         </div>
-        {story.caption && (
-          <span aria-hidden="true" className="temple-caption">
-            <MapPin size={14} strokeWidth={1.6} />
-            {story.caption}
-          </span>
-        )}
       </div>
     </section>
   );

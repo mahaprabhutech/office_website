@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useState, useRef } from 'react';
+import { useGallery } from '../components/heritage/Paintings';
 import { Pause, Play } from 'lucide-react';
 
 const MotionContext = createContext(null);
@@ -7,6 +8,7 @@ const storageKey = 'mahaprabhu_website_motion';
 export const useMotion = () => useContext(MotionContext);
 
 export function MotionProvider({ children }) {
+  const { viewing } = useGallery();
   const [systemReduced, setSystemReduced] = useState(() => window.matchMedia(query).matches);
   const [preference, setPreference] = useState(() => {
     try {
@@ -41,7 +43,7 @@ export function MotionProvider({ children }) {
     }
   }, [enabled]);
   return (
-    <MotionContext.Provider value={{ enabled, running: enabled && visible, toggle }}>
+    <MotionContext.Provider value={{ enabled, running: enabled && visible && !viewing, toggle }}>
       <div className="public-site" data-motion={enabled && visible ? 'on' : 'off'}>
         {children}
       </div>

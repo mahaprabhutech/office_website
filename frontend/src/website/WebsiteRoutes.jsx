@@ -1,5 +1,5 @@
-import { Route, Routes } from 'react-router-dom';
-import NotFoundPage from '@shared/components/NotFoundPage';
+import { Link, Route, Routes } from 'react-router-dom';
+import PageHero from './components/PageHero';
 import PublicLayout from './layouts/PublicLayout';
 import HomePage from './pages/home/HomePage';
 import AboutPage from './pages/about/AboutPage';
@@ -36,8 +36,22 @@ export default function WebsiteRoutes() {
         <Route path="contact" element={<ContactPage />} />
         <Route path="request-quote" element={<QuotePage />} />
         <Route path="technology-security" element={<TechnologySecurityPage />} />
+        <Route
+          path="*"
+          element={
+            <PageHero
+              eyebrow="404"
+              title="Page not found."
+              text="The page you requested is unavailable."
+              artwork="boita"
+            >
+              <Link className="button" to="/">
+                Return home
+              </Link>
+            </PageHero>
+          }
+        />
       </Route>
-      <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
 }
