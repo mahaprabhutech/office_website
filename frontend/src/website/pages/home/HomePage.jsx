@@ -48,6 +48,7 @@ export default function HomePage() {
   return (
     <>
       <Showcase projects={projects} settings={settings} />
+      <Showcase painted projects={projects} settings={settings} />
       <ServiceRibbon services={services} />
       <Purpose />
       {projects.length > 0 && (

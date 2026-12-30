@@ -13,7 +13,7 @@ export default function PublicLayout() {
     if (!hash) window.scrollTo({ top: 0, behavior: 'instant' });
     else {
       const target = document.getElementById(hash.slice(1));
-      if (hash === '#our-emblem') target?.focus({ preventScroll: true });
+      if (hash === '#our-emblem' || hash === '#pattachitra') target?.focus({ preventScroll: true });
       target?.scrollIntoView();
     }
   }, [pathname, hash, key]);
@@ -42,7 +42,7 @@ export default function PublicLayout() {
           </a>
           <Header />
           <main id="main-content" tabIndex="-1">
-            <TempleBells />
+            {pathname !== '/' && <TempleBells />}
             <Outlet />
           </main>
           <Footer />

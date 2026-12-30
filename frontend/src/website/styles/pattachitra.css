@@ -86,37 +86,37 @@
   background: #1c0909fa;
   box-shadow: 0 1px #d998494d;
 }
-.public-site .showcase {
+.public-site .painted-showcase {
   padding-bottom: var(--band);
   background:
     radial-gradient(ellipse at 79% 42%, #630810, transparent 55%),
     linear-gradient(115deg, #1a0909 10%, #34090b 53%, #410308);
 }
-.showcase .scene-layers {
+.painted-showcase .scene-layers {
   max-width: 1800px;
   bottom: var(--band);
 }
-.showcase .patta-temple,
-.showcase .patta-project {
+.painted-showcase .patta-temple,
+.painted-showcase .patta-project {
   inset: 50% 0 auto auto;
   transform: translateY(-50%);
   width: 61%;
   aspect-ratio: 3/2;
 }
-.showcase .patta-temple {
+.painted-showcase .patta-temple {
   mask-image: linear-gradient(90deg, transparent, #000 19%);
 }
-.showcase .patta-temple img,
-.showcase .patta-project img {
+.painted-showcase .patta-temple img,
+.painted-showcase .patta-project img {
   object-fit: contain;
 }
-.showcase .patta-temple:after {
+.painted-showcase .patta-temple:after {
   background: linear-gradient(90deg, #30090ba8, transparent 27%);
 }
-.showcase .patta-temple .lamp-glow {
+.painted-showcase .patta-temple .lamp-glow {
   width: 10%;
 }
-.showcase .patta-project {
+.painted-showcase .patta-project {
   right: 5%;
   width: 45%;
   border: 1px solid #fbc675;
@@ -124,24 +124,24 @@
   outline-offset: 5px;
   box-shadow: 0 22px 44px #120200ad;
 }
-.public-site .story-label {
+.public-site .painted-showcase .story-label {
   color: #ffcb7c;
   font-weight: 620;
 }
-.public-site .showcase .story-content {
+.public-site .painted-showcase .story-content {
   width: 48%;
 }
-.public-site .showcase .story-grid {
+.public-site .painted-showcase .story-grid {
   min-height: clamp(490px, 42vw, 760px);
 }
-.public-site .showcase .story-enter h1:not(.custom-title) {
+.public-site .painted-showcase .story-enter h2:not(.custom-title) {
   font-size: clamp(57px, 7.05vw, 113px);
   text-wrap: initial;
 }
-.public-site .showcase h1 em {
+.public-site .painted-showcase h2 em {
   color: #ffc573;
 }
-.showcase .story-controls {
+.painted-showcase .story-controls {
   position: relative;
   z-index: 1;
 }
@@ -310,10 +310,10 @@
 }
 
 @media (min-width: 1800px) {
-  .showcase .patta-temple {
+  .painted-showcase .patta-temple {
     right: 3%;
   }
-  .public-site:has(.showcase) .temple-bells {
+  .public-site:has(.painted-showcase) .temple-bells {
     left: calc(50% - 94px);
   }
 }
@@ -328,16 +328,16 @@
   }
 }
 @media (min-width: 761px) and (max-width: 1060px) {
-  .public-site .showcase .story-content {
+  .public-site .painted-showcase .story-content {
     width: 50%;
   }
-  .public-site .showcase .story-grid {
+  .public-site .painted-showcase .story-grid {
     min-height: 433px;
   }
-  .showcase .patta-temple {
+  .painted-showcase .patta-temple {
     width: 60%;
   }
-  .showcase .patta-project {
+  .painted-showcase .patta-project {
     width: 42%;
     right: 4%;
   }
@@ -350,10 +350,10 @@
   .public-site .patta-intro h1 {
     font-size: 4.75vw;
   }
-  .public-site .showcase .story-enter h1:not(.custom-title) {
+  .public-site .painted-showcase .story-enter h2:not(.custom-title) {
     font-size: 6.95vw;
   }
-  .public-site .story-content p {
+  .public-site .painted-showcase .story-content p {
     max-width: 41vw;
   }
 }
@@ -362,40 +362,40 @@
     --band: 15px;
   }
   .public-site .temple-bells,
-  .public-site:has(.showcase) .temple-bells {
+  .public-site:has(.painted-showcase) .temple-bells {
     left: auto;
     right: 2.5%;
     transform: none;
     width: clamp(42px, 10vw, 60px);
   }
-  .public-site .showcase .story-content {
+  .public-site .painted-showcase .story-content {
     width: 100%;
   }
-  .public-site .showcase .story-grid {
+  .public-site .painted-showcase .story-grid {
     min-height: 0;
     padding: 36px 0 calc(67vw + 70px);
   }
-  .showcase .patta-temple,
-  .showcase .patta-project {
+  .painted-showcase .patta-temple,
+  .painted-showcase .patta-project {
     width: 100%;
     inset: auto 0 55px;
     transform: none;
     mask-image: none;
   }
-  .showcase .patta-temple {
+  .painted-showcase .patta-temple {
     mask-image: linear-gradient(transparent, black 6% 95%, transparent);
   }
-  .showcase .patta-project {
+  .painted-showcase .patta-project {
     inset: auto 5% calc(55px + 3vw);
     width: 90%;
   }
-  .showcase .patta-temple:after {
+  .painted-showcase .patta-temple:after {
     background: none;
   }
-  .public-site .showcase .story-enter h1:not(.custom-title) {
+  .public-site .painted-showcase .story-enter h2:not(.custom-title) {
     font-size: clamp(42px, 13vw, 78px);
   }
-  .public-site .story-label {
+  .public-site .painted-showcase .story-label {
     padding-inline: 28px;
     font-size: 9.8px;
     letter-spacing: 0.13em;
@@ -403,7 +403,7 @@
   .story-label .konark {
     flex: none;
   }
-  .public-site .showcase .story-controls {
+  .public-site .painted-showcase .story-controls {
     position: absolute;
     left: 50%;
     bottom: 10px;
@@ -440,10 +440,10 @@
   }
 }
 @media (max-width: 365px) {
-  .public-site .story-label {
+  .public-site .painted-showcase .story-label {
     font-size: 9px;
   }
-  .public-site .showcase .story-actions .action {
+  .public-site .painted-showcase .story-actions .action {
     font-size: 12px;
     padding-inline: 10px;
   }

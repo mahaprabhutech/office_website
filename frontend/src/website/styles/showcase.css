@@ -163,13 +163,13 @@
     transform: rotate(360deg);
   }
 }
-.public-site .showcase h1 {
+.public-site .showcase :is(h1, h2) {
   margin: 0 0 clamp(13px, 1.12vw, 23px);
   font: 430 clamp(64px, 7.37vw, 119px)/0.98 var(--serif);
   letter-spacing: -0.054em;
   color: #fff3e1;
 }
-.public-site .showcase h1 em {
+.public-site .showcase :is(h1, h2) em {
   font-size: 1.02em;
   font-weight: 410;
   color: #ffc064;
@@ -329,7 +329,7 @@
     font-size: 15px;
     max-width: 42vw;
   }
-  .public-site .showcase h1 {
+  .public-site .showcase :is(h1, h2) {
     font-size: 7.6vw;
   }
   .story-actions {
@@ -377,7 +377,7 @@
     width: 23px;
     height: 23px;
   }
-  .public-site .showcase h1 {
+  .public-site .showcase :is(h1, h2) {
     font-size: clamp(46px, 13.7vw, 80px);
     margin-bottom: 12px;
     line-height: 1;
@@ -470,5 +470,41 @@
   }
   .story-content p {
     font-size: 14px;
+  }
+}
+
+/* Leave room for the woven border between the two banners. */
+.classic-showcase {
+  padding-bottom: var(--band);
+}
+.classic-showcase .scene-layers {
+  bottom: var(--band);
+}
+.story-controls .art-jump {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #ffda9e;
+  min-height: 38px;
+  min-width: 38px;
+  font-size: 13px;
+  font-weight: 550;
+  border: 1px solid #ffd8a455;
+  border-radius: 40px;
+  padding-inline: 15px;
+}
+.story-controls .art-jump:hover {
+  background: #fdd19a1c;
+  border-color: #e2b778;
+}
+@media (max-width: 1060px) {
+  .story-controls .art-jump {
+    padding-inline: 0;
+    min-width: 36px;
+    min-height: 36px;
+  }
+  .story-controls .art-jump span {
+    display: none;
   }
 }

@@ -54,3 +54,44 @@ export function customIntro(settings = {}) {
     subtitle: clean(settings.hero_subtitle, oldSubtitle),
   };
 }
+
+// The second banner follows the paintings. Keep its captions separate from the
+// editable company introduction above, even when an admin uploads hero images.
+export const paintedStories = [
+  {
+    art: 'mahaprabhu',
+    label: 'Jagannath and Gau Mata',
+    line: 'Odisha in',
+    lead: '',
+    accent: 'Pattachitra.',
+    body: 'Beneath Lord Jagannath, a cow shelters her calf. This scene of care inspires our work with farmers and animal rescue teams.',
+    action: 'Our story',
+    to: '/about',
+    other: 'Meet our team',
+    secondary: '/team',
+  },
+  {
+    art: 'gaumitra',
+    label: 'GauMitra / Pattachitra',
+    line: 'A calf in',
+    lead: 'safe ',
+    accent: 'hands.',
+    body: 'A mother cow watches as a veterinarian tends to her calf. GauMitra helps rescuers find injured animals and bring them care.',
+    action: 'Discover GauMitra',
+    to: '/projects/gaumitra',
+    other: 'Our story',
+    secondary: '/about',
+  },
+  {
+    art: 'jeev-sathi',
+    label: 'Jeev Sathi / Pattachitra',
+    line: 'A farmer’s',
+    lead: 'daily ',
+    accent: 'round.',
+    body: 'In the paddy fields of Odisha, a farmer checks her phone beside her cow. Jeev Sathi keeps milk records and health reminders close at hand.',
+    action: 'Explore Jeev Sathi',
+    to: '/projects/jeev-sathi',
+    other: 'Our story',
+    secondary: '/about',
+  },
+];
